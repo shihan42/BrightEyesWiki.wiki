@@ -1,0 +1,82 @@
+__TOC__
+=Die Schicksalsklinge=
+Die ITEMS.DAT enthält Dateigröße / 12 Gegenstände:
+{|class="wikitable"
+|-
+|rowspan="9"|Gegenstand: 12 Byte||2 Byte Integer||colspan="4"|Index der Inventar-Textur in SCHICK.DAT:GGSTS.NVF
+|-
+|1 Byte Bitfeld||colspan="4"|Gegenstandsart<br>Bit 1 = Rüstung<br>Bit 2 = Waffe<br>Bit 3 = benutzbar<br>Bit 4 = Nahrung<br>Bit 5 = stapelbar<br>Bit 6 = Gift/Kraut/Trank<br>Bit 7 = persönlicher Gegenstand<br>Bit 8 = Gegenstand läßt sich per 'use Object' nicht benutzen???
+|-
+|1 Byte Integer||valign="top"|wenn Gegenstandsart = Rüstung<br>Rüstungsart<br>0x00 = Kopfbedeckungen<br>0x01 = Armschienen<br>0x02 = Rüstungen<br>0x05 = Beinkleider<br>0x06 = Schuhwerk<br>0x09 = Schilde<br>'''Achtung:''' andere Werte als in DSA2 und DSA3||valign="top"|wenn Gegenstandsart = Waffe<br>Kampftalent der Waffe<br>0x00 = keines (bei Munition)<br>0x01 = Hiebwaffen<br>0x02 = Stichwaffen<br>0x03 = Schwerter<br>0x04 = Äxte<br>0x05 = Speere<br>0x06 = Zweihänder<br>0x07 = Schusswaffen<br>0x08 = Wurfwaffen||valign="top"|wenn Gegenstandsart = benutzbar<br>unklar<br>||valign="top"|wenn Gegenstandsart = Nahrung<br>Nahrung stillt<br>0x00 = Durst<br>0x01 = Hunger
+|-
+|1 Byte Integer||wenn Gegenstandsart = Rüstung<br>Index für die [[SCHICKM.EXE#Rüstungstabelle|SCHICKM.EXE-Rüstungstabelle]]||wenn Gegenstandsart = Waffe<br>Index für die [[SCHICKM.EXE#Waffentabelle|SCHICKM.EXE-Waffentabelle]]||wenn Gegenstandsart = benutzbar<br>Index für hardkodierten<br>"Gegenstand benuzten"-Effekt||wenn Gegenstandsart = Nahrung<br>Effektivität in Prozent
+|-
+|2 Byte Integer||colspan="4"|Gewicht in Unzen
+|-
+|1 Byte Integer||colspan="4"|Preis Modifikator/Anzeigeeinheit<br>0x01 = Heller<br>0x0A = Silberstücke<br>0x64 = Dukaten
+|-
+|2 Byte Integer||colspan="4"|Preis in Anzeigeeinheit (Preis in Heller = Preis in Anzeigeeinheit * Preis Modifikator/Anzeigeeinheit)
+|-
+|1 Byte Integer||colspan="4"|Sortiment
+|-
+|1 Byte Integer||colspan="4"|0x00 = nicht magisch<br>0x01 = magisch
+|}
+
+=Sternenschweif=
+Die ITEMS.DAT enthält Dateigröße / 14 Gegenstände:
+{|class="wikitable"
+|-
+|rowspan="11"|Gegenstand: 14 Byte||2 Byte Integer||colspan="4"|Index der Inventar-Textur in STAR.DAT:ITEMS.NVF
+|-
+|1 Byte Bitfeld||colspan="4"|Gegenstandsart<br>Bit 1 = Rüstung<br>Bit 2 = Waffe<br>Bit 3 = benutzbar<br>Bit 4 = Nahrung<br>Bit 5 = stapelbar<br>Bit 6 = Gift/Kraut/Trank<br>Bit 7 = persönlicher Gegenstand<br>Bit 8 = Gegenstand läßt sich per 'use Object' nicht benutzen???
+|-
+|1 Byte Integer||valign="top" colspan="4"|erweitertes Equipmentsystem<br>Rüstung/Roben/Schmuck/usw.<br>0x01 = Gürtel<br>0x02 = Ringe<br>0x04 = Armreifen<br>0x08 = Amulette<br>0x10 = Roben<br>0x20 = Stirnreifen<br>0x40 = Beinschienen
+|-
+|1 Byte Integer||valign="top"|wenn Gegenstandsart = Rüstung<br>Rüstungsart<br>0x00 = Helme<br>0x01 = Armschienen<br>0x05 = Beinkleider<br>0x09 = Schilde<br>0x0A = Rüstungen<br>0x0E = Schuhwerk<br>'''Achtung:''' andere Werte als in DSA1 ||valign="top"|wenn Gegenstandsart = Waffe<br>Kampftalent der Waffe<br>0x00 = keines (bei Munition)<br>0x01 = Hiebwaffen<br>0x02 = Stichwaffen<br>0x03 = Schwerter<br>0x04 = Äxte<br>0x05 = Speere<br>0x06 = Zweihänder<br>0x07 = Schusswaffen<br>0x08 = Wurfwaffen||valign="top"|wenn Gegenstandsart = benutzbar<br>unklar<br>||valign="top"|wenn Gegenstandsart = Nahrung<br>Nahrung stillt<br>0x00 = Durst<br>0x01 = Hunger
+|-
+|1 Byte Integer||wenn Gegenstandsart = Rüstung<br>Index für die [[SCHWEIF.EXE#Rüstungstabelle|SCHWEIF.EXE-Rüstungstabelle]]||wenn Gegenstandsart = Waffe<br>Index für die [[SCHWEIF.EXE#Waffentabelle|SCHWEIF.EXE-Waffentabelle]]||wenn Gegenstandsart = benutzbar<br>Index für hardkodierten<br>"Gegenstand benuzten"-Effekt||wenn Gegenstandsart = Nahrung<br>Effektivität in Prozent
+|-
+|2 Byte Integer||colspan="4"|Gewicht in Unzen
+|-
+|2 Byte Integer||colspan="4"|Preis in Anzeigeeinheit (Preis in Heller = Preis in Anzeigeeinheit * Preis Modifikator/Anzeigeeinheit)
+|-
+|1 Byte Integer||colspan="4"|Preis Modifikator/Anzeigeeinheit<br>0x01 = Heller<br>0x0A = Silberstücke<br>0x64 = Dukaten
+|-
+|1 Byte Integer||colspan="4"|Sortiment
+|-
+|1 Byte Integer||colspan="4"|Gegenstand magisch<br>0x00 = nicht magisch<br>0x01 = magisch
+|-
+|1 Byte Integer||colspan="4"|grammatische Geschlecht (Genus) des Gegenstandes<br>0x00 = Maskulinum<br>0x01 = Femininum<br>0x02 = Neutrum
+|}
+
+=Schatten über Riva=
+Die ITEMS.DAT enthält Dateigröße / 16 Gegenstände:
+{|class="wikitable"
+|-
+|rowspan="13"|Gegenstand: 16 Byte||2 Byte Integer||colspan="4"|Index der Inventar-Textur in RIVA.ALF:ITEMS.NVF
+|-
+|1 Byte Bitfeld||colspan="4"|Gegenstandsart<br>Bit 1 = Rüstung<br>Bit 2 = Waffe<br>Bit 3 = benutzbar<br>Bit 4 = Nahrung<br>Bit 5 = stapelbar<br>Bit 6 = Gift/Kraut/Trank<br>Bit 7 = persönlicher Gegenstand<br>Bit 8 = Gegenstand läßt sich per 'use Object' nicht benutzen???
+|-
+|1 Byte Integer||valign="top" colspan="4"|erweitertes Equipmentsystem<br>Rüstung/Roben/Schmuck/usw.<br>0x01 = Gürtel<br>0x02 = Ringe<br>0x04 = Armreifen<br>0x08 = Amulette<br>0x10 = Roben<br>0x20 = Stirnreifen<br>0x40 = Beinschienen
+|-
+|1 Byte Integer||valign="top"|wenn Gegenstandsart = Rüstung<br>Rüstungsart<br>0x00 = Helme<br>0x01 = Armschienen<br>0x05 = Beinkleider<br>0x09 = Schilde<br>0x0A = Rüstungen<br>0x0E = Schuhwerk<br>'''Achtung:''' andere Werte als in DSA1 ||valign="top"|wenn Gegenstandsart = Waffe<br>Kampftalent der Waffe<br>0x00 = keines (bei Munition)<br>0x01 = Hiebwaffen<br>0x02 = Stichwaffen<br>0x03 = Schwerter<br>0x04 = Äxte<br>0x05 = Speere<br>0x06 = Zweihänder<br>0x07 = Schusswaffen<br>0x08 = Wurfwaffen||valign="top"|wenn Gegenstandsart = benutzbar<br>unklar<br>||valign="top"|wenn Gegenstandsart = Nahrung<br>Nahrung stillt<br>0x00 = Durst<br>0x01 = Hunger
+|-
+|1 Byte Integer||wenn Gegenstandsart = Rüstung<br>Index für die [[RIVA.EXE#Rüstungstabelle|RIVA.EXE-Rüstungstabelle]]||wenn Gegenstandsart = Waffe<br>Index für die [[RIVA.EXE#Waffentabelle|RIVA.EXE-Waffentabelle]]||wenn Gegenstandsart = benutzbar<br>Index für hardkodierten<br>"Gegenstand benuzten"-Effekt||wenn Gegenstandsart = Nahrung<br>Effektivität in Prozent
+|-
+|2 Byte Integer||colspan="4"|Gewicht in Unzen
+|-
+|2 Byte Integer||colspan="4"|Preis in Anzeigeeinheit (Preis in Heller = Preis in Anzeigeeinheit * Preis Modifikator/Anzeigeeinheit)
+|-
+|1 Byte Integer||colspan="4"|Preis Modifikator/Anzeigeeinheit<br>0x01 = Heller<br>0x0A = Silberstücke<br>0x64 = Dukaten
+|-
+|1 Byte Integer||colspan="4"|Sortiment
+|-
+|1 Byte Integer||colspan="4"|Gegenstand magisch<br>0x00 = nicht magisch<br>0x01 = magisch
+|-
+|1 Byte Integer||colspan="4"|grammatische Geschlecht (Genus) des Gegenstandes<br>0x00 = Maskulinum<br>0x01 = Femininum<br>0x02 = Neutrum
+|-
+|1 Byte Integer||colspan="4"|unbekannt 0x00 oder 0x01 (Boolean?)<br>Wert = 0x01 bei Index<br>#41 = Öl<br>#55 = Shurinknollengift<br>#56 = Araxgift<br>#57 = Angstgift<br>#58 = Schlafgift<br>#59 = Goldleim<br>#82 = Plattenzeug<br>#83 = Kettenzeug<br>#84 = Lederzeug<br>#89 = Lakritze<br>#141 = Lotosgift<br>#142 = Kukris<br>#143 = Bannstaub<br>#144 = Krötenschemelgift<br>#166 = Expurgicum<br>#168 = Vomicum<br>#180 = Gegengift<br>#225 = Holzkohle<br>#238 = Miasthmaticum<br>#239 = Hylailer Feuer<br>#315 = Feuerpulver<br>#322 = Wein<br>#342 = Wagenschmiere
+|-
+|1 Byte Integer||colspan="4"|unbekannt 0x00 oder 0x01 (Boolean?)<br>Wert = 0x01 bei Index<br>#35 = Dietriche<br>#50 = Schuhe<br>#51 = Stiefel<br>#52 = Schneeschuhe<br>#90 = Bonbons<br>#189 = Lobpreisungen<br>#192 = Münzen (rot)<br>#250 = Edelsteine<br>#287 = Edelsteine (grün)<br>#288 = Münzen (grün)<br>#312 = Lederstiefel<br>#314 = Pergamente<br>#364 = Hände (präpariert)<br>#389 = Zauberstiefel<br>#444 = Bleischuhe<br>#457 = Liebesbriefe
+|}
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
