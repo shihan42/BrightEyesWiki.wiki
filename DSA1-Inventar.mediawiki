@@ -1,0 +1,29 @@
+==Allgemeines==
+
+==Besondere Dateien==
+===ITEMNAME===
+Eine Liste nullterminierter Strings mit den Bezeichnungen der Gegenstände.
+===ITEMS.DAT===
+Jeder Eintrag ist 12 Byte und beschreibt die Grundeigenschaften eines Gegenstandes.
+<table border="1" tabletype="white" width="90%">
+<tr><td>Offset</td><td>Datentyp</td><td>Bezeichnung</td><td>Sonstiges</td></tr>
+<tr><td>0</td><td>u16</td><td>Index des Icons</td><td></td></tr>
+<tr><td>2</td><td>?8</td><td>Flags</td><td>Kategorie Bit0=Rüstung, Bit1=Waffe,Bit3=Nahrung,Bit4=stapelbar,Bit5=?</td></tr>
+<tr><td>3</td><td>?8</td><td>Trageplatz</td><td>0=Kopf, 1=Arme, 2=Oberkörper, 5=Beine, 6=Füsse, 9=linke Hand</td></tr>
+<tr><td>4</td><td>s8</td><td>Index der Rüstungsklasse</td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</table>
+
+==Inventar im Spiel==
+Das Inventar eines Helden beginnt an Offset 0x196 des Helden.<br>
+Es hat eine Gesamtgröße von 322/0x142 Bytes und besteht aus 23 aufeinanderfolgenden Inventarplätzen.<br>
+Ein Inventarplatz hat eine Größe von 14 Byte.
+
+<table border="1" tabletype="white" width="90%">
+<tr><td>Offset</td><td>Datenyp</td><td>Bezeichnung</td><td>Sonstiges</td></tr>
+<tr><td>0</td><td>u16</td><td>Typ</td><td>Typ des Items. z.B. (0 = Blosse Hand/1 = Schwert,...)</td></tr>
+<tr><td>2</td><td>?16</td><td>Anzahl</td><td>Anzahl der gestapelten Gegenstände</td></tr>
+<tr><td>4</td><td>?8</td><td>Flags</td><td>Bit0 = zerbrochen</td></tr>
+</table>
+
+[[Kategorie:DSA1]]
