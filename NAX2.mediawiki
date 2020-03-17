@@ -1,0 +1,2 @@
+==Allgemeines==
+Eine '''NAX2'''-Datei enthält Animationskurven in binärem Format. (siehe [http://sourceforge.net/p/nebuladevice/code/HEAD/tree/trunk/nebula2/code/nebula2/inc/anim2/nanimation.h nanimation.h])
