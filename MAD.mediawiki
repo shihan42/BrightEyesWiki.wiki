@@ -1,0 +1,118 @@
+Big-Endian
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+|2 byte integer (unsigned)
+|Breite
+|rowspan="2" valign="top"|Header: 4 bytes
+|-
+|2 byte integer (unsigned)
+|Höhe
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Kachel Layout Oben Links
+| rowspan="5" valign="top"|Layoutblock: 2 * Breite * Höhe bytes
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Ungenutzt, war mal für die Indexwerte der Subloc.dat gedacht.
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|colspan="2" align="center"|...
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Kachel Layout Unten Rechts
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Ungenutzt, war mal für die Indexwerte der Subloc.dat gedacht.
+|}
+Zu jedem MAD gibt es ein NVF das die Textur-Kacheln für die 2D-Karte enthält, das Kachel-Byte ist der Index der in der NVF enthaltenen Textur.
+Und zusätzlich der Index für den Eintrag in [[CYB]].
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+!MAD
+!Ort im Spiel
+!NVF
+|-
+|BLUT1.MAD
+|Blutzinnen
+|BLUT.NVF
+|-
+|BLUT2.MAD
+|Blutzinnen
+|BLUT.NVF
+|-
+|BLUT3.MAD
+|Blutzinnen
+|BLUT.NVF
+|-
+|BINGE2.MAD
+|Finsterkoppbinge
+|BINGE2.NVF
+|-
+|BINGE3.MAD
+|Finsterkoppbinge
+|BINGE3.NVF
+|-
+|BINGE4.MAD
+|Finsterkoppbinge
+|BINGE4.NVF
+|-
+|BINGE5.MAD
+|Finsterkoppbinge
+|BINGE5.NVF
+|-
+|BINGE6A.MAD
+|Finsterkoppbinge
+|BINGE6.NVF
+|-
+|BINGE6B.MAD
+|Finsterkoppbinge
+|BINGE6.NVF
+|-
+|BINGE7.MAD
+|Finsterkoppbinge
+|BINGE7.NVF
+|-
+|FINAL1.MAD
+|Gewölbe unter Tjolmar
+|FINAL1.NVF
+|-
+|FINAL2.MAD
+|Gewölbe unter Tjolmar
+|FINAL2.NVF
+|-
+|FINAL3.MAD
+|Gewölbe unter Tjolmar
+|FINAL3.NVF
+|-
+|FINSTER.MAD
+|Finsterkoppen
+|FINSTER.NVF
+|-
+|GASHOK.MAD
+|Gashok
+|CITYPART.NVF
+|-
+|KVIRASIM.MAD
+|Kvirasim
+|CITYPART.NVF
+|-
+|LOWANGEN.MAD
+|Lowangen
+|LOWANGEN.NVF
+|-
+|NATURE.MAD
+|Sumpf des Vergessens
+|NATURE.NVF
+|-
+|PHEXTEMP.MAD
+|Phextempel zu Tiefhusen
+|PHEXTEMP.NVF
+|-
+|TIEFHUS.MAD
+|Tiefhusen
+|LOWANGEN.NVF
+|-
+|TJOLMAR.MAD
+|Tjolmar
+|CITYPART.NVF
+|}
+[[Kategorie:DSA2]][[Kategorie:Geometrieformat]]
