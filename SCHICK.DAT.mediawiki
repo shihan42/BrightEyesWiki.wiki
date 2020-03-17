@@ -1,0 +1,443 @@
+== Allgemeines zur SCHICK.DAT (BLADE.DAT) ==
+
+Das Hauptarchiv SCHICK.DAT (BLADE.DAT) beginnt auch mit der Liste von Einträgen, wobei ein Eintrag nur aus dem 4 Byte langen Integer des Offsets besteht. Die Dateinamen sind fest im Hauptprogramm verankert in SCHICKM.EXE (v3.02) findet sich am Offset 116007 (BLADEM.EXE v3.09 Offset 113419) eine Liste von 308 Dateinamen. Der letzten Datei, "OUTRO.XMI", wird kein gültiger Offset zu geordnet, sodass 307 Dateien im Archiv enthalten sind.
+
+
+== [[FONT]]s ==
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>[[FONT]]6</td><td align="right">592</td><td>Schrift normal 74 Zeichen (8*8*1bit)</td></tr>
+<tr><td>[[FONT]]8</td><td align="right">536</td><td>Schrift fett   76 Zeichen (8*8*1bit)</td></tr>
+</table>
+
+
+== Sonstiges ==
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>\0 <small>(leerer C-String, Dateinamen-Array-Index #154)</small></td><td align="right">0</td><td>keine</td></tr>
+<tr><td>\0 <small>(leerer C-String, Dateinamen-Array-Index #155)</small></td><td align="right">0</td><td>keine</td></tr>
+<tr><td>\0 <small>(leerer C-String, Dateinamen-Array-Index #158)</small></td><td align="right">0</td><td>keine</td></tr>
+<tr><td>ATTIC</td><td align="right">0</td><td>keine <small>(es gibt eine gleichnamige Datei in der [[DSAGEN.DAT]])</small></td></tr>
+
+<tr><td>TOWNPAL.DAT</td><td align="right">288</td><td>Verwendung unbekannt</td></tr>
+<tr><td>[[GAMES.NAM]]</td><td align="right">45</td><td>Spielstandliste</td></tr>
+<tr><td>BSKILLS.DAT</td><td align="right">1300</td><td>Verwendung unbekannt</td></tr>
+
+<tr><td>[[DSA1_Inventar#ITEMNAME|ITEMNAME]]</td><td align="right">3863</td><td>Namen der Items</td></tr>
+<tr><td>[[DSA1_Inventar#ITEMS.DAT|ITEMS.DAT]]</td><td align="right">3060</td><td>Parameter zu Items wie Waffen und anderen Gegenständen</td></tr>
+</table>
+
+
+
+== Kampfsystem ==
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>[[FIGHT.LST]]</td><td align="right">55730</td><td>Informationen zum Kampf</td></tr>
+<tr><td>[[SCENARIO.LST]]</td><td align="right">155873</td><td>Informationen zum Kampfplatz</td></tr>
+<tr><td>[[DSA1_Kampfsystem#MONNAMES|MONNAMES]]</td><td align="right">929</td><td>Namen der Gegner</td></tr>
+<tr><td>[[DSA1_Kampfsystem#MONNAMES.DAT|MONSTER.DAT]]</td><td align="right">3476</td><td>Werte der Gegner</td></tr>
+<tr><td>ANI.DAT</td><td align="right">9851</td></tr>
+<tr><td>WEAPANI.DAT</td><td align="right">1370</td></tr>
+<tr><td>FIGHTTXT.LTX</td><td align="right">1914</td><td>Meldungen und Kampfmenü</td></tr>
+</table>
+
+
+== Dialoge ([[TLK]]) ==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>F092.TLK</td><td align="right">8002</td><td>Dialog mit Janda ("eine Alte" auf der Strecke Einsiedlersee-Felsteyn)</td></tr>
+<tr><td>HERBERG.TLK</td><td align="right">8591</td><td>Dialog mit dem Herbergsvater</td></tr>
+<tr><td>DASPOTA1.TLK</td><td align="right">9628</td><td>Dialoge in Daspota</td></tr>
+<tr><td>DASPOTA2.TLK</td><td align="right">9515</td><td>Dialoge in Daspota</td></tr>
+<tr><td>DASPOTA3.TLK</td><td align="right">4366</td><td>Dialoge in Daspota</td></tr>
+<tr><td>INFO1.TLK</td><td align="right">7903</td><td>Dialoge mit Jurge Torfinsson und Hjore Ahrensson</td></tr>
+<tr><td>INFO2.TLK</td><td align="right">10717</td><td>Dialoge mit Yasma Thinmarsdotter, Umbrik Siebenstein und Isleif Olgardsson</td></tr>
+<tr><td>INFO3.TLK</td><td align="right">9423</td><td>Dialoge mit Ragna Firunjasdotter, Beorn Hjallasson und Algrid Trondesdotter</td></tr>
+<tr><td>INFO4.TLK</td><td align="right">10307</td><td>Dialoge mit Eliane Windenbek und Tiomar Swafnildsson</td></tr>
+<tr><td>INFO5.TLK</td><td align="right">10296</td><td>Dialoge mit Olvir Gundridsson und Asgrimm Thurboldsson</td></tr>
+<tr><td>INFO6.TLK</td><td align="right">9868</td><td>Dialoge mit Treborn Kolberg (1. Begegnung), Treborn Kolberg (2. Begegnung) und dem Einhorn (1. Begegnung)</td></tr>
+<tr><td>INFO7.TLK</td><td align="right">6965</td><td>Dialoge mit Swafnild Egilsdotter und dem Einhorn (2. Begegnung)</td></tr>
+<tr><td>SCHMIED.TLK</td><td align="right">12524</td><td>Dialog beim Schmied inkl. spezieller Dialoge beim langen Gerbald in Phexcaer und Gurthag, Sohn des Gardosch in Thorwal (nachdem man in der alten Zwingfest den Zugang zu seinem Keller gefunden hat)</td></tr>
+<tr><td>GHANDEL.TLK</td><td align="right">12721</td><td>Dialog beim Gemischtwarenhändler</td></tr>
+<tr><td>KHANDEL.TLK</td><td align="right">5494</td><td>Dialog beim Kräuterhändler</td></tr>
+<tr><td>TAVERN.TLK</td><td align="right">19269</td><td>Dialoge in der Taverne</td></tr>
+<tr><td>WHANDEL.TLK</td><td align="right">14967</td><td>Dialog beim Waffenhändler</td></tr>
+<tr><td>F115.TLK</td><td align="right">12172</td><td>"Dialog" auf der Suche nach der Hyggelik-Burgruine, wenn genügend Kartenteile besammen (Phexcaer-Skelellen, Phexcaer-Vilnheim)</td></tr>
+<tr><td>EREMIT.TLK</td><td align="right">4026</td><td>Dialog mit dem Eremiten</td></tr>
+<tr><td>HYGGELIK.TLK</td><td align="right">3252</td><td>zwei verschiedene Dialoge mit Hyggelik (Helden verflucht / noch nicht verflucht)</td></tr>
+</table>
+
+
+== Texte ([[LTX]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>FEATURE.LTX</td><td align="right">3342</td><td>Text</td></tr>
+<tr><td>FEATURE1.LTX</td><td align="right">8579</td><td>Text</td></tr>
+<tr><td>FEATURE2.LTX</td><td align="right">9611</td><td>Text</td></tr>
+<tr><td>FEATURE3.LTX</td><td align="right">9562</td><td>Text</td></tr>
+<tr><td>FEATURE4.LTX</td><td align="right">9967</td><td>Text</td></tr>
+<tr><td>FEATURE5.LTX</td><td align="right">8137</td><td>Text</td></tr>
+<tr><td>FEATURE6.LTX</td><td align="right">10073</td><td>Text</td></tr>
+<tr><td>FEATURE7.LTX</td><td align="right">9043</td><td>Text</td></tr>
+<tr><td>FEATURE8.LTX</td><td align="right">8405</td><td>Text</td></tr>
+<tr><td>HAFEN.LTX</td><td align="right">3186</td><td>Texte, die im Hafen vorkommen</td></tr>
+<tr><td>THORWAL1.LTX</td><td align="right">10380</td><td>Text</td></tr>
+<tr><td>THORWAL2.LTX</td><td align="right">8563</td><td>Text</td></tr>
+<tr><td>CHARTEXT.LTX</td><td align="right">4538</td><td>Text</td></tr>
+<tr><td>SPELLTXT.LTX</td><td align="right">6649</td><td>Text</td></tr>
+<tr><td>WONDER.LTX</td><td align="right">1757</td><td>Texte zu Wundern in Tempeln</td></tr>
+<tr><td>STRASSE.LTX</td><td align="right">13458</td><td>Text</td></tr>
+<tr><td>NSC.LTX</td><td align="right">6643</td><td>Texte mit und von NSCs</td></tr>
+<tr><td>FEATURE9.LTX</td><td align="right">8083</td><td>Text</td></tr>
+<tr><td>PHEX1.LTX</td><td align="right">8717</td><td>Text</td></tr>
+<tr><td>PHEX2.LTX</td><td align="right">9417</td><td>Text</td></tr>
+<tr><td>WILD.LTX</td><td align="right">3454</td><td>Text</td></tr>
+<tr><td>WAFFINFO.LTX</td><td align="right">9052</td><td>Text (Tipps von Waffen-, Kräuter- sowie Gemischtwarenhändler)</td></tr>
+<tr><td>STORY.LTX</td><td align="right">4569</td><td>Texte in gewöhnlichen Häusern (vor Auftrag des Hetmanns)</td></tr>
+<tr><td>TEXT.LTX</td><td align="right">28131</td><td>Text</td></tr>
+<tr><td>MAPTEXT.LTX</td><td align="right">14673</td><td>Text auf der Übersichtskarte von Thorwal (Ortsbeschreibungen, Texte während einer Überlandreise und bestimmte Reiseereignisse)</td></tr>
+</table>
+
+
+== Stadt-Texte ([[LTX]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>THORWAL.LTX</td><td align="right">5413</td><td>Text</td></tr>
+<tr><td>SERSKE.LTX</td><td align="right">91</td><td>Text</td></tr>
+<tr><td>BREIDA.LTX</td><td align="right">1388</td><td>Text</td></tr>
+<tr><td>PEILINEN.LTX</td><td align="right">674</td><td>Text</td></tr>
+<tr><td>ROVAMUND.LTX</td><td align="right">1149</td><td>Text</td></tr>
+<tr><td>NORDVEST.LTX</td><td align="right">564</td><td>Text</td></tr>
+<tr><td>KRAVIK.LTX</td><td align="right">649</td><td>Text</td></tr>
+<tr><td>SKELELLE.LTX</td><td align="right">1039</td><td>Text</td></tr>
+<tr><td>MERSKE.LTX</td><td align="right">2099</td><td>Text</td></tr>
+<tr><td>EFFERDUN.LTX</td><td align="right">864</td><td>Text</td></tr>
+<tr><td>TJOILA.LTX</td><td align="right">1408</td><td>Text</td></tr>
+<tr><td>RUKIAN.LTX</td><td align="right">1104</td><td>Text</td></tr>
+<tr><td>ANGBODIR.LTX</td><td align="right">1230</td><td>Text</td></tr>
+<tr><td>AUPLOG.LTX</td><td align="right">1563</td><td>Text</td></tr>
+<tr><td>VILNHEIM.LTX</td><td align="right">2134</td><td>Text</td></tr>
+<tr><td>BODON.LTX</td><td align="right">2075</td><td>Text</td></tr>
+<tr><td>OBERORKE.LTX</td><td align="right">1771</td><td>Text</td></tr>
+<tr><td>PHEXCAER.LTX</td><td align="right">2436</td><td>Text</td></tr>
+<tr><td>GROENVEL.LTX</td><td align="right">270</td><td>Text</td></tr>
+<tr><td>FELSTEYN.LTX</td><td align="right">1677</td><td>Text</td></tr>
+<tr><td>EINSIEDL.LTX</td><td align="right">78</td><td>Text</td></tr>
+<tr><td>ORKANGER.LTX</td><td align="right">1099</td><td>Text</td></tr>
+<tr><td>CLANEGH.LTX</td><td align="right">1487</td><td>Text</td></tr>
+<tr><td>LISKOR.LTX</td><td align="right">1532</td><td>Text</td></tr>
+<tr><td>THOSS.LTX</td><td align="right">1641</td><td>Text</td></tr>
+<tr><td>TJANSET.LTX</td><td align="right">1403</td><td>Text</td></tr>
+<tr><td>ALA.LTX</td><td align="right">944</td><td>Text</td></tr>
+<tr><td>ORVIL.LTX</td><td align="right">1527</td><td>Text</td></tr>
+<tr><td>OVERTHOR.LTX</td><td align="right">1478</td><td>Text</td></tr>
+<tr><td>ROVIK.LTX</td><td align="right">1290</td><td>Text</td></tr>
+<tr><td>HJALSING.LTX</td><td align="right">1369</td><td>Text</td></tr>
+<tr><td>GUDDASUN.LTX</td><td align="right">690</td><td>Text</td></tr>
+<tr><td>KORD.LTX</td><td align="right">1170</td><td>Text</td></tr>
+<tr><td>TREBAN.LTX</td><td align="right">937</td><td>Text</td></tr>
+<tr><td>ARYN.LTX</td><td align="right">841</td><td>Text</td></tr>
+<tr><td>RUNINSHA.LTX</td><td align="right">908</td><td>Text</td></tr>
+<tr><td>OTTARJE.LTX</td><td align="right">2277</td><td>Text</td></tr>
+<tr><td>SKJAL.LTX</td><td align="right">1666</td><td>Text</td></tr>
+<tr><td>PREM.LTX</td><td align="right">1635</td><td>Text</td></tr>
+<tr><td>DASPOTA.LTX</td><td align="right">433</td><td>Text</td></tr>
+<tr><td>RYBON.LTX</td><td align="right">406</td><td>Text</td></tr>
+<tr><td>LJASDAHL.LTX</td><td align="right">808</td><td>Text</td></tr>
+<tr><td>VARNHEIM.LTX</td><td align="right">2195</td><td>Text</td></tr>
+<tr><td>VAERMHAG.LTX</td><td align="right">1519</td><td>Text</td></tr>
+<tr><td>TYLDON.LTX</td><td align="right">664</td><td>Text</td></tr>
+<tr><td>VIDSAND.LTX</td><td align="right">1396</td><td>Text</td></tr>
+<tr><td>BRENDHIL.LTX</td><td align="right">1182</td><td>Text</td></tr>
+<tr><td>MANRIN.LTX</td><td align="right">1466</td><td>Text</td></tr>
+<tr><td>F_TJOILA.LTX</td><td align="right">1411</td><td>Text</td></tr>
+<tr><td>F_ANGBOD.LTX</td><td align="right">1181</td><td>Text</td></tr>
+<tr><td>HJALLAND.LTX</td><td align="right">98</td><td>Text</td></tr>
+<tr><td>L_RUNIN.LTX</td><td align="right">130</td><td>Text</td></tr>
+</table>
+
+
+== [[DAT (Stadt)|Stadt-Layout]] ==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>THORWAL.DAT</td><td align="right">1140</td><td>Stadt Layout</td></tr>
+<tr><td>SERSKE.DAT</td><td align="right">386</td><td>Stadt Layout</td></tr>
+<tr><td>BREIDA.DAT</td><td align="right">428</td><td>Stadt Layout</td></tr>
+<tr><td>PEILINEN.DAT</td><td align="right">398</td><td>Stadt Layout</td></tr>
+<tr><td>ROVAMUND.DAT</td><td align="right">434</td><td>Stadt Layout</td></tr>
+<tr><td>NORDVEST.DAT</td><td align="right">416</td><td>Stadt Layout</td></tr>
+<tr><td>KRAVIK.DAT</td><td align="right">368</td><td>Stadt Layout</td></tr>
+<tr><td>SKELELLE.DAT</td><td align="right">416</td><td>Stadt Layout</td></tr>
+<tr><td>MERSKE.DAT</td><td align="right">398</td><td>Stadt Layout</td></tr>
+<tr><td>EFFERDUN.DAT</td><td align="right">458</td><td>Stadt Layout</td></tr>
+<tr><td>TJOILA.DAT</td><td align="right">356</td><td>Stadt Layout</td></tr>
+<tr><td>RUKIAN.DAT</td><td align="right">368</td><td>Stadt Layout</td></tr>
+<tr><td>ANGBODIRTAL.DAT</td><td align="right">374</td><td>Stadt Layout</td></tr>
+<tr><td>AUPLOG.DAT</td><td align="right">368</td><td>Stadt Layout</td></tr>
+<tr><td>VILNHEIM.DAT</td><td align="right">452</td><td>Stadt Layout</td></tr>
+<tr><td>BODON.DAT</td><td align="right">338</td><td>Stadt Layout</td></tr>
+<tr><td>OBERORKEN.DAT</td><td align="right">524</td><td>Stadt Layout</td></tr>
+<tr><td>PHEXCAER.DAT</td><td align="right">834</td><td>Stadt Layout</td></tr>
+<tr><td>GROENVEL.DAT</td><td align="right">350</td><td>Stadt Layout</td></tr>
+<tr><td>FELSTEYN.DAT</td><td align="right">392</td><td>Stadt Layout</td></tr>
+<tr><td>EINSIEDL.DAT</td><td align="right">338</td><td>Stadt Layout</td></tr>
+<tr><td>ORKANGER.DAT</td><td align="right">380</td><td>Stadt Layout</td></tr>
+<tr><td>CLANEGH.DAT</td><td align="right">458</td><td>Stadt Layout</td></tr>
+<tr><td>LISKOR.DAT</td><td align="right">422</td><td>Stadt Layout</td></tr>
+<tr><td>THOSS.DAT</td><td align="right">380</td><td>Stadt Layout</td></tr>
+<tr><td>TJANSET.DAT</td><td align="right">392</td><td>Stadt Layout</td></tr>
+<tr><td>ALA.DAT</td><td align="right">350</td><td>Stadt Layout</td></tr>
+<tr><td>ORVIL.DAT</td><td align="right">452</td><td>Stadt Layout</td></tr>
+<tr><td>OVERTHORN.DAT</td><td align="right">434</td><td>Stadt Layout</td></tr>
+<tr><td>ROVIK.DAT</td><td align="right">374</td><td>Stadt Layout</td></tr>
+<tr><td>HJALSING.DAT</td><td align="right">416</td><td>Stadt Layout</td></tr>
+<tr><td>GUDDASUN.DAT</td><td align="right">410</td><td>Stadt Layout</td></tr>
+<tr><td>KORD.DAT</td><td align="right">440</td><td>Stadt Layout</td></tr>
+<tr><td>TREBAN.DAT</td><td align="right">344</td><td>Stadt Layout</td></tr>
+<tr><td>ARYN.DAT</td><td align="right">356</td><td>Stadt Layout</td></tr>
+<tr><td>RUNINSHA.DAT</td><td align="right">374</td><td>Stadt Layout</td></tr>
+<tr><td>OTTARJE.DAT</td><td align="right">404</td><td>Stadt Layout</td></tr>
+<tr><td>SKJAL.DAT</td><td align="right">446</td><td>Stadt Layout</td></tr>
+<tr><td>PREM.DAT</td><td align="right">774</td><td>Stadt Layout</td></tr>
+<tr><td>DASPOTA.DAT</td><td align="right">452</td><td>Stadt Layout</td></tr>
+<tr><td>RYBON.DAT</td><td align="right">356</td><td>Stadt Layout</td></tr>
+<tr><td>LJASDAHL.DAT</td><td align="right">434</td><td>Stadt Layout</td></tr>
+<tr><td>VARNHEIM.DAT</td><td align="right">446</td><td>Stadt Layout</td></tr>
+<tr><td>VAERMHAG.DAT</td><td align="right">386</td><td>Stadt Layout</td></tr>
+<tr><td>TYLDON.DAT</td><td align="right">398</td><td>Stadt Layout</td></tr>
+<tr><td>VIDSAND.DAT</td><td align="right">428</td><td>Stadt Layout</td></tr>
+<tr><td>BRENDHIL.DAT</td><td align="right">356</td><td>Stadt Layout</td></tr>
+<tr><td>MANRIN.DAT</td><td align="right">440</td><td>Stadt Layout</td></tr>
+<tr><td>FTJOILA.DAT</td><td align="right">350</td><td>Stadt Layout</td></tr>
+<tr><td>FANGBODI.DAT</td><td align="right">350</td><td>Stadt Layout</td></tr>
+<tr><td>HJALLAND.DAT</td><td align="right">332</td><td>Stadt Layout</td></tr>
+<tr><td>RUNIN.DAT</td><td align="right">356</td><td>Stadt Layout</td></tr>
+</table>
+
+== [[DSA1 ROUTEN|Reiserouten]] ==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>[[DSA1_ROUTEN|LROUT.DAT]]</td><td align="right">7532</td><td>LandROUTen</td></tr>
+<tr><td>[[DSA1_ROUTEN|SROUT.DAT]]</td><td align="right">5876</td><td>SeeROUTen</td></tr>
+<tr><td>[[DSA1_ROUTEN|HSROUT.DAT]]</td><td align="right">3756</td><td>HochSeeROUTen</td></tr>
+</table>
+
+
+== [[CHR/NPC|NPC-Charaktere]] ==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>NARIELL.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+<tr><td>HARIKA.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+<tr><td>CURIAN.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+<tr><td>ARDORA.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+<tr><td>GARSVIK.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+<tr><td>ERWO.NPC</td><td align="right">1754</td><td>NSC-Charakter</td></tr>
+</table>
+
+
+== Dungeon Layouts ([[DNG]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>SHIP.DNG</td><td align="right">1920</td><td>Dungeon Layout</td></tr>
+<tr><td>F046.DNG</td><td align="right">640</td><td>Dungeon Layout</td></tr>
+<tr><td>F051.DNG</td><td align="right">640</td><td>Dungeon Layout</td></tr>
+<tr><td>F061.DNG</td><td align="right">320</td><td>Dungeon Layout</td></tr>
+<tr><td>F076.DNG</td><td align="right">320</td><td>Dungeon Layout</td></tr>
+<tr><td>F094.DNG</td><td align="right">640</td><td>Dungeon Layout</td></tr>
+<tr><td>F100.DNG</td><td align="right">960</td><td>Dungeon Layout</td></tr>
+<tr><td>F108.DNG</td><td align="right">320</td><td>Dungeon Layout</td></tr>
+<tr><td>F126.DNG</td><td align="right">960</td><td>Dungeon Layout</td></tr>
+<tr><td>F129.DNG</td><td align="right">960</td><td>Dungeon Layout</td></tr>
+<tr><td>F131.DNG</td><td align="right">320</td><td>Dungeon Layout</td></tr>
+<tr><td>OBER.DNG</td><td align="right">640</td><td>Dungeon Layout</td></tr>
+<tr><td>PREM.DNG</td><td align="right">320</td><td>Dungeon Layout</td></tr>
+<tr><td>THORWAL.DNG</td><td align="right">1600</td><td>Dungeon Layout</td></tr>
+<tr><td>FINAL.DNG</td><td align="right">1280</td><td>Dungeon Layout</td></tr>
+</table>
+
+
+== Dungeon Events ([[DDT]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>SHIP.DDT</td><td align="right">514</td><td>Dungeon Events: Totenschiff</td></tr>
+<tr><td>F046.DDT</td><td align="right">450</td><td>Dungeon Events: Eine verfallene Herberge</td></tr>
+<tr><td>F051.DDT</td><td align="right">455</td><td>Dungeon Events: Die Spinnenhöhle</td></tr>
+<tr><td>F061.DDT</td><td align="right">83</td><td>Dungeon Events: Ein Wolfsbau (Ottarje-Orvil)</td></tr>
+<tr><td>F076.DDT</td><td align="right">111</td><td>Dungeon Events: Eine Höhle mit Goblins (Felsteyn-Orkanger)</td></tr>
+<tr><td>F094.DDT</td><td align="right">218</td><td>Dungeon Events: Eine Höhle mit dem Daspotaschatz (Rybon-Thoss)</td></tr>
+<tr><td>F100.DDT</td><td align="right">231</td><td>Dungeon Events: Eine Ruine mit einem Magier (Rybon-Thoss)</td></tr>
+<tr><td>F108.DDT</td><td align="right">183</td><td>Dungeon Events: Eine Höhle mit Orks (Phexcaer-Skelellen)</td></tr>
+<tr><td>F126.DDT</td><td align="right">441</td><td>Dungeon Events: Ein Gewölbe mit Namenlosen-Paktieren (Ljasdahl-Ljasdahl)</td></tr>
+<tr><td>F129.DDT</td><td align="right">399</td><td>Dungeon Events: Eine Höhle mit einem Drachen (Leuchtturm Runin-Runinshaven)</td></tr>
+<tr><td>F131.DDT</td><td align="right">246</td><td>Dungeon Events: Eine Piratenhöhle (Brendhil-Manrin)</td></tr>
+<tr><td>OBER.DDT</td><td align="right">179</td><td>Dungeon Events: Ein Dungeon in Oberorken</td></tr>
+<tr><td>PREM.DDT</td><td align="right">96</td><td>Dungeon Events: Eine verlassene Mine in Prem</td></tr>
+<tr><td>THORWAL.DDT</td><td align="right">562</td><td>Dungeon Events: Die alte Zwingfeste in Thorwal</td></tr>
+<tr><td>FINAL.DDT</td><td align="right">332</td><td>Dungeon Events: Eine Burgruine mit Hyggelik (Phexcaer-Skelellen, Phexcaer-Vilnheim)</td></tr>
+</table>
+
+
+== Dungeontexte ([[DTX]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>SHIP.DTX</td><td align="right">3498</td><td>Dungeontexte: Totenschiff (inkl. Dialog mit Ardora von Greifenfurt)</td></tr>
+<tr><td>F046.DTX</td><td align="right">4712</td><td>Dungeontexte: Eine verfallene Herberge (Daspota-Ottarje)</td></tr>
+<tr><td>F051.DTX</td><td align="right">2770</td><td>Dungeontexte: Die Spinnenhöhle (Ottarje-Skjal)</td></tr>
+<tr><td>F061.DTX</td><td align="right">2290</td><td>Dungeontexte: Ein Wolfsbau (Ottarje-Orvil)</td></tr>
+<tr><td>F076.DTX</td><td align="right">1492</td><td>Dungeontexte: Eine Höhle mit Goblins (Felsteyn-Orkanger)</td></tr>
+<tr><td>F094.DTX</td><td align="right">4101</td><td>Dungeontexte: Eine Höhle mit dem Daspotaschatz (Rybon-Thoss)</td></tr>
+<tr><td>F100.DTX</td><td align="right">1567</td><td>Dungeontexte: Eine Ruine mit einem Magier (Rybon-Thoss)</td></tr>
+<tr><td>F108.DTX</td><td align="right">2270</td><td>Dungeontexte: Eine Höhle mit Orks (Phexcaer-Skelellen)</td></tr>
+<tr><td>F126.DTX</td><td align="right">5054</td><td>Dungeontexte: Ein Gewölbe mit Namenlosen-Paktieren (Ljasdahl-Ljasdahl)</td></tr>
+<tr><td>F129.DTX</td><td align="right">3885</td><td>Dungeontexte: Eine Höhle mit einem Drachen (Leuchtturm Runin-Runinshaven)</td></tr>
+<tr><td>F131.DTX</td><td align="right">2536</td><td>Dungeontexte: Eine Piratenhöhle (Brendhil-Manrin)</td></tr>
+<tr><td>OBER.DTX</td><td align="right">2983</td><td>Dungeontexte: Ein Dungeon in Oberorken</td></tr>
+<tr><td>PREM.DTX</td><td align="right">2691</td><td>Dungeontexte: Eine verlassene Mine in Prem</td></tr>
+<tr><td>THORWAL.DTX</td><td align="right">8165</td><td>Dungeontexte: Die alte Zwingfeste in Thorwal</td></tr>
+<tr><td>FINAL.DTX</td><td align="right">5448</td><td>Dungeontexte: Eine Burgruine mit Hyggelik (Phexcaer-Skelellen, Phexcaer-Vilnheim)</td></tr>
+</table>
+
+
+== Musik Extended MIDI ([[XMI]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Titel</b></td></tr>
+<tr><td>CAMP.XMI</td><td align="right">10926</td><td>Hero's camp</td></tr>
+<tr><td>COMBAT.XMI</td><td align="right">11196</td><td>Down at the blue</td></tr>
+<tr><td>DUNGEON.XMI</td><td align="right">3530</td><td>Apydia</td></tr>
+<tr><td>HEALER.XMI</td><td align="right">3390</td><td>The healing man</td></tr>
+<tr><td>INN.XMI</td><td align="right">15830</td><td>A hospital place</td></tr>
+<tr><td>SUMMARY.XMI</td><td align="right">8732</td><td>Summary</td></tr>
+<tr><td>TEMPLE.XMI</td><td align="right">9202</td><td>Temple of dark world</td></tr>
+<tr><td>TERMS.XMI</td><td align="right">15406</td><td>Come to terms</td></tr>
+<tr><td>THORWAL.XMI</td><td align="right">15872</td><td>Thorwal</td></tr>
+<tr><td>SMITH.XMI</td><td align="right">14512</td><td>Swordforge</td></tr>
+<tr><td>VICTORY.XMI</td><td align="right">6690</td><td>Victory</td></tr>
+</table>
+
+
+== Klangzubehör ([[SAMPLE.AD]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>[[SAMPLE.AD]]</td><td align="right">3442</td><td>Miles Sound System: Global Timbre Library</td></tr>
+</table>
+
+
+== Sounds ([[VOC]])==
+<table border="1" tabletype="white" width="70%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>FX1.VOC</td><td align="right">4154</td><td>Sound: Pling (Menüpunkt anklicken)</td></tr>
+<tr><td>FX2.VOC</td><td align="right">7004</td><td>Sound: Rülpsen (Held betrunken)</td></tr>
+<tr><td>FX3.VOC</td><td align="right">3447</td><td>Sound: Pling (Menü öffnen)</td></tr>
+<tr><td>FX4.VOC</td><td align="right">1490</td><td>Sound: Leer ???</td></tr>
+<tr><td>FX5.VOC</td><td align="right">1490</td><td>Sound: Leer ???</td></tr>
+<tr><td>FX6.VOC</td><td align="right">1490</td><td>Sound: Leer ???</td></tr>
+<tr><td>FX7.VOC</td><td align="right">14797</td><td>Sound: Todesschrei (weiblich)</td></tr>
+<tr><td>FX8.VOC</td><td align="right">6741</td><td>Sound: Todesschrei (männlich)</td></tr>
+<tr><td>FX9.VOC</td><td align="right">15898</td><td>Sound: Waffenklirren 1</td></tr>
+<tr><td>FX10.VOC</td><td align="right">19914</td><td>Sound: Waffenklirren 2</td></tr>
+<tr><td>FX11.VOC</td><td align="right">19700</td><td>Sound: ???</td></tr>
+<tr><td>FX12.VOC</td><td align="right">5177</td><td>Sound: Faustschlag (waffenloser Kampf)</td></tr>
+<tr><td>FX13.VOC</td><td align="right">12961</td><td>Sound: Tür ???</td></tr>
+<tr><td>FX14.VOC</td><td align="right">18157</td><td>Sound: Tür einrennen</td></tr>
+<tr><td>FX15.VOC</td><td align="right">17412</td><td>Sound: Tür öffnen/schließen</td></tr>
+<tr><td>FX16.VOC</td><td align="right">19117</td><td>Sound: ???</td></tr>
+<tr><td>FX17.VOC</td><td align="right">19775</td><td>Sound: Zaubern</td></tr>
+<tr><td>FX18.VOC</td><td align="right">10856</td><td>Sound: ???</td></tr>
+</table>
+
+
+== Grafiken ==
+===[[BOB|BOB Animations Archive]]===
+{| border="1" width="100%"
+! Dateiname || Größe (Bytes) || Funktion
+|-
+| [[ANIS]]     || align="right" | 436674 || Archiv mit Animationsbildern
+|-
+| ANIS.[[TAB]] || align="right" | 148    || Offsets der einzelnen Objekte in [[ANIS|ANIS]]
+|}
+
+===[[DSA1_Figures|NVF Animations Archive]]===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>[[DSA1_Figures|MONSTER]]</td><td align="right">487040</td><td>Archiv mit Crunchmode 2 Dateien</td></tr>
+<tr><td>MONSTER.TAB</td><td align="right">148</td><td>Offsets der einzelnen Objekte in [[DSA1_Figures|MONSTER]]</td></tr>
+<tr><td>[[DSA1_Figures|MFIGS]]</td><td align="right">556589</td><td>Archiv mit Crunchmode 2 Dateien</td></tr>
+<tr><td>MFIGS.TAB</td><td align="right">176</td><td>Offsets der einzelnen Objekte in [[DSA1_Figures|MFIGS]]</td></tr>
+<tr><td>[[DSA1_Figures|WFIGS]]</td><td align="right">556745</td><td>Archiv mit Crunchmode 2 Dateien</td></tr>
+<tr><td>WFIGS.TAB</td><td align="right">176</td><td>Offsets der einzelnen Objekte in [[DSA1_Figures|WFIGS]]</td></tr>
+</table>
+
+===Crunchmode-Dateien mit Farbpalette ([[NVF]])===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td><td><b>Kompression</b></td></tr>
+<tr><td>GUERTEL.NVF</td><td align="right">67387</td><td>Bilderfolge: Gürtel anlegen</td><td>Crunchmode 5</td></tr>
+<tr><td>FACE.NVF</td><td align="right">59116</td><td>Bilder: Einleitung-Finale</td><td>Crunchmode 5</td></tr>
+<tr><td>HYGBACK.NVF</td><td align="right">53043</td><td>Hyggeliks Anim.: übergibt Schwert / Hintergund</td><td>Crunchmode 4</td></tr>
+<tr><td>HYGGELIK.NVF</td><td align="right">52978</td><td>Hyggeliks Anim.: übergibt Schwert / bewegte Körper-&Schwertteile</td><td>Crunchmode 5</td></tr>
+<tr><td>SHIPSL.NVF</td><td align="right">155745</td><td>Texturen: Dungeon Todesschiff</td><td>Crunchmode 5</td></tr>
+<tr><td>STONESL.NVF</td><td align="right">188299</td><td>Texturen: Dungeon</td><td>Crunchmode 5</td></tr>
+<tr><td>MARBLESL.NVF</td><td align="right">159140</td><td>Texturen: Dungeon</td><td>Crunchmode 5</td></tr>
+<tr><td>TFLOOR1.NVF</td><td align="right">3401</td><td>Texturen</td><td>Crunchmode 5</td></tr>
+<tr><td>TFLOOR2.NVF</td><td align="right">29765</td><td>Texturen</td><td>Crunchmode 5</td></tr>
+<tr><td>TDIVERSE.NVF</td><td align="right">23249</td><td>Texturen: Tempel, Wegweiser</td><td>Crunchmode 5</td></tr>
+<tr><td>SKARTE.NVF</td><td align="right">20793</td><td>10 Teile der Schatzkarte</td><td>Crunchmode 3</td></tr>
+<tr><td>OUTRO1.NVF</td><td align="right">13449</td><td>Outro: Toter Ork</td><td>Crunchmode 2</td></tr>
+<tr><td>OUTRO2.NVF</td><td align="right">11817</td><td>Outro: Ork-Feldherr</td><td>Crunchmode 2</td></tr>
+<tr><td>OUTRO3.NVF</td><td align="right">6545</td><td>Outro: Helden übergeben Grimring</td><td>Crunchmode 2</td></tr>
+<tr><td>LTURM.NVF</td><td align="right">21533</td><td>Texturen: Leuchtturm</td><td>Crunchmode 5</td></tr>
+</table>
+
+===Crunchmode-Dateien ohne Farbpalette ([[NVF]])===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td><td><b>Kompression</b></td></tr>
+<tr><td>COMPASS</td><td align="right">2167</td><td>Kompass</td><td>Crunchmode 2</td></tr>
+<tr><td>FINGER.NVF</td><td align="right">21545</td><td>Texturen: Schwarzer Finger</td><td>Crunchmode 5</td></tr>
+<tr><td>HOUSE1.NVF</td><td align="right">57440</td><td>Texturen: Haus</td><td>Crunchmode 5</td></tr>
+<tr><td>HOUSE2.NVF</td><td align="right">54104</td><td>Texturen: Haus</td><td>Crunchmode 5</td></tr>
+<tr><td>HOUSE3.NVF</td><td align="right">57103</td><td>Texturen: Haus</td><td>Crunchmode 5</td></tr>
+<tr><td>HOUSE4.NVF</td><td align="right">55382</td><td>Texturen: Haus</td><td>Crunchmode 5</td></tr>
+<tr><td>OBJECTS.NVF</td><td align="right">2323</td><td>Sonstiges:Uhr/Kreise von der Karte</td><td>Crunchmode 3</td></tr>
+<tr><td>SPLASHES.DAT</td><td align="right">953</td><td>2*32x32 Bilder Feuerwerk</td><td>Crunchmode 4</td></tr>
+<tr><td>TEMPICON</td><td align="right">6199</td><td>Symbole der Götter</td><td>Crunchmode 2</td></tr>
+<tr><td>GGSTS.NVF</td><td align="right">16771</td><td>Icons der Gegenstände</td><td>Crunchmode 2</td></tr>
+<tr><td>FIGHTOBJ.NVF</td><td align="right">16919</td><td>Gegenstände aus ISO-Kämpfen</td><td>Crunchmode 3</td></tr>
+<tr><td>WEAPONS.NVF</td><td align="right">6483</td><td>Anteile von Kampfanmationen</td><td>Crunchmode 2</td></tr>
+<tr><td>SPELLOBJ.NVF</td><td align="right">3935</td><td>Zaubersprüche aus ISO-Kämpfen</td><td>Crunchmode 3</td></tr>
+</table>
+
+=== PowerPack Bilder ohne Farbpalette ([[NVF]])===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>PLAYM_UK</td><td align="right">10672</td><td>Bildschirmmaske</td></tr>
+<tr><td>PLAYM_US</td><td align="right">10672</td><td>Bildschirmmaske</td></tr>
+<tr><td>ZUSTA_UK</td><td align="right">5344</td><td>Hintergrund: Zustandsübersicht</td></tr>
+<tr><td>ZUSTA_US</td><td align="right">5344</td><td>Hintergrund: Zustandsübersicht</td></tr>
+</table>
+
+=== PowerPack Bilder mit Farbpalette ([[NVF]])===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td></tr>
+<tr><td>BUCH.DAT</td><td align="right">15776</td><td>Hintergrund: Spielstand</td></tr>
+<tr><td>KCBACK.DAT</td><td align="right">17400</td><td>Kampf City Background</td></tr>
+<tr><td>KCLBACK.DAT</td><td align="right">14412</td><td>Kampf City Background</td></tr>
+<tr><td>KDBACK.DAT</td><td align="right">14648</td><td>Kampf Dungeon Background</td></tr>
+<tr><td>KDLBACK.DAT</td><td align="right">11088</td><td>Kampf Dungeon Background</td></tr>
+<tr><td>KLBACK.DAT</td><td align="right">19044</td><td>Kampf Landscape Background</td></tr>
+<tr><td>KLLBACK.DAT</td><td align="right">14140</td><td>Kampf Landscape Background</td></tr>
+<tr><td>KSBACK.DAT</td><td align="right">10880</td><td>Kampf Ship Background</td></tr>
+<tr><td>KSLBACK.DAT</td><td align="right">11324</td><td>Kampf Ship Background</td></tr>
+</table>
+
+=== Grafik-Sonstiges ([[NVF]])===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Dateiname</b></td><td align="center"><b>Größe (Bytes)</b></td><td><b>Funktion</b></td><td><b>Kompression</b></td></tr>
+<tr><td>[[KARTE.DAT]]</td><td align="right">64098</td><td>Landkarte Thorwal und Umgebung</td></tr>
+<tr><td>SKULL.NVF</td><td align="right">64194</td><td>Bild: GameOver</td><td>unkomprimiert</td></tr>
+
+<tr><td>BICONS</td><td align="right">5184</td><td>Blank Icons: 9 * 24*24 * 8bit </td></tr>
+<tr><td>ICONS</td><td align="right">32450</td><td>Icons: 55 * 24x24 * 8bit</td></tr>
+<tr><td>SPSTAR.NVF</td><td align="right">3072</td></tr>
+<tr><td>IN_HEADS.NVF</td><td align="right">72704</td><td>Image: 71 * 32x32 * 8bit</td></tr>
+<tr><td>POPUP.DAT</td><td align="right">256</td><td>Image: 104x16 (13 * 8x16 * 8bit)</td><td>Amiga PowerPacker</td></tr>
+</table>
+[[Kategorie:DSA1]][[Kategorie:Archiv]]
