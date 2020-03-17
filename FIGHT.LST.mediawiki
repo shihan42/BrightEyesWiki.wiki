@@ -1,0 +1,91 @@
+==Allgemein==
+CAMPFIGHT - man wird bei Nacht im Wildnislager angegriffen<br>
+CITYFIGHT - Kaempfe mit der Stadtgarde, mir nicht ganz klar wie man die ausloest<br>
+DASP - Daspota-Kaempfe<br>
+DCAMPFIGHT - man wird im Dungeonlager angegriffen (hier findet sich auch der Kampf gegen mehrere Oger nach dem Kunar gefragt hat)<br>
+DFIN - Hyggelik<br>
+DOBE - Zwergendungeon. Und angeblich soll es hier einen Lindwurm geben!<br>
+DPRE - Mine in Prem<br>
+DTH0 - Zwingfeste<br>
+F - diverse Dungeons, Gorah, Endkampf etc. Es ist auch ein Kampf gegen den Drachen auf Runin vorgesehen!<br>
+F046 - verfallene Herberge <br>
+F051 - Spinnenhöhle <br>
+F061 - Wolfsbau <br>
+F064 - Kampf mit Gorah <br>
+F066 - Kampf mit den Steppenhunden nahe des Bachlaufs bei Ala <br>
+F076 - Goblinhöhle <br>
+F094 - Daspotaschatzhöhle <br>
+F100 - Ruine des Schwarzmagiers <br>
+F108 - Orkhöhle <br>
+F126 - Tempel des Namenlosen <br>
+F129 - Drachenhort <br>
+F131 - Piratenhöhle <br>
+LAND_FIGHT - gibt's nur einen, und ein "FOREST GNOME" tritt dabei auf. Hab' ich noch nie gesehen...<br>
+PHEX - Phexcaer<br>
+S - Piratenangriff<br>
+SHIP - Totenschiff<br>
+THOR - Ottaskins in Thorwal<br>
+WILD - man wird bei Tag auf der Strasse angegriffen - die meisten von diesen hab' ich aber auch noch nie gesehen<br>
+ZUFALL_LAND - dito. Schade, die meisten interessanten Kaempfe haben's nicht ins Spiel geschafft<br>
+
+
+
+Erstmal zur Klarifikation: Kampfbeute ist immer Teil der Kampfdefinition und nie Teil der Gegnerdefinition. Dass viele Gegnertypen in fast allen Kaempfen dieselbe Beute hinterlassen ist manuell so eingestellt und nicht Auswirkung eines grundlegenden Zusammenhangs irgendeiner Art.
+
+Variable Beute bei Flucht ist etwas, dass ich noch nicht beobachtet habe, aber Zurgrimms Bericht klingt sehr ueberzeugend. Ich werd' mir den fraglichen Kampf auch nochmal naeher ansehen. Der einzige mir bekannte Kampf, bei dem mit Sicherheit die Beute von der in meiner Liste angegebenen abweicht, ist der Ottaskin-Kampf - gemaess der Definition soll man hier 3 Skrajas, 2 Entermesser, 2 Dolche, 2 Rapiere, 3 Silberschmuck, 1 Streitaxt und 1 Runenknochen (!) erhalten, wovon man aber im Spiel weniger als die Haelfte wirklich angeboten bekommt. Ich bin mir ziemlich sicher, dass dies nichts mit der Anzahl der geflohenen Gegner zu tun hat, da ich sicherlich schon alle 10 niedergemetzelt habe und trotzdem noch nie den Runenknochen gekriegt hab'.
+Wie dem auch sei, es bedeutet jedenfalls dass die wirkliche Beute unter Umstaenden von der in der Kampfdefinition gegebenen Liste abweichen *kann*, ohne dass ein Mechanismus dafuer ersichtlich waere (hex-flags).
+
+Wie Kunar schon sagt, kann man aus den Kampfnamen oft ableiten, ob es sich um verschiede Versionen eines Kampfes handelt, da diese anders als normale Kaempfe einen Buchstaben nach der Zahl haben (DTHO21A und DTHO21B, zum Beispiel). Leider haben aber auch Kaempfe, die zu verschiedenen Zeitpunkten am selben Ort stattfinden, oft dieses Namens-Schema...
+
+Mir bekannte Alternativkaempfe:
+
+    * DTHO21A/B - Grosser Kampf 2. Ebene Zwingfestung, 6 oder 8 Raeuber
+    * F05114A/B, F05116A/B - Grosse Kaempfe in der Spinnenhoehle, Hohepriester hier oder da
+    * F075A/B/C - Raeuberlager Felsteyn-Orkanger, 6, 12 oder 13 Raeuber je nachdem ob man einen oder beide der Ueberfaellkaempfe hinter sich hat.
+
+
+Es gibt noch etliche weitere, aber die meisten scheinen nicht implementiert worden zu sein.
+
+==Aufbau==
+Die ersten beiden Bytes (Word) sind die Anzahl der Einträge in der Datei.
+Somit ist ein Eintrag für einen Kampf 216 Bytes lang.
+
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00 - 0x13 (00 - 19)</td><td>char[20]</td><td>Name</td></tr>
+<tr><td>0x14 - 0x15 (20 - 21)</td><td>s16</td><td>Nummer des Scenarios</td></tr>
+<tr><td>0x16 - 0x79 (22 - 121)</td><td></td><td>Gegner (a 5 Byte; maximal 20 Gegner)</td></tr>
+<tr><td>0x7A - 0x95 (122 - 149)</td><td></td><td>7 Spieler (a 4 Byte)</td></tr>
+<tr><td>0x96 - 0xD1 (150 - 209)</td><td></td><td>Beute</td></tr>
+<tr><td>0xD2 - 0xD3 (210 - 211)</td><td>s16</td><td>Dukaten</td></tr>
+<tr><td>0xD4 - 0xD5 (212 - 213)</td><td>s16</td><td>Silberstücke</td></tr>
+<tr><td>0xD6 - 0xD7 (214 - 215)</td><td>s16</td><td>Heller</td></tr>
+</table>
+
+Die Gegner-Daten sehen wie folgt aus:
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00</td><td>ID des Gegners (siehe MONSTER.DAT)</td><td>nicht geprüft</td></tr>
+<tr><td>0x01</td><td>Position y-Achse</td><td>nicht geprüft</td></tr>
+<tr><td>0x02</td><td>Position x-Achse</td><td>nicht geprüft</td></tr>
+<tr><td>0x03</td><td>Blickrichtung</td><td>nicht geprüft</td></tr>
+<tr><td>0x04</td><td>Runde des Erscheinens (beginnend mit 0)</td><td>nicht geprüft</td></tr>
+</table>
+
+Die Spieler-Daten sehen wie folgt aus:
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00</td><td>Position y-Achse</td><td>nicht geprüft</td></tr>
+<tr><td>0x01</td><td>Position x-Achse</td><td>nicht geprüft</td></tr>
+<tr><td>0x02</td><td>Blickrichtung</td><td>nicht geprüft</td></tr>
+<tr><td>0x03</td><td>Startrunde</td><td>nicht geprüft</td></tr>
+</table>
+Die Startrunde ist meist mit 0x00 belegt, nur bei Überraschungskämpfen Nachts auf das Camp sind sie mit 0x01 belegt, wodurch die Gegner zuerst ziehen können.
+
+Beute:
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00</td><td>ID Gegenstand</td><td>nicht geprüft</td></tr>
+<tr><td>0x01</td><td>immer 0</td><td>nicht geprüft</td></tr>
+</table>
+
+==Kämpfe außerhalb der FIGHT.LST==
+Für DSA2 gibt es weitere Kämpfe in der SCHWEIF.EXE / STAR.EXE; siehe dazu [http://www.crystals-dsa-foren.de/showthread.php?tid=4806&pid=143682#pid143682 Forums-Beitrag #38 von Jandor] im Faden "Liste aller Kämpfe"
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
