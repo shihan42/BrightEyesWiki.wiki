@@ -1,0 +1,10 @@
+=Beschreibung=
+FANPRO.NVF ist ein Bild im Crunchmode 2.
+Es wird beim Intro von [[GEN.EXE]] als Zweites angezeigt.<br>
+Das Bild wird im VGA-Modus 0x13 (320x200x256) angezeigt.<br>
+Die Bildposition (von Links oben als Ursprung (0,0) betrachtet) ist an der Postion (60,50).<br>
+Die Breite beträgt 200px, die Höhe beträgt 100px.<br>
+=Farbpalette=
+Die Farbpalette befindet sich am Ende der Datei und hat 32 Einträge.
+
+[[Kategorie:DSA1]]
