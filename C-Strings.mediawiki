@@ -1,0 +1,46 @@
+In den DTX und LTX Dateien sowie die Textpassagen am Ende der TLK Dateien ist in C-Strings (char-arrays, '\0' bezeichnet das Ende des Strings) gespeichert, dabei gibt es einige Ausnahmen im encoding:<br><br>
+<center><table border="1" tabletype="white" width="60%">
+<tr>
+<td><b>char value</b></td>
+<td><b>Zeichen</b></td>
+</tr>
+<tr>
+<td>60</td>
+<td>" (Anführungszeichen am Anfang)</td>
+</tr>
+<tr>
+<td>62</td>
+<td>" (Anführungszeichen am Ende)</td>
+</tr>
+<tr>
+<td>64</td>
+<td>'\n' (wie C newline escape character )</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Ä</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Ö</td>
+</tr>
+<tr>
+<td>154</td>
+<td>Ü</td>
+</tr>
+<tr>
+<td>240</td>
+<td>"Roter Text"-Ende (wie HTML)</td>
+</tr>
+<tr>
+<td>241</td>
+<td>"Roter Text"-Anfang (wie HTML)</td>
+</tr>
+</table></center>
+<br><br>
+Es kann vorkommen das in einem String ein Begriff abgelegt ist der in Einzahl
+und Mehrzahl (z.B. in MONNAMES) representiert wird, hierbei sind innerhalb des Strings drei
+Substrings durch zwei '.' getrennt. Der erste Substring representiert das
+was beide Möglichkeiten gemeinsam haben, danach kommt jeweils ein Substring der
+des jeweiligen Endes.
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
