@@ -1,0 +1,56 @@
+=Sternenschweif=
+Skin-Texturen der .[[3D]] Modelle.
+
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+|24 byte string
+|Copyright Information
+|rowspan="5" valign="top"|Header: 38 bytes
+|-
+|4 byte string
+|Identifizierung (= "ROH\0")
+|-
+|2 byte integer (unsigned)
+|Breite der Textur -1 (d.h. Byte-Inhalt +1 = Breite)
+|-
+|2 byte integer (unsigned)
+|Höhe der Textur -1 (d.h. Byte-Inhalt +1 = Höhe)
+|-
+|2 byte integer (unsigned)
+|Anzahl der Farben (m)
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe 1: Rot (* 4 = 0-255)
+|rowspan="7" valign="top"|Palette: m * 3 bytes
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe 1: Grün (* 4 = 0-255)
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe 1: Blau (* 4 = 0-255)
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|colspan="2" align="center"|...
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe m: Rot (* 4 = 0-255)
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe m: Grün (* 4 = 0-255)
+|- bordercolor="#a0a0a0" bgcolor="#a0a0a0"
+|1 byte integer (unsigned)
+|Farbe m: Blau (* 4 = 0-255)
+|-
+|Breite*Höhe bytes
+|Pixeldaten
+|Pixeldatenblock: variabel
+|}
+
+=Schatten über Riva=
+Sound-Roh-Daten für Cutscences: PCM unsigned 8-bit, mono 22050 Hz
+
+siehe: [http://audacity.sourceforge.net/ Audacity] (File\Import\Raw data...)
+
+Unter Linux:
+ aplay -t raw -c 1 -f U8 -r 22500 <Dateiname>
+
+[[Kategorie:DSA2]][[Kategorie:DSA3]][[Kategorie:Bildformat]][[Kategorie:Soundformat]]
