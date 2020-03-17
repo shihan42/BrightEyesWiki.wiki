@@ -1,0 +1,180 @@
+=AIF Spezifikation=
+Die Pixeldaten-Byte-Arrays enthalten den Index der Farbe des Pixels aus der Farbpalette als 1-Byte-Integer (unsigned). Das erste Byte entspricht der oberen linken Ecke, das letzte Byte der unteren rechten.
+
+Die RGB-Werte der Farbdefinitionen der Palette müssen mit 4 multipliziert werden.
+
+==AIF Typ 0x00==
+Keine Kompression, bei BreitexHöhe = 0x0 keine Textur sondern nur eine Palette
+
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+|3 byte
+|AIF Identifikation = "AIF"
+|rowspan="2" valign="top"|Header: 30 bytes
+|-
+|1 byte
+|Unbekannt
+|-
+|1 byte integer (unsigned)
+|AIF Typ
+|-
+|1 byte
+|Unbekannt
+|-
+|2 byte integer (unsigned)
+|Breite der Textur
+|-
+|2 byte integer (unsigned)
+|Höhe der Textur
+|-
+|2 byte integer (unsigned)
+|Anzahl der Farben (n) in der Palette
+|-
+|18 byte
+|Unbekannt
+|- bgcolor="#a0a0a0"
+|Breite*Höhe bytes
+|Pixeldaten
+|Pixeldatenblock: variabel
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Rot (* 4 = 0-255)
+|rowspan="7" valign="top"|Palette: n * 3 bytes
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Blau (* 4 = 0-255)
+|-
+|colspan="2" align="center"|...
+|-
+|1 byte integer (unsigned)
+|Farbe n: Rot (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Blau (* 4 = 0-255)
+|}
+
+==AIF Typ 0x02==
+<font color="red">bisher unbekannte Kompression</font>
+
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+|3 byte
+|AIF Identifikation = "AIF"
+|rowspan="2" valign="top"|Header: 30 bytes
+|-
+|1 byte
+|Unbekannt
+|-
+|1 byte integer (unsigned)
+|AIF Typ
+|-
+|1 byte
+|Unbekannt
+|-
+|2 byte integer (unsigned)
+|Breite der Textur
+|-
+|2 byte integer (unsigned)
+|Höhe der Textur
+|-
+|2 byte integer (unsigned)
+|Anzahl der Farben (n) in der Palette
+|-
+|18 byte
+|Unbekannt
+|- bgcolor="#a0a0a0"
+|? bytes
+|Pixeldaten
+|Pixeldatenblock: variabel
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Rot (* 4 = 0-255)
+|rowspan="7" valign="top"|Palette: n * 3 bytes
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Blau (* 4 = 0-255)
+|-
+|colspan="2" align="center"|...
+|-
+|1 byte integer (unsigned)
+|Farbe n: Rot (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Blau (* 4 = 0-255)
+|}
+
+==AIF Typ 0x03==
+Amiga PowerPack 2.0 Kompression, die Kompressiondaten sind 4 Byte zu klein für ein Standard Archive da die identifizierenden Magicbytes (= "PP20") am Anfang weggelassen werden.
+
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+|3 byte
+|AIF Identifikation = "AIF"
+|rowspan="2" valign="top"|Header: 30 bytes
+|-
+|1 byte
+|Unbekannt
+|-
+|1 byte integer (unsigned)
+|AIF Typ
+|-
+|1 byte
+|Unbekannt
+|-
+|2 byte integer (unsigned)
+|Breite der Textur
+|-
+|2 byte integer (unsigned)
+|Höhe der Textur
+|-
+|2 byte integer (unsigned)
+|Anzahl der Farben (n) in der Palette
+|-
+|18 byte
+|Unbekannt
+|- bgcolor="#a0a0a0"
+|4 byte integer (unsigned)
+|Kompressionsgröße (m)
+|rowspan="3" valign="top"|Pixeldatenblock: variabel
+|- bgcolor="#a0a0a0"
+|m bytes
+|Kompressionsdaten
+|- bgcolor="#a0a0a0"
+|4 byte integer (unsigned)
+|Größe der entpackten Daten
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Rot (* 4 = 0-255)
+|rowspan="7" valign="top"|Palette: n * 3 bytes
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe 1: Blau (* 4 = 0-255)
+|-
+|colspan="2" align="center"|...
+|-
+|1 byte integer (unsigned)
+|Farbe n: Rot (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Grün (* 4 = 0-255)
+|-
+|1 byte integer (unsigned)
+|Farbe n: Blau (* 4 = 0-255)
+|}
+Unklarheit: SCROLL2.AIF in STAR.DAT
+[[Kategorie:DSA2]][[Kategorie:DSA3]][[Kategorie:Bildformat]]
