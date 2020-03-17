@@ -1,0 +1,5 @@
+= PCX-Format =
+
+siehe [http://en.wikipedia.org/wiki/PCX PCX] auf Wikipedia
+
+[[Kategorie:DSA3]][[Kategorie:Bildformat]]
