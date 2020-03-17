@@ -1,0 +1,86 @@
+== Strings ==
+
+Der gesamte Text ist in C-Strings (char-arrays, '\0' bezeichnet das Ende des Strings) gespeichert, dabei gibt es einige Ausnahmen im encoding:
+<center>
+<table border="1" tabletype="white" width="60%">
+<tr>
+<td><b>char value</b></td>
+<td><b>Zeichen</b></td>
+</tr>
+<tr>
+<td>60</td>
+<td>" (Anführungszeichen am Anfang)</td>
+</tr>
+<tr>
+<td>62</td>
+<td>" (Anführungszeichen am Ende)</td>
+</tr>
+<tr>
+<td>64</td>
+<td>'\n' (wie C newline escape character )</td>
+</tr>
+<tr>
+<td>129</td>
+<td>ü</td>
+</tr>
+<tr>
+<td>132</td>
+<td>ä</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Ä</td>
+</tr>
+<tr>
+<td>148</td>
+<td>ö</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Ö</td>
+</tr>
+<tr>
+<td>154</td>
+<td>Ü</td>
+</tr>
+<tr>
+<td>225</td>
+<td>ß</td>
+</tr>
+<tr>
+<td>240</td>
+<td>"Weisser Text"-Anfang (wie HTML)</td>
+</tr>
+<tr>
+<td>241</td>
+<td>"Roter Text"-Anfang (wie HTML)</td>
+</tr>
+<tr>
+<td>242</td>
+<td>"Gelber Text"-Anfang (wie HTML)</td>
+</tr>
+<tr>
+<td>243</td>
+<td>"Blauer Text"-Anfang (wie HTML)</td>
+</tr>
+</table></center>
+
+Es kann vorkommen, dass in einem String ein Begriff abgelegt ist, der in Einzahl
+und Mehrzahl repräsentiert wird. Hierbei sind innerhalb des Strings drei
+Substrings durch zwei '.' getrennt. Der erste Substring repräsentiert das,
+was beide Möglichkeiten gemeinsam haben. Danach kommt jeweils ein Substring des jeweiligen Endes.
+
+== Standard file types ==
+<center><table border="1" tabletype="white" width="60%">
+<tr><td>*.[[ADV]]</td><td>Miles Sound System: Digital (Sampled) Sound Driver</td></tr>
+<tr><td>*.[[FLI]]</td><td>Autodesk Animator Animation file</td></tr>	
+<tr><td>*.[[PCX]]</td><td>ZSoft's PC Paintbrush file</td></tr>	
+<tr><td>*.[[RAW]]</td><td>raw audio file: PCM unsigned 8-bit, mono 22050 Hz ''(nur bei Schatten über Riva)''</td></tr>	
+<tr><td>*.[[SMK]]</td><td>RAD Gametools: Smacker codec encoded video file</td></tr>
+<tr><td>*.[[VOC]]</td><td>Creative Labs: Vocal file</td></tr>
+<tr><td>*.[[XMI]]</td><td>Miles Sound System: Extended MIDI file</td></tr>
+<tr><td>[[SAMPLE.AD]]</td><td>Miles Sound System: Global Timbre Library</td></tr>
+<tr><td>[[SAMPLE.MT]]</td><td>Miles Sound System: Global Timbre Library</td></tr>
+</table></center>
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
