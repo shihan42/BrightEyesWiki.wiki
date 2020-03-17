@@ -1,0 +1,9 @@
+Die TOPICS.TOP enthällt die Namen der Konstanten bei den Topics der Info Dialoge([[TLK]]). Die Datei ist Textcoodiert und lässt sich mit einem herkömlichen Texteditor betrachten und bearbeiten. 
+
+
+Dabei ist die Datei wie folgt aufgebaut:<br>
+- jeder Topic Eintrag hat eine Zeile mit 2 Elementen<br>
+- Das 1. Element ist die Konstante des Topics, welche auch bei den Info Dialogen([[TLK]]) Dateien verwendet wird<br>
+- Das 2. Element ist der Name des Topics in Anführungszeichen<br>
+
+[[Kategorie:DSA2]]
