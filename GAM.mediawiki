@@ -1,0 +1,110 @@
+{|class="wikitable"
+|-
+|rowspan="5"|Versionsheader: 16 bytes||12 bytes||Identifier (= "DSA VERSION\0")
+|-
+|1 byte||Unbekannt
+|-
+|1 byte integer (unsigned)||Spielnummer:<br>0x01 = [[Die Schicksalsklinge]]<br>0x02 = [[Sternenschweif]]<br>0x03 = [[Schatten über Riva]]
+|-
+|1 byte integer (unsigned)||Hauptversionsnummer 
+|-
+|1 byte integer (unsigned)||Nebenversionsnummer
+|}
+
+==[[Die Schicksalsklinge]]==
+{|class="wikitable"
+|-
+|rowspan="7"|GAM-Datei||Versionsheader||0 oder 16 bytes||ab v1.06
+|-
+|Offset des [[CHR]]-Arrays||4 byte integer (unsigned)||
+|-
+|Spielstand||5744 byte||[[DSA1 Spielstatus#Struktur des Spielstands|der Spielstand]]
+|-
+|Erweiterter Spielstand||0 oder 208 bytes|||[[DSA1 Spielstatus#Struktur des erweiterten Spielstandens Version 3 only|nur bei Hauptversionsnummer = 0x03]]
+|-
+|TEMP-Dateigrößen-Array||1144 bytes (286 &times; 4 byte integer (unsigned))||Index enspricht den ersten 286 Einträgen der Dateinamenliste aus der [[SCHICKM.EXE]],<br>ist der Eintrag im Array größer als 0 ist die ensprechende Datei im TEMP-Dateien-Block enthalten
+|-
+|TEMP-Dateien-Block||(Summe der Einträge im TEMP-Dateigrößen-Array) byte||die Dateien des TEMP-Unterverzeichnisses
+|-
+|[[CHR]]-Array||(GAM-Dateigröße - Offset des [[CHR]]-Arrays) byte||(GAM-Dateigröße - Offset des [[CHR]]-Arrays) / 1754 = Anzahl der enthaltenen Charaktere
+|}
+
+==[[Sternenschweif]]/[[Schatten über Riva]]==
+{|class="wikitable"
+|-
+|rowspan="4"|Chunk||rowspan="3"|Chunkheader: 4, 6 oder 10 byte||4 byte||colspan="2"|Identifier
+|-
+|2 byte integer (unsigned)||Größe der Chunkdaten #0||nur enthalten wenn Identifier != "DESC"
+|-
+|4 byte integer (unsigned)||Größe des Chunkdaten #1||nur enthalten wenn Identifier != "DESC"<br>und Größe der Chunkdaten #0 = 0xFFFF
+|-
+|Chunkdaten: Größe der Chunkdaten #0 oder #1||colspan="3"|Datenstruktur abhängig vom Identifier des Chunkheaders
+|}
+Im Gegensatz zu [[Die Schicksalsklinge]] ist die GAM-Dateistruktur von [[Sternenschweif]] und [[Schatten über Riva]] Chunk-basiert. Das bedeutet auf den Versionsheader folgen bis zum Dateiende Chunks.
+
+===Chunks===
+====AMAP====
+
+====BVAR====
+
+====CHAR====
+7 &times; Charakterslot für ein Mitglied der Party: 6 &times; Spielercharakter und 1 &times; Nichtspielercharakter.
+
+====DESC====
+Da die Größe der Chunkdaten immer 256 byte beträgt wird sie im Chunkheader weggelassen. Die Chunkdaten sind ein maximal 255 Zeichen langer C-String der Spielstandnotiz.
+
+====DVAR====
+
+====GLOB====
+
+====LOCS====
+
+====MONS====
+
+====PART====
+
+====PLAY====
+
+====RUNV====
+
+====TEMP====
+Enthalten die Dateien des TEMP-Unterverzeichnisses.
+{|class="wikitable"
+|-
+|rowspan="2"|Chunkdaten||15 byte (maximal 14 Zeichen langer C-String)||Dateiname der Datei
+|-
+|(Größe der Chunkdaten - 15) byte||die Datei (bei [[Schatten über Riva]] per [[RIVAPACK]] komprimiert)
+|}
+
+====TIME====
+Datum und Zeit.
+{|class="wikitable"
+|-
+|rowspan="11"|Chunkdaten: 11 byte||1 byte||?
+|-
+|(?)1 byte||Uhrzeit
+|-
+|1 byte (unsigned)||Wochentag:<br>0x00 = Rohalstag<br>0x01 = Feuertag<br>0x02 = Wassertag<br>0x03 = Windstag<br>0x04 = Erdstag<br>0x05 = Markttag<br> 0x06 = Praiostag
+|-
+|1 byte||?
+|-
+|1 byte||?
+|-
+|1 byte||?
+|-
+|1 byte (signed)||Datum Tag im Monat:<br>1 bis 30 (Monate 1 bis 12)<br>-5 bis -1 (Monat 13: namenlose Tage -5 = 1. namenloser Tag, -1 = 5. namenloser Tag)
+|-
+|1 byte (unsigned)||Datum Monat (1 bis 13)
+|-
+|1 byte (signed)||Datum Jahr (Hal)
+|-
+|1 byte||?
+|-
+|1 byte||?
+|}
+
+====WVAR====
+
+====XDIA====
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
