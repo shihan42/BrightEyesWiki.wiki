@@ -1,0 +1,34 @@
+==Rasterlib API==
+===SetVideoMode===
+ Prototype:   void SetVideoMode(unsigned char mode)
+ Description: Sets the Video Mode
+===SetDisplayPage===
+ Prototype:   void SetDisplayPage(unsigned char page)
+ Description: Sets the Display Page
+===SaveDisplayStat===
+ Prototype:   void SaveDisplayStat(unsigned short *dstat)
+ Description: Saves Page, Mode, Colums and Rows as 4 words in dstat, which is an array of 4 words.
+===SetColor===
+ Prototype:   void SetColor(struct rgb *palette, unsigned char color)
+ Description: Sets one color of the palette. The struct rgb consists of 3 unsigned char values which hold the
+              Red, Green and Blue value of the new color.
+              VGA-Adapters color channel range are only 6Bit (0x00-0x63).
+              If the 8Bit value is needed, the 6Bit value has to be multiplied with 4.
+===SetPalette===
+ Prototype:   void SetPalette(struct rgb *palette, unsigned char first_color, unsigned short colors)
+ Description: Sets <colors> colors of the palette, starting with color <first_color>.
+              Struct rgb is described in [[Rasterlib#SetColor |SetColor]].
+===DrawDots===
+ Prototype:   void DrawDots(unsigned short voff, unsigned short n, unsigned char color, unsigned short space)
+ Description: Draws n dots of color with space pixels between
+===DrawPic===
+ Prototype: void DrawPic(void *vmem, unsigned short x, unsigned short y, ..???..)
+===FillRect===
+ Prototype:   void FillRect(unsigned short segment, unsigned short offset, unsigned char color,
+                          unsigned short width, unsigned short height)
+ Description: Fills a rectangle with a color from the palette.
+
+===SwapU16===
+ Prototype: unsigned short SwapU16(unsigned short val) - returns swaped high and low byte of val
+
+[[Kategorie:DSA1]]
