@@ -1,0 +1,53 @@
+__TOC__
+Jede DNG-Datei besteht aus DNG-Dateigröße / 320 DNG-Ebenen:
+{|class="wikitable"
+|-
+|rowspan="2"|DNG-Ebene: 320 bytes||256 bytes (16 &times; 16 Nybble-Paar-Array)||Lookuptable Ebenenstatus
+|-
+|64 bytes (32 &times; 16 Bitfeld) ||Feld im Automap aufgedeckt?<br>false = nein<br>true = ja
+|}
+
+==Lookuptable Ebenenstatus==
+Die Bytes werden in Nybble (4-Bit Integer) unterteilt. Das erste, linke, Nybble des Nybble-Paars hat folgende Bedeutungen:
+{|class="wikitable"
+|-
+!Wert!!Was?!!verwendete Sprite-Indexe<br>der Dungeonskin-Texturen<br>(SHIPSL.NVF, STONESL.NVF und MARBLE.NVF)!!begehbar?!!Farbe im Automap<br>(HTML-Notation)
+|-style="background-color:#282828;color:#FFFFFF;"
+|0x0||Gang||-||ja||#282828
+|-style="background-color:#821400;color:#FFFFFF;"
+|0x1||geschlossene Tür||22-36||nein||#821400
+|-style="background-color:#821400;color:#FFFFFF;"
+|0x2||geöffnete Tür||22-36, 54||ja||#821400
+|-style="background-color:#0000FF;color:#FFFFFF;"
+|0x3||Treppe/Leiter runter||48-50||ja||#0000FF
+|-style="background-color:#00FFFF;color:#000000;"
+|0x4||Treppe/Leiter rauf||45-47||ja||#00FFFF
+|-style="background-color:#00FF00;color:#000000;"
+|0x5||ausgelöste Fallgrube in der Raumdecke||41-44||ja||#00FF00
+|-style="background-color:#3C7D3C;color:#FFFFFF;"
+|0x6||ausgelöste Fallgrube im Fußboden||37-40||ja||#3C7D3C
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0x7||Blocker-Sprite||51-53||nein||#FF0000
+|-style="background-color:#9E4D00;color:#FFFFFF;"
+|0x8||Schatztruhe||55-57||nein||#9E4D00
+|-style="background-color:#821400;color:#FFFFFF;"
+|0x9||eingeschlagene Tür||22-36, 54||ja||#821400
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xA||noch nicht geöffnete/gefundene Geheimtür||3-21||nein||#FF0000
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xB||Illusionswand||3-21||ja||#FF0000
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xC||Gang, als Wand im Automap, verwendet in F051.DNG ("Spinnenhöhle")||-||ja||#FF0000
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xD||Gang, als Wand im Automap, nicht verwendet?||-||ja||#FF0000
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xE||Gang, als Wand im Automap, nicht verwendet?||-||ja||#FF0000
+|-style="background-color:#FF0000;color:#FFFFFF;"
+|0xF||Wand||3-21||nein||#FF0000
+|}
+Die Funktion des zweiten, rechten, Nybbles ist noch unbekannt.
+
+==Feld im Automap aufgedeckt?==
+Achtung: jede Zeile dieses Feldes ist 32 Bit breit obwohl das Ebenenlayout selbst nur 16 Byte breit ist, es werden also nur die ersten zwei Byte benutzt. Dies ist bei den [[DAT (Stadt)|DAT-Dateien der Städte]] genauso, wobei nur bei den "großen Städten" (PHEXCAER.DAT, PREM.DAT und THORWAL.DAT) das gesamte Feld benutzt wird.
+
+[[Kategorie:DSA1]][[Kategorie:Geometrieformat]]
