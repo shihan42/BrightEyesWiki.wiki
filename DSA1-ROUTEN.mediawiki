@@ -1,0 +1,71 @@
+==Reiserouten==
+===Aufbau===
+====Header====
+Es gibt einen Header, welcher aus den Offsets (4 Byte) der einzelnen Routen innerhalb des Datenteils besteht.
+Dieser wird mit 0xffffffff (signed int -1) abgeschlossen.
+====Datenteil====
+Danach folgen die paarweise die X und Y Koordinaten jeweils als Word (2 Byte).
+Eine Route wird mit der Wiederholung desselben Punktes und 0xffffffff (signed int -1) abgeschlossen.
+
+====Bemerkung====
+Die Routen beziehen sich auf einen 320x200 Bildschirm und werden in weißen Pixeln auf das Bild der Datei [[KARTE.DAT]] gezeichntet.
+
+===LROUT.DAT - LandROUTen===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Route Nr.</b></td><td><b>Orte</b></td><td><b>Route Nr.</b></td><td><b>Orte</b></td><td><b>Route Nr.</b></td><td><b>Orte</b></td></tr>
+<tr><td>1</td><td>Thorwal-Vaermhag</td><td>2</td><td>Vaermhag-Varnheim</td><td>3</td><td>Varnheim-Daspota</td></tr>
+<tr><td>4</td><td>Thorwal-Serske</td><td>5</td><td>Serske-Merske</td><td>6</td><td>Merske-Efferdun</td></tr>
+<tr><td>7</td><td>Serske-Breida</td><td>8</td><td>Fährstation Tjoila-Tjoila</td><td>9</td><td>Tjoila-Breida</td></tr>
+<tr><td>10</td><td>Breida-Peilinen</td><td>11</td><td>Peilinen-Rovamund</td><td>12</td><td>Rovamund-Nordvest</td></tr>
+<tr><td>13</td><td>Nordvest-Kravik</td><td>14</td><td>Kravik-Skellen</td><td>15</td><td>Thorwal-Fährstation Tjoila</td></tr>
+<tr><td>16</td><td>Fährstation Tjoila-Rukian</td><td>17</td><td>Rukian-Fährstation Angbodirtal</td><td>18</td><td>Fährstation Angbodirtal-Auplog</td></tr>
+<tr><td>19</td><td>Fährstation Angbodirtal-Angbodirtal</td><td>20</td><td>Auplog-Vilnheim</td><td>21</td><td>Vilnheim-Bodon</td></tr>
+<tr><td>22</td><td>Vilnheim-Phexcaer</td><td>23</td><td>Phexcaer-Groenvelden</td><td>24</td><td>Phexcaer-Einsiedlersee</td></tr>
+<tr><td>25</td><td>Varnheim-Auplog</td><td>26</td><td>Daspota-Rybon</td><td>27</td><td>Daspota-Ottarje</td></tr>
+<tr><td>28</td><td>Ottarje-Skjal</td><td>29</td><td>Skjal-Prem</td><td>30</td><td>Prem-Kord</td></tr>
+<tr><td>31</td><td>Ottarje-Orvil</td><td>32</td><td>Orvil-Ala</td><td>33</td><td>Ala-Tjanset</td></tr>
+<tr><td>34</td><td>Tjanset-Liskor</td><td>35</td><td>Liskor-Clanegh</td><td>36</td><td>Ala-Thoss</td></tr>
+<tr><td>37</td><td>Thoss-Liskor</td><td>38</td><td>Tjanset-Thoss</td><td>39</td><td>Vilnheim-Oberorken</td></tr>
+<tr><td>40</td><td>Oberorken-Felsteyn</td><td>41</td><td>Felsteyn-Orkanger</td><td>42</td><td>Orkanger-Clanegh</td></tr>
+<tr><td>43</td><td>Clanegh-Tyldon</td><td>44</td><td>Tyldon-Vidsand</td><td>45</td><td>Oberorken-Einsiedlersee</td></tr>
+<tr><td>46</td><td>Felsteyn-Einsiedlersee</td><td>47</td><td>Rybon-Thoss</td><td>48</td><td>Skjal-Orvil</td></tr>
+<tr><td>49</td><td>Skellen-Phexcaer</td><td>50</td><td>Merske-Rovamund</td><td>51</td><td>Orvil-Rovik</td></tr>
+<tr><td>52</td><td>Ljasdahl-Ljasdahl</td><td>53</td><td>Ljasdahl-Hjallander Hof</td><td>54</td><td>Runin-Leuchtturm Runin (Westküste)</td></tr>
+<tr><td>55</td><td>Runin-Leuchtturm Runin (Mitte)</td><td>56</td><td>Brendhil-Manrin</td><td>57</td><td>Einsiedlersee-Einsiedlersee</td></tr>
+<tr><td>58</td><td>Leuchtturm Runin-Runin (Ostküste)</td><td>59</td><td>Schleichweg (Peilinen/Rovamund)-(Kravik/Skelellen)</td></tr>
+</table>
+
+===HSROUT.DAT - HochSeeROUTen===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Route Nr.</b></td> <td><b>Orte</b></td><td><b>Route Nr.</b></td> <td><b>Orte</b></td></tr>
+<tr><td>1</td><td>Thorwal-Prem</td><td>2</td><td>Prem-Hjalsingor</td></tr>
+<tr><td>3</td><td>Prem-Manrin</td><td>4</td><td>Prem-Kord</td></tr>
+<tr><td>5</td><td>Kord-Hjalsingor</td><td>6</td><td>Hjalsingor-Overthorn</td></tr>
+<tr><td>7</td><td>Hjalsingor-Manrin</td></tr>
+</table>
+
+===SROUT.DAT - SeeROUTen===
+<table border="1" tabletype="white" width="100%">
+<tr><td><b>Route Nr.</b></td><td><b>Orte</b></td><td><b>Route Nr.</b></td><td><b>Orte</b></td></tr>
+<tr><td>1</td><td>Thorwal-Vaermhag</td><td>2</td><td>Vaermhag-Varnheim</td></tr>
+<tr><td>3</td><td>Varnheim-Ljasdahl</td><td>4</td><td>Varnheim-Ottarje</td></tr>
+<tr><td>5</td><td>Ljasdahl-Ottarje</td><td>6</td><td>Skjal-Ottarje</td></tr>
+<tr><td>7</td><td>Skjal-Prem</td><td>8</td><td>Prem-Aryn</td></tr>
+<tr><td>9</td><td>Prem-Runin</td><td>10</td><td>Aryn-Runin</td></tr>
+<tr><td>11</td><td>Runin-Treban</td><td>12</td><td>Treban-Kord</td></tr>
+<tr><td>13</td><td>Kord-Guddasunden</td><td>14</td><td>Guddasunden-Hjalsingor</td></tr>
+<tr><td>15</td><td>Hjalsingor-Rovik</td><td>16</td><td>Rovik-Overthorn</td></tr>
+<tr><td>17</td><td>Rovik-Orvil</td><td>18</td><td>Overthorn-Tjanset</td></tr>
+<tr><td>19</td><td>Overthorn-Vidsand</td><td>20</td><td>Tjanset-Liskor</td></tr>
+<tr><td>21</td><td>Liskor-Vidsand</td><td>22</td><td>Tjanset-Vidsand</td></tr>
+<tr><td>23</td><td>Overthorn-Brendhil</td><td>24</td><td>Brendhil-Manrin</td></tr>
+<tr><td>25</td><td>Rovik-Manrik</td><td>26</td><td>Thorwal-Merske</td></tr>
+<tr><td>27</td><td>Merske-Efferdun</td><td>28</td><td>Thorwal-Efferdun</td></tr>
+<tr><td>29</td><td>Serske-Merske</td><td>30</td><td>Serske-Efferdun</td></tr>
+<tr><td>31</td><td>Overthorn-Liskor</td><td>32</td><td>Thorwal-Varnheim</td></tr>
+<tr><td>33</td><td>Ottarje-Prem</td><td>34</td><td>Ottarje-Runin</td></tr>
+<tr><td>35</td><td>Skjal-Runin</td><td>36</td><td>Runin-Leuchtturm Runin</td></tr>
+<tr><td>37</td><td>Treban-Leuchtturm Runin</td><td>38</td><td>Manrin-Overthorn</td></tr>
+</table>
+
+[[Kategorie:DSA1]]
