@@ -1,0 +1,8 @@
+'''DDS''' oder '''DirectDraw Surface''' ist ein Bilddateiformat von Microsoft. Einige Grafikprogramme wie ''Blender'' und ''ImageMagick'' unterstützen dieses Format. ''Gimp'' benötigt ein Plugin.
+
+==Links==
+*[http://icculus.org/mojodds/ mojodds] Open source drop-in DDS Texturenparser für OpenGL in C
+*[http://msdn.microsoft.com/en-us/library/bb943991.aspx Programming Guide for DDS] von Microsoft
+*[https://code.google.com/p/gimp-dds/ Gimp-DDS] Gimp-Plugin
+
+[[Kategorie:Nebula Device]][[Kategorie:DSA4]][[Kategorie:DSA5]][[Kategorie:DSA5.1]][[Kategorie:Bildformat]]
