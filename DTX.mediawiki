@@ -1,0 +1,5 @@
+[[C-Strings]]
+
+Die DTX-Dateien enthalten Texte, die in den verschiedenen Dungeons vorkommen. Jede DTX-Datei kann dabei einem Dungeon zugeordnet werden. Die Benennung erfolgt analog zu den zugehörigen DNG- und DDT-Dateien.
+
+[[Kategorie:DSA1]]
