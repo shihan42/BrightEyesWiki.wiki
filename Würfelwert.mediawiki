@@ -1,0 +1,15 @@
+Ein Würfelwert besteht aus 2 Bytes { 0xMM, 0xAW } wobei:
+
+A = Die Anzahl der Würfel
+
+W = der Würfeltyp (1 = W6, 2 = W20, 3 = W3, 4 = W4, 5 = W100(ab DSA 2)).
+
+M = Modifikator als vorzeichenbehaftetes Byte [-128 bis 127]
+
+
+Bsp:
+ 0x00, 0x21 bedeutet 2W6+0
+ 0x05, 0x22 bedeutet 2W20+5
+ 0xff, 0x24 bedeutet 2W4+(-1)
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
