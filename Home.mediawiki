@@ -1,0 +1,29 @@
+==Anmerkungen zum Import==
+Alle bisher zusammengetragenen Informationen, hauptsächlich von den wunderbaren Leuten unter https://www.crystals-dsa-foren.de/forumdisplay.php?fid=34
+
+Es handelt sich hierbei um einen Import aus dem alten MediaWiki.
+
+==Über das BrightEyes Wiki und Bright Eyes==
+Das BrightEyes Wiki ist eine Sammlung von Informationen zum technischen Aufbau der Spiele der Nordlandtriologie (Die Schickalsklinge, Sternenschweif und Schatten über Riva). In erster Linie sind das Informationen zum Entpacken &amp; Auslesen der Spieledateien, aber auch das Auslesen von Daten aus der .exe gehört dazu.
+
+Das [[Bright Eyes| Bright Eyes Projekt]] ist der Versuch die Spiele der Nordlandtriologie nachzuimplementieren um sie auch auf neueren Rechnern und eventuell sogar auf anderen Plattformen spielbar zu machen.
+
+
+==Wenn ihr Helfen wollt==
+Aus Gründen der Sicherheit und zum Schutz vor Spam sind Neuregistrierungen bis auf Weiteres deaktiviert. Wenn ihr aber trotzdem mithelfen wollt, postet eure Erkenntnisse doch bitte im [http://www.crystals-dsa-foren.de/showthread.php?tid=700&amp;page=last Reverse Engineering Thread] von Crystals DSA Foren. Dort kann auch eine Account angefragt werden.
+
+==Technischer Aufbau==
+*[[Allgemeines|Einige Allgemeine Dinge]]
+*[[Die Schicksalsklinge|DSA1 - Die Schicksalsklinge]]
+*[[Sternenschweif|DSA2 - Sternenschweif]]
+*[[Schatten über Riva|DSA3 - Schatten über Riva]]
+
+===Andere Spiele===
+*[[Drakensang|DSA4 - Drakensang]]
+*[[Am Fluss der Zeit|DSA5 - Am Fluss der Zeit]]
+*[[Phileassons Geheimnis|DSA5.1 - Phileassons Geheimnis]]
+
+== The cRPG Player's Handbook (temporär) ==
+* [[The cRPG Player's Handbook - Artikel]]
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]][[Kategorie:DSA4]][[Kategorie:DSA5]][[Kategorie:DSA5.1]]
