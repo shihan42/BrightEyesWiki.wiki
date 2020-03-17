@@ -1,0 +1,14 @@
+==Allgemeines==
+INF Dateien enthalten Karteninformationen. Diese werden von der Automap verwendet. Die freien Felder werden für eigene Makierungen genutzt (siehe Version im TEMP Ordner).
+Eine INF Datei ist immer 25.600 Bytes groß und jeder Eintrag besteht aus 256 Bytes, womit die Datei aus 100 Einträgen besteht.
+Ist ein Eintag leer, so haben die X und Y Koordinate den Wert -1 (0xFFFF)
+
+==Eintrag==
+<table border="1" tabletype="white">
+<tr><td><b>offset</b></td><td align="center"><b>Datentyp</b></td><td><b>Beschreibung</b></td></tr>
+<tr><td>0x00-0x01</td><td>Int16</td><td>X-Koordinate</td></tr>
+<tr><td>0x02-0x03</td><td>Int16</td><td>Y-Koordinate</td></tr>
+<tr><td>0x04-0xFF</td><td>char array([[C-Strings]])</td><td>Angezeigter Text</td></tr>
+</table>
+
+[[Kategorie:DSA2]]
