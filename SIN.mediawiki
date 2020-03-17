@@ -1,0 +1,5 @@
+Die CYBER.SIN enthällt eine Sinuskurve.Sie enthällt 512 Einträge, wobei jeder Eintrag aus einem Int 32 besteht.<br>
+<br>
+Um den Wertebereich auf [-1,1] anzupassen muss bei positiven Werte durch 2^31 - 1(maximalwert) und bei negativen durch 2^31(minimalwert*(-1)) geteilt werden.
+
+[[Kategorie:DSA2]]
