@@ -1,0 +1,16 @@
+==Allgemeines==
+In [[Nebula2]] bestehen Charaktermodelle aus 3D-Gittern ([[NVX2]]), Animationsdaten ([[NAX2]]), Texturen ([[DDS]]) und Skripten ([[N2]]).
+
+== NPC ==
+Es gibt mehrere Versionen der NPCs in den Archiven. Der Grund ist unklar. Im Spiel ist mit Sicherheit npc_salina_sk_0.nvx2. (Änderungen an npc_salina_color.dds sind sichtbar.)
+
+{|class="wikitable"
+|-
+!NPC||NVX2-Model||DDS-Textur
+|-
+|Salina || npc_salina_sk_0.nvx2 || npc_salina_color.dds
+|-
+|Salina || npc_salina_baked_sk_0.nvx2 || npc_salina_baked.dds
+|}
+
+[[Kategorie:DSA4|Charaktermodelle]]
