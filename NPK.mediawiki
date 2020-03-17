@@ -1,0 +1,55 @@
+'''NPK''' ist das Archivdateiformat des [http://de.wikipedia.org/wiki/Nebula_Device Nebula Device Engines] auf dem [http://de.wikipedia.org/wiki/Das_Schwarze_Auge:_Drakensang Drakensang], [http://de.wikipedia.org/wiki/Drakensang:_Am_Fluss_der_Zeit Am Fluss der Zeit] und [https://de.wikipedia.org/wiki/Drakensang:_Am_Fluss_der_Zeit#Phileassons_Geheimnis_(Add-on) Phileassons Geheimnis] basieren.
+
+==NPK==
+Integer: Little Endian
+{|class="wikitable"
+|-
+|rowspan="3"|Chunk||rowspan="2"|Chunkheader: 8 byte||4 byte||Identifier
+|-
+|4 Byte Integer (unsigned)||Größe der Chunkdaten (n)
+|-
+|(n) byte||colspan="2"|Chunkdaten
+|}
+
+===Chunks===
+====0KPN====
+{|class="wikitable"
+|-
+|Chunkdaten||4 Byte Integer (unsigned)||Offset des ATAD Chunks der NPK-Datei
+|}
+Einmaliger Chunk, immer am Anfang einer NPK-Datei.
+
+====_RID====
+Unterverzeichnis-Start-Eintrag des NPK-Filesystems.
+{|class="wikitable"
+|-
+|rowspan="2"|Chunkdaten||2 Byte Integer (unsigned)||Anzahl Zeichen des Verzeichnisnamens (n)
+|-
+|(n) byte||Verzeichnisname (kein terminierendes Nullbyte)
+|}
+Gefolgt von ELIF Chunks der Dateien im Unterverzeichnis und einem abschließenden DNED Chunk.
+
+====DNED====
+Unterverzeichnis-Ende-Eintrag des NPK-Filesystems. Größer der Chunkdaten immer Null. Folgt immer auf ein _RID Chunk.
+
+====ELIF====
+Datei-Eintrag des NPK-Filesystems.
+{|class="wikitable"
+|-
+|rowspan="4"|Chunkdaten||4 Byte Integer (unsigned)||Dateioffset (in den Chunkdaten des ATAD Chunks)
+|-
+|4 Byte Integer (unsigned)||Dateigröße
+|-
+|2 Byte Integer (unsigned)||Anzahl Zeichen des Dateinamens (n)
+|-
+|(n) byte||Dateiname (kein terminierendes Nullbyte)
+|}
+
+====ATAD====
+Rohdatenblock aller Dateien in der NPK-Datei.
+Einmaliger Chunk, immer am Ende einer NPK-Datei.
+
+==Links==
+*[http://mods.jo-ge.net/dsa4/dl/nnpktool.zip Jogs Entpacker] aus dem [[Nebula2]]-SDK
+
+[[Kategorie:Nebula Device]][[Kategorie:DSA4]][[Kategorie:DSA5]][[Kategorie:DSA5.1]][[Kategorie:Archiv]]
