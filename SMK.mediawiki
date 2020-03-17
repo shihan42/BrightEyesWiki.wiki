@@ -1,0 +1,7 @@
+=SMK-Format=
+'''Smacker''' (auch '''SMK''') ist ein Videodateiformat.
+
+=Referenzen=
+*[http://wiki.multimedia.cx/index.php?title=Smacker Smacker-Format im MultimediaWiki]
+
+[[Kategorie:DSA3]][[Kategorie:Videoformat]]
