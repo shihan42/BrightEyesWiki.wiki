@@ -1,0 +1,63 @@
+Zu jeder [[DNG]]-Datei existiert eine dazugehörende DDT Datei. Die DDT-Datei enthält drei Listen des Dungeons: die Kampfliste, die Türenliste und die Treppenliste.
+__TOC__
+=Header=
+{|class="wikitable"
+|-
+|rowspan="2"|DDT-Header: 4 bytes||2 byte integer (unsigned)||relatives Offset der Türenliste
+|-
+|2 byte integer (unsigned)||relatives Offset der Treppenliste
+|}
+Relatives Offset + Headergröße (4) = Offset der Liste in der DDT-Datei. Das relative Offset der Kampfliste ist immer 0, sodass es nicht im Header gespeichert werden musste.
+
+Die drei Listen enden mit einem Dummy-Eintrag bei dem die ersten zwei Bytes auf 0xFF und die restlichen Bytes des Listeneintrags der jeweiligen Liste auf 0x00 gesetzt wurden.
+
+=Kampfliste=
+Die Größe eines Listeneinträgs der Kampfliste beträgt 14 Byte:
+<table border="1" tabletype="white">
+<tr><td><b>Byte</b></td><td><b>Funktion</b></td></tr>
+<tr><td>1</td><td>Y-Koordinate</td></tr>
+<tr><td>2</td><td>Nybble 1: Ebene<br/>Nybble 2: X-Koordinate</td></tr>
+<tr><td>3</td><td>Kampf ID</td></tr>
+<tr><td>4</td><td>Kampf ID</td></tr>
+<tr><td>5</td><td>Nibble 1: Flucht 1 Ebene<br/>Nibble 2: Flucht 1 Y-Koordinate</td></tr>
+<tr><td>6</td><td>Nibble 1: Flucht 1 Blickrichtung<br/>Nibble 2: Flucht 1 X-Koordinate</td></tr>
+<tr><td>7</td><td>Nibble 1: Flucht 2 Ebene<br/>Nibble 2: Flucht 2 Y-Koordinate</td></tr>
+<tr><td>8</td><td>Nibble 1: Flucht 2 Blickrichtung<br/>Nibble 2: Flucht 2 X-Koordinate</td></tr>
+<tr><td>9</td><td>Nibble 1: Flucht 3 Ebene<br/>Nibble 2: Flucht 3 Y-Koordinate</td></tr>
+<tr><td>10</td><td>Nibble 1: Flucht 3 Blickrichtung<br/>Nibble 2: Flucht 3 X-Koordinate</td></tr>
+<tr><td>11</td><td>Nibble 1: Flucht 4 Ebene<br/>Nibble 2: Flucht 4 Y-Koordinate</td></tr>
+<tr><td>12</td><td>Nibble 1: Flucht 4 Blickrichtung<br/>Nibble 2: Flucht 4 X-Koordinate</td></tr>
+<tr><td>13</td><td>Extra AP</td></tr>
+<tr><td>14</td><td>Extra AP</td></tr>
+</table>
+
+=Türenliste=
+Die Größe eines Listeneinträgs der Türenliste beträgt 5 Byte:
+<table border="1" tabletype="white">
+<tr><td><b>Byte</b></td><td><b>Funktion</b></td></tr>
+<tr><td>1</td><td>Y-Koordinate</td></tr>
+<tr><td>2</td><td>Nibble 1: Ebene<br/>Nibble 2: X-Koordinate</td></tr>
+<tr><td>3</td><td>Tür ID (?)</td></tr>
+<tr><td>4</td><td>Tür ID (?)</td></tr>
+<tr><td>5</td><td>Status (?)</td></tr>
+</table>
+
+=Treppenliste=
+Die Größe eines Listeneinträgs der Treppenliste beträgt 4 Byte:
+<table border="1" tabletype="white">
+<tr><td><b>Byte</b></td><td><b>Funktion</b></td></tr>
+<tr><td>1</td><td>Y-Koordinate</td></tr>
+<tr><td>2</td><td>Nibble 1: Ebene<br/>Nibble 2: X-Koordinate</td></tr>
+<tr><td>3</td><td>Nibble 1: Zielebene (*)<br/>Nibble 2: X-Koordinate (sic!)</td></tr>
+<tr><td>4</td><td>Nibble 1: Blickrichtung<br/>Nibble 2: Y-Koordinate (sic!)</td></tr>
+</table>
+
+(*) Die Zielebene wird nicht als absolute Ebenen-ID wie bei allen anderen Koordinaten angegeben, stattdessen bezeichnen bestimmte IDs hier relative Angaben:
+<table border="1" tabletype="white">
+<tr><td><b>ID</b></td><td><b>Ebene</b></td></tr>
+<tr><td>0</td><td>1 Ebene rauf</td></tr>
+<tr><td>4</td><td>2 Ebenen rauf</td></tr>
+<tr><td>8</td><td>1 Ebene runter</td></tr>
+<tr><td>C</td><td>2 Ebenen runter</td></tr>
+</table>
+[[Kategorie:DSA1]]
