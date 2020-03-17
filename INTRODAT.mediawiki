@@ -1,0 +1,25 @@
+Die Dateien INTRODAT.DIR, INTRODAT.VOL und INTRODAT.SND werden für das Intro von Schicksalsklinge verwendet. Die INTRODAT.SND ist eigentlich überflüssig, da die gleiche Datei auch als SONGTIT.AWS im Archiv enthalten ist. Dieses Archiv wird aus der INTRODAT.DIR gebildet, die das Verzeichnis der Dateien und ihrer Offsets enhält, und der INTRODAT.VOL, welche die eigentlichen Daten beinhaltet.
+
+== INTRODAT.DIR ==
+Das Format der INTRODAT.DIR ist denkbar einfach: je 32 Bytes bilden einen Eintrag, und von diesen Einträgen gibt es genau 140. Der erste Eintrag ist dabei etwas besonderes: Er enthält keine Datei, sondern in den ersten zwei Bytes die Anzahl der enthaltenen Dateien (Duplikate und Cruft ausgeschlossen), in der deutschen CD-Version 3.02 genau 34 oder 0x22.
+
+{|style="border:1px solid #000000;" cellspacing="0" cellpadding="4"
+|-
+| 1 byte integer (unsigned) || Länge Dateiname||rowspan="6" valign="top"|Eintrag: 32 bytes
+|-
+| 12 byte string || Dateiname
+|-
+| 1 byte integer (unsigned) || Länge Volumename
+|-
+| 12 byte string || Volumename
+|-
+| 4 byte integer (unsigned) || Offset im Volume
+|-
+| 2 byte integer (unsigned) || Dateigröße
+|}
+
+Die Strings sind nicht im C-Stil (also nullterminiert) gespeichert, sondern im Pascal-Stil: Das erste Byte des Strings gibt seine Länge an. An diesen Einträgen erkennt man auch die vorhandenen Garbage-Einträge: Das Längenbyte des Dateinamens ist entweder 0 oder größer als 0x0C=12. Der Volumename in der INTRODAT.DIR ist für alle "echten" Dateien (also kein Müll) "introdat.vol".
+
+Interessanterweise interessiert sich die INTRO.EXE nicht die Bohne für die Namen der Dateien, sondern nur für deren Offsets in der INTRODAT.DIR (ähnlich wie auch bei den .[[ALF]]-Archiven von Riva). Es nützt also nichts, die INTRODAT.DIR auf (1+34)*32 (1xHeader und 34 Dateien) zusammenzuschrumpfen: Jedes Offset ist potentiell wichtig.
+
+[[Kategorie:DSA1]][[Kategorie:Archiv]]
