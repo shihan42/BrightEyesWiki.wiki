@@ -1,0 +1,78 @@
+== DSA1: Schicksalsklinge ==
+Enthält die Werte für alle Monster. Die Einträge sind für DSA1 44 Bytes lang, für DSA2 48 Bytes.
+
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00 (00)</td><td>ID</td></tr>
+<tr><td>0x01 (01)</td><td>ID Grafik-Set</td><td></td></tr>
+<tr><td>0x02 (02)</td><td>Rüstungsschutz</td><td>S8</td></tr>
+<tr></tr>
+<tr><td>0x03 (03)</td><td>MU [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x05 (05)</td><td>KL [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x07 (07)</td><td>CH [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x09 (09)</td><td>FF [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x0B (11)</td><td>GE [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x0D (13)</td><td>IN [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x0F (15)</td><td>KK [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr></tr>
+<tr><td>0x11 (17)</td><td>LE [[Würfelwert]] (das Ergebnis wird durch 6 geteilt und mit 5 multipliziert</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x13 (19)</td><td>AE [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x15 (21)</td><td>Magieresistenz [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>TODO</td></tr>
+<tr><td>0x17 (23)</td><td>Erst-AP</td><td>nicht geprüft</td></tr>
+<tr><td>0x18 (24)</td><td>Anzahl Attacken</td><td>nicht geprüft</td></tr>
+<tr><td>0x19 (25)</td><td>AT</td><td>S8</td></tr>
+<tr><td>0x1A (26)</td><td>PA</td><td>S8</td></tr>
+<tr><td>0x1B (27)</td><td>Schaden erster Angriff [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x1D (29)</td><td>Schaden zweiter Angriff [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x1F (31)</td><td>Bewegungspunkte</td><td>nicht geprüft</td></tr>
+<tr><td>0x20 (32)</td><td>Immunität gegen nicht-magische Waffen (0 = nein, 1 = ja)</td><td>nicht geprüft</td></tr>
+<tr><td>0x21 (33)</td><td>ID Magierklasse (nach welcher Liste?)</td><td>nicht geprüft</td></tr>
+<tr><td>0x22 (34)</td><td>Stufe</td><td>nicht geprüft</td></tr>
+<tr><td>0x23 (35)</td><td>Größenklasse (Spinnen und Zwerge 2, Rest 3, Oger 4, Drachen 5) </td><td>nicht geprüft</td></tr>
+<tr><td>0x24 (36)</td><td>Flags (1=Tier;2=?;4=?;8=?;16=?;32=?;64=?;128=?</td><td>nicht geprüft</td></tr>
+<tr><td>0x25 (37)</td><td>Anzahl Geschosse</td><td>nicht geprüft</td></tr>
+<tr><td>0x26 (38)</td><td>Schaden Schusswaffen [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x28 (40)</td><td>Anzahl Wurfwaffen</td><td>nicht geprüft</td></tr>
+<tr><td>0x29 (42)</td><td>Schaden Wurfwaffen [[Würfelwert]]</td><td> [[Würfelwert]]</td></tr>
+<tr><td>0x2B (43)</td><td>LE Fluchtwert (0 bis 10)</td><td>?8</td></tr>
+</table>
+
+== DSA2: Sternenschweif ==
+Die Einträge sind 48 Bytes lang; das 0. Monster ist ein Dummy.
+Auch hier gilt: Die Werte wurden nicht im Spiel überprüft, sind also mit Vorsicht zu verwenden.
+<table border="1" tabletype="white" width="90%">
+<tr><th>Byte</th><th>Bedeutung</th><th>Größe</th><th>Datentyp</th></tr>
+<tr><td>0x00</td><td>ID</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x01</td><td>Sprite-ID?</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x02</td><td>RüstungsSchutz</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x04</td><td>MUt</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x06</td><td>KLugheit</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x08</td><td>CHarisma</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x0A</td><td>FingerFertigkeit</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x0C</td><td>GEwandtheit</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x0E</td><td>INtuition</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x10</td><td>KörperKraft</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x12</td><td>LebensEnergie</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x14</td><td>AstralEnergie</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x16</td><td>MagieResistenz</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x18</td><td>AP fürs Besiegen</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x19</td><td>Anzahl Attacken (1-2)</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x1A</td><td>AT</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x1B</td><td>PA</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x1C</td><td>TP 1. Angriff</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x1E</td><td>TP 2. Angriff</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x20</td><td>Bewegungspunkte</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x21</td><td>Immunität gegen nicht-magische Waffen (0 = nein, 1 = ja)</td><td>Byte</td><td>Bool</td></tr>
+<tr><td>0x22</td><td>Zauber-Typ?</td><td>Byte</td><td>Enum</td></tr>
+<tr><td>0x23</td><td>Stufe</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x24</td><td>Größe (von 2:klein (Spinne, Schröter, Zwerg) bis 5:riesig (Drache, Mammut))</td><td>Byte</td><td>Enum</td></tr>
+<tr><td>0x25</td><td>Ist Tier?</td><td>Byte</td><td>Bool</td></tr>
+<tr><td>0x26</td><td>Anzahl Geschosse</td><td>Word</td><td>Integer</td></tr>
+<tr><td>0x28</td><td>Schaden Schusswaffen</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x2A</td><td>Anzahl Wurfwaffen</td><td>Word</td><td>Integer</td></tr>
+<tr><td>0x2C</td><td>Schaden Wurfwaffen</td><td>Word</td><td>[[Würfelwert]]</td></tr>
+<tr><td>0x2E</td><td>Flucht ab X LE?</td><td>Byte</td><td>Integer</td></tr>
+<tr><td>0x2F</td><td>Flags für Immunitäten/Resistenzen? (1:Feuerempfindlich?, 2:Stich-resistent?)</td><td>Byte</td><td>Flag</td></tr>
+</table>
+
+[[Kategorie:DSA1]][[Kategorie:DSA2]]
