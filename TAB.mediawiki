@@ -1,0 +1,22 @@
+'''Files:'''
+<pre>
+ANIS.TAB <- Discription of Data (offsets ?)
+ANIS <- Data
+
+MFIGS.TAB
+MFIGS
+
+MONSTER.TAB
+MONSTER
+
+WFIGS.TAB
+WFIGS
+</pre>
+
+Dir TAB-Dateien enthalten die Startoffsets (u32 LE) zu den Daten.
+Der letzte Eintrag in *.TAB ist die Dateilänge, welche nur
+zu Berechnung der Länge des letzten Datenobjekts in * dient.
+Somit ist die Anzahl der enthaltenen Datenobjekte:
+ Antahl_Datenobjekte = (Dateilaenge(TAB) / 4) - 1
+
+[[Kategorie:DSA1]]
