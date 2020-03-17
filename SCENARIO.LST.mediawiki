@@ -1,0 +1,43 @@
+==SCENARIO.LST==
+Der Hintergrund auf dem Kaempfe stattfinden ist mittels einer ein-Byte ID in dem Datenblock fuer jeden Kampf angegeben (das ist die Zahl die unter der Kampf-Bezeichnung in meiner soeben geposteten Auflistung steht).
+Diese Terrainkarten waren nicht ganz so einfach per optischer Inspektion zu finden wie die Stadt- und Dungeonkarten, weil sie einerseits 24*24 Felder gross sind und Hexeditoren ueblicherweise 16 Zeichen pro Zeile anzeigen, und weil diese Karten isometrisch (rautenfoermige Felder) dargestellt sind, was heisst das sie diagonale Kanten haben.
+Netterweise haben sie aber ebenfalls lesbare Name die teilweise genau die selben wie die Namen der Kaempfe sind in denen sie benutzt werden, was die Sache dann doch erleichtert hat...
+
+Hier ist jedenfalls Terrain Zero mit dem bezeichnenden Namen "BLANK_DUNGEON":
+
+    Quote:
+
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF
+    00 FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF
+    00 FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF FF FF FF FF 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF FF FF FF FF 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF FF FF FF FF 00 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+    00 FF FF FF FF FF FF FF FF 00 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+
+
+
+Und hier ein screenshot, wenn man das Terrain in einer Kampfdefinition benutzt:
+
+
+
+Fragt mich nich' wieso's auf'm Kopf steht!
+[[Kategorie:DSA1]][[Kategorie:DSA2]][[Kategorie:DSA3]]
