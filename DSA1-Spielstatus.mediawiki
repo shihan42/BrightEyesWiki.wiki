@@ -1,0 +1,897 @@
+==Allgemeines==
+*Der Spielstatus befindet sich in der Spielstandsdatei, am Offset 20 (0x14) oder 4 (0x04) ["DSA VERSION\0"-Header ja/nein]
+*Im Spielstatus befinden sich alle Informationen über:
+**die Abenteuergruppe und wie und wo sie aufgeteilt ist
+**die Zeit (Datum, wie lange Zaubersprüche noch wirken, wann bestimme Events auftreten, etc.)
+**euer Ansehen bei den Göttern
+**ob ihr Quests erhalten/erledigt habt
+**wo ihr in Ungnade gefallen seid, etc
+**welche Events ihr in Dungeons ausgelöst habt
+**welche Geheimtüren ihr in Dungeons gefunden habt
+**was noch in den Truhen in Dungeons ist
+**gegen welche Gegner ihr schon gekämpft habt
+**wieviel Geld ihr bei Stoerrebrandt eingezahlt/Schulden habt 
+
+===Größe===
+Dieser Struktur wurde in der Version 3 des Spiels um 208 Byte erweitert.
+Darin befinden sich Informationen über schon gehörte Texte und die Tagebucheinträge.
+ Floppy_de V1.00   5744 Byte (0x1670)
+ Floppy_de V1.04   5744 Byte (0x1670)
+ 
+ CD_de     V3.02   5952 Byte (0x1740)
+ CD_en     V3.00   5952 Byte (0x1740)
+ CD_en     V3.02   5952 Byte (0x1740)
+ CD_en     V3.09   5952 Byte (0x1740)
+
+==Struktur des Spielstands==
+
+===Gruppenmanagement===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x0000</td><td>?8</td><td>Spiel beendet (0=nein/0x63=ja)</td></tr>
+<tr><td>0x0001</td><td>?8</td><td>Nummer der aktiven Gruppe</td></tr>
+<tr><td>0x0002</td><td>?8</td><td>Anzahl der Helden in Gruppe 1</td></tr>
+<tr><td>0x0003</td><td>?8</td><td>Anzahl der Helden in Gruppe 2</td></tr>
+<tr><td>0x0004</td><td>?8</td><td>Anzahl der Helden in Gruppe 3</td></tr>
+<tr><td>0x0005</td><td>?8</td><td>Anzahl der Helden in Gruppe 4</td></tr>
+<tr><td>0x0006</td><td>?8</td><td>Anzahl der Helden in Gruppe 5</td></tr>
+<tr><td>0x0007</td><td>?8</td><td>Anzahl der Helden in Gruppe 6</td></tr>
+<tr><td>0x0008</td><td>?8</td><td>Anzahl der Helden im Spiel</td></tr>
+<tr><td>0x0009</td><td>?8</td><td>Blickrichtung (0=Nord,1=Ost,2=Süd,3=West)</td></tr>
+<tr><td>0x0010</td><td>?16</td><td>X-Koordinate (Ziel)</td></tr>
+<tr><td>0x0012</td><td>?16</td><td>Y-Koordinate (Ziel)</td></tr>
+
+<tr><td>0x002c</td><td>?8</td><td>Modus (0x0=Normal,0x1=Automap,0x2=Tempel,0x3=Taverne,0x4=Heiler,0x5=Händler,
+0x6=Camp,0x7=Herberge,0x8=Schmied,0x9=Marktplatz,0xa=Dorfbewohner,0xb=Hafen,
+0xc=Kartenmenü,0xd=Dialog Isleif Olgardsson, 0xe=Dungeoneingang,0x10=Leeres Haus,0x11=Dialog,0x12=Stadtcamp)</td></tr>
+<tr><td>0x0033</td><td>?8</td><td>Cityindex (0=Nicht in Stadt)</td></tr>
+<tr><td>0x003a</td><td>?8</td><td>Dungeonindex (0=Nicht in Dungeon)</td></tr>
+
+</table>
+
+===Datum und Zeit===
+{|class="wikitable"
+|-
+|0x0088||(?)1 byte||Uhrzeit
+|-
+|0x008B||1 byte (unsigned)||Wochentag:<br>0x00 = Rohalstag<br>0x01 = Feuertag<br>0x02 = Wassertag<br>0x03 = Windstag<br>0x04 = Erdstag<br>0x05 = Markttag<br> 0x06 = Praiostag
+|-
+|0x008C||1 byte (signed)||Datum Tag im Monat:<br>1 bis 30 (Monate 1 bis 12)<br>-5 bis -1 (Monat 13: namenlose Tage -5 = 1. namenloser Tag, -1 = 5. namenloser Tag)
+|-
+|0x008D||1 byte (unsigned)||Datum Monat (1 bis 13)
+|-
+|0x008E||1 byte (signed)|| Datum Jahr (in Hal) (BF = Zeit in Hal + 993)
+|}
+
+===Ansehen bei den Göttern===
+Ein Ansehenspunkt entspricht einem gespendeten Silberstück im Tempel des jeweiligen Gottes.<br />
+Es ist auch möglich durch Taten das Ansehen bei einem Gott zu ändern.<br />
+Die funktioniert z.B. bei Boron, indem man seinen Segen beim Fund eines Toten erbittet, auch wenn Boron im ersten Teil keinen Tempel hat.<br />
+Ein negatives Ansehen ist ebenso möglich.<br />
+Einmal um Wunder bitten kostet 10 Punkte, vorausgesetzt man hat schon 100 Punkte bei dem Gott gut.<br />
+Durch Beten kommt man allerdings nie unter 90 Punkte.<br />
+
+<table border="1">
+<tr><td>'''Offset'''</td><td>'''Typ'''</td><td>'''Gott'''</td></tr>
+<tr><td>0x041e</td><td>S32</td><td>Praios</td></tr>
+<tr><td>0x0422</td><td>S32</td><td>Rondra</td></tr>
+<tr><td>0x0426</td><td>S32</td><td>Efferd</td></tr>
+<tr><td>0x042a</td><td>S32</td><td>Travia</td></tr>
+<tr><td>0x042e</td><td>S32</td><td>Boron</td></tr>
+<tr><td>0x0432</td><td>S32</td><td>Hesinde</td></tr>
+<tr><td>0x0436</td><td>S32</td><td>Firun</td></tr>
+<tr><td>0x043a</td><td>S32</td><td>Tsa</td></tr>
+<tr><td>0x043e</td><td>S32</td><td>Phex</td></tr>
+<tr><td>0x0442</td><td>S32</td><td>Peraine</td></tr>
+<tr><td>0x0446</td><td>S32</td><td>Ingerimm</td></tr>
+<tr><td>0x044a</td><td>S32</td><td>Rhaja</td></tr>
+<tr><td>0x044e</td><td>S32</td><td>Swafnir</td></tr>
+<tr><td>0x0452</td><td>S32</td><td>Ifirn</td></tr>
+</table>
+
+===Beim Falschspielen in der Taverne erwischt===
+Hier wird gespeichert ob man in einer Taverne beim Falschspielen erwischt wurde.
+Für jede Taverne im Spiel ist im Spielstand ein Byte reserviert.
+Leider haben sich hierbei ein paar Fehler eingeschlichen, sodass ein paar Bytes doppelt belegt sind.
+Die Bedeutung der Bytes sind:
+*0x0 nicht erwischt
+*0x1 erwischt
+<table border="1">
+<tr><td>'''Offset'''</td><td>'''Index'''</td><td>'''Taverne'''</td></tr>
+<tr><td></td><td></td><td>Thorwal</td></tr>
+<tr><td>0x0456</td><td></td><td>Bei Morissa</td></tr>
+<tr><td>0x0457</td><td></td><td>Schwert und Zauberei</td></tr>
+<tr><td>0x0458</td><td></td><td>Goldener Apfel</td></tr>
+<tr><td>0x0459</td><td></td><td>Zauberspiegel</td></tr>
+<tr><td>0x045a</td><td></td><td>Drachenschiff</td></tr>
+<tr><td>0x045b</td><td></td><td>Glücklicher Zechpreller</td></tr>
+<tr><td>0x045c</td><td></td><td>Vier Winde</td></tr>
+<tr><td>0x045d</td><td></td><td>Steile Treppe</td></tr>
+<tr><td>0x045e</td><td></td><td>Sturmfels-Keller</td></tr>
+<tr><td>0x045f</td><td></td><td>Betrunkener Kaiser</td></tr>
+<tr><td>0x0460</td><td></td><td>Der letzte Held</td></tr>
+<tr><td>0x0461</td><td></td><td>Roter Morgen</td></tr>
+<tr><td>0x0462</td><td></td><td>Verlorener Heller</td></tr>
+<tr><td></td><td></td><td>Serske</td></tr>
+<tr><td>0x0463</td><td></td><td>Westwind</td></tr>
+<tr><td></td><td></td><td>Breida</td></tr>
+<tr><td>0x0464</td><td></td><td>Goldgrube</td></tr>
+<tr><td>0x0465</td><td></td><td>Zum wilden Stier</td></tr>
+<tr><td></td><td></td><td>Peilinen</td></tr>
+<tr><td>0x0466</td><td></td><td>Löwe und Einhorn</td></tr>
+<tr><td></td><td></td><td>Rovamund</td></tr>
+<tr><td>0x0467</td><td></td><td>Immansieg</td></tr>
+<tr><td>0x0468</td><td></td><td>Silberner Becher</td></tr>
+<tr><td></td><td></td><td>Nordvest</td></tr>
+<tr><td>0x0469</td><td></td><td>Zum Ritter</td></tr>
+<tr><td></td><td></td><td>Kravik</td></tr>
+<tr><td>0x046a</td><td></td><td>Eichenstumpf</td></tr>
+<tr><td></td><td></td><td>Skelellen</td></tr>
+<tr><td>0x046b</td><td></td><td>Orkschädel</td></tr>
+<tr><td></td><td></td><td>Efferdun</td></tr>
+<tr><td>0x046c</td><td></td><td>Feuer und Wasser</td></tr>
+<tr><td>0x046d</td><td></td><td>Kaptn Mairos</td></tr>
+<tr><td>0x046e</td><td></td><td>Acht Jahre Zuchthaus</td></tr>
+<tr><td></td><td></td><td>Tjoila</td></tr>
+<tr><td>0x046f</td><td></td><td>Voller Humpen</td></tr>
+<tr><td></td><td></td><td>Rukian</td></tr>
+<tr><td>0x0470</td><td></td><td>Traviamet/(Golf von Prem/Runinshaven) '''(BUG)'''</td></tr>
+<tr><td></td><td></td><td>Angbodirtal</td></tr>
+<tr><td>0x0471</td><td></td><td>Piratenschänke</td></tr>
+<tr><td>0x0472</td><td></td><td>Springender Lachs</td></tr>
+<tr><td></td><td></td><td>Rukian</td></tr>
+<tr><td>0x0473</td><td></td><td>Schneller Pfeil</td></tr>
+<tr><td></td><td></td><td>Vilnheim</td></tr>
+<tr><td>0x0474</td><td></td><td>Erz und Kohle</td></tr>
+<tr><td>0x0475</td><td></td><td>Alter Flösser</td></tr>
+<tr><td>0x0476</td><td></td><td>Orkschädel</td></tr>
+<tr><td></td><td></td><td>Bodon</td></tr>
+<tr><td>0x0477</td><td></td><td>Zum fröhlichen Ork</td></tr>
+<tr><td></td><td></td><td>Oberorken</td></tr>
+<tr><td>0x0478</td><td></td><td>Ingerimms Feuer</td></tr>
+<tr><td>0x0479</td><td></td><td>Am Bodir</td></tr>
+<tr><td>0x047a</td><td></td><td>Ehernes Oxhoft</td></tr>
+<tr><td>0x047b</td><td></td><td>Eisenfaust</td></tr>
+<tr><td></td><td></td><td>Phexcaer</td></tr>
+<tr><td>0x047c</td><td></td><td>Wilder Bodir</td></tr>
+<tr><td>0x047d</td><td></td><td>Lämmlein und Wölfe</td></tr>
+<tr><td>0x047e</td><td></td><td>Schnapphahn</td></tr>
+<tr><td>0x047f</td><td></td><td>Am grossen Haus</td></tr>
+<tr><td>0x0480</td><td></td><td>Dickspecht</td></tr>
+<tr><td></td><td></td><td>Groenvelden</td></tr>
+<tr><td>0x0481</td><td></td><td>Bodirschänke</td></tr>
+<tr><td></td><td></td><td>Felsteyn</td></tr>
+<tr><td>0x0482</td><td></td><td>Erz und Steyn</td></tr>
+<tr><td>0x0483</td><td></td><td>Eldgrimas Stube</td></tr>
+<tr><td></td><td></td><td>Orkanger</td></tr>
+<tr><td>0x0484</td><td></td><td>Hjaldor Riese/(Doppelbrand/Orvil) '''(BUG)'''</td></tr>
+<tr><td>0x0485</td><td></td><td>Orktod/(Hai und Harpune/Orvil) '''(BUG)'''</td></tr>
+<tr><td></td><td></td><td>Clanegh</td></tr>
+<tr><td>0x0486</td><td></td><td>Oxhoft</td></tr>
+<tr><td>0x0487</td><td></td><td>Rahjas Füllhorn</td></tr>
+<tr><td>0x0488</td><td></td><td>Clanegh-Bräu</td></tr>
+<tr><td></td><td></td><td>Liskor</td></tr>
+<tr><td>0x0489</td><td></td><td>Seliger Zecher</td></tr>
+<tr><td>0x048a</td><td></td><td>Einhorn</td></tr>
+<tr><td></td><td></td><td>Thoss</td></tr>
+<tr><td>0x048b</td><td></td><td>Lachssprung</td></tr>
+<tr><td>0x048c</td><td></td><td>Thossel-Schänke</td></tr>
+<tr><td></td><td></td><td>Tjanset</td></tr>
+<tr><td>0x048d</td><td></td><td>Strandräuber</td></tr>
+<tr><td>0x048e</td><td></td><td>Vier Schiffe</td></tr>
+<tr><td></td><td></td><td>Orvil</td></tr>
+<tr><td>0x048f</td><td></td><td>'''Unbenutzt wegen BUG'''</td></tr>
+<tr><td>0x0490</td><td></td><td>'''Unbenutzt wegen BUG'''</td></tr>
+<tr><td></td><td></td><td>Overthorn</td></tr>
+<tr><td>0x0491</td><td></td><td>Füllhorn</td></tr>
+<tr><td>0x0492</td><td></td><td>Alrik's</td></tr>
+<tr><td></td><td></td><td>Hjalsingor</td></tr>
+<tr><td>0x0493</td><td></td><td>Ottashaven</td></tr>
+<tr><td>0x0494</td><td></td><td>Schmiedehammer</td></tr>
+<tr><td></td><td></td><td>Guddasunden</td></tr>
+<tr><td>0x0495</td><td></td><td>Wir allein</td></tr>
+<tr><td></td><td></td><td>Kord</td></tr>
+<tr><td>0x0496</td><td></td><td>Voller Thin</td></tr>
+<tr><td>0x0497</td><td></td><td>Weites Meer</td></tr>
+<tr><td></td><td></td><td>Aryn</td></tr>
+<tr><td>0x0498</td><td></td><td>Bei Nellgard</td></tr>
+<tr><td></td><td></td><td>Runinshaven</td></tr>
+<tr><td>0x0499</td><td></td><td>'''Unbenutzt wegen BUG'''</td></tr>
+<tr><td></td><td></td><td>Ottarje</td></tr>
+<tr><td>0x049a</td><td></td><td>Grosser Drachen</td></tr>
+<tr><td></td><td></td><td>Skjal</td></tr>
+<tr><td>0x049b</td><td></td><td>Alter Pirat</td></tr>
+<tr><td>0x049c</td><td></td><td>Goldener Becher</td></tr>
+<tr><td></td><td></td><td>Prem</td></tr>
+<tr><td>0x049d</td><td></td><td>Bei Hjalskes</td></tr>
+<tr><td>0x049e</td><td></td><td>Alle Winde</td></tr>
+<tr><td>0x049f</td><td></td><td>Drachenhals</td></tr>
+<tr><td>0x04a0</td><td></td><td>Pottwal</td></tr>
+<tr><td>0x04a1</td><td></td><td>Graugans</td></tr>
+<tr><td>0x04a2</td><td></td><td>Heimkehr</td></tr>
+<tr><td>0x04a3</td><td></td><td>Am Stein</td></tr>
+<tr><td></td><td></td><td>Ljasdahl</td></tr>
+<tr><td>0x04a4</td><td></td><td>Schäumende See</td></tr>
+<tr><td>0x04a5</td><td></td><td>Zum Anker</td></tr>
+<tr><td></td><td></td><td>Varnheim</td></tr>
+<tr><td>0x04a6</td><td></td><td>Pelikan</td></tr>
+<tr><td>0x04a7</td><td></td><td>Schwert und Schiff</td></tr>
+<tr><td></td><td></td><td>Vaermag</td></tr>
+<tr><td>0x04a8</td><td></td><td>Küstennebel</td></tr>
+<tr><td></td><td></td><td>Tyldon</td></tr>
+<tr><td>0x04a9</td><td></td><td>Baum da geht er!</td></tr>
+<tr><td></td><td></td><td>Vidsand</td></tr>
+<tr><td>0x04aa</td><td></td><td>Zweite Ottarja</td></tr>
+<tr><td>0x04ab</td><td></td><td>Axt und Ochsenherde</td></tr>
+<tr><td></td><td></td><td>Manrin</td></tr>
+<tr><td>0x04ac</td><td></td><td>Voller Humpen</td></tr>
+<tr><td>0x04ad</td><td></td><td>Sturztrinker</td></tr>
+</table>
+
+===Kartenteile===
+Hier wird gespeichert welche Kartenteile man schon hat.<br />
+Steht an einem der Offsets eine 0x00, so hat man das Kartenteil nicht.<br />
+Steht an einen der Offsets eine 0x01, so hat man das Kartenteil.
+ 
+<table border="1">
+<tr><td>'''Offset'''</td><td>'''Typ'''</td><td>'''Position des Kartenteils'''</td></tr>
+<tr><td>0x05fe</td><td>U8</td><td>oben links</td></tr>
+<tr><td>0x05ff</td><td>U8</td><td>oben mitte</td></tr>
+<tr><td>0x0600</td><td>U8</td><td>oben rechts</td></tr>
+<tr><td>0x0601</td><td>U8</td><td>mitte links</td></tr>
+<tr><td>0x0602</td><td>U8</td><td>mitte</td></tr>
+<tr><td>0x0603</td><td>U8</td><td>mitte rechts</td></tr>
+<tr><td>0x0604</td><td>U8</td><td>unten links</td></tr>
+<tr><td>0x0605</td><td>U8</td><td>unten mitte</td></tr>
+<tr><td>0x0606</td><td>U8</td><td>unten rechts</td></tr>
+<tr><td>0x0607</td><td>U8</td><td>unten links <b>Fälschung</b></td></tr>
+</table>
+
+===Sonstiges===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x060e</td><td>?</td><td>Negatives Ansehen beim Hetmann(?)</td></tr>
+<tr><td>0x0610</td><td>?</td><td>Otta der Windzwinger (1 und 2 =bestochen/ >2 Angriff)</td></tr>
+<tr><td>0x0612</td><td>?</td><td>Otta der Sturmkinder (1 und 2 =bestochen/ >2 Angriff)</td></tr>
+<tr><td>0x0614</td><td>?</td><td>Otta der Garaldssons (1 und 2 =bestochen/ >2 Angriff)</td></tr>
+<tr><td>0x0616</td><td>?</td><td>Quest: Der Ausruf des Hetmanns (1=gehört/3=beim Hetmann gewesen)</td></tr>
+<tr><td>0x0618</td><td>?</td><td>Quest: Der Auftrag des Hetmanns (1=Quest angenommen)</td></tr>
+<tr><td>0x061a</td><td>?</td><td>Anzahl der verstrichenen Monate seit Annahme des Auftrags des Hetmanns</td></tr>
+<tr><td>0x061e</td><td>?</td><td>Item: Schreiben von Jadra (1=erhalten)</td></tr>
+<tr><td>0x0622</td><td>?</td><td>Quest: Zwingfeste angenommen (1=Quest angenommen/3=Quest erledigt/4=Belohnung geholt)</td></tr>
+<tr><td>0x0626</td><td>U8</td><td>Thorwal (SCHULE DER HELLSICHT) täglicher Analüs-Zähler, maximal einmal am Tag '''(BUG: wird nie zurückgesetzt)'''</td></tr>
+<tr><td>0x0628</td><td>S16</td><td>Thorwal (STOVER STOERREBRANDT) eingezahlte Silberstücke</td></tr>
+</table>
+
+===Informanten===
+Hier wird der Status der Informanten gespeichert.
+Für jeden Informanten ist ein Byte reserviert, welches folgende Werte annimmt:
+*0x0 für unbekannt
+*0x1 für von ihm gehört
+*0x2 für ihn getroffen
+
+<table border="1">
+<tr><td>'''Offset'''</td><td>'''Typ'''</td><td>'''Name des Informanten'''</td><td>Bemerkung</td></tr>
+<tr><td>0x0630</td><td>?8</td><td>Jurge Torfinnson</td><td></td></tr>
+<tr><td>0x0631</td><td>?8</td><td>Hjore Ahrensson</td><td></td></tr>
+<tr><td>0x0632</td><td>?8</td><td>Yasma Thinnmarsdotter</td><td></td></tr>
+<tr><td>0x0633</td><td>?8</td><td>Umbrik Siebenstein</td><td></td></tr>
+<tr><td>0x0634</td><td>?8</td><td>Isleif Olgardsson</td><td></td></tr>
+<tr><td>0x0635</td><td>?8</td><td>Ragna Firunjasdotter</td><td></td></tr>
+<tr><td>0x0636</td><td>?8</td><td>Beorn Hjallasson</td><td></td></tr>
+<tr><td>0x0637</td><td>?8</td><td>Asgrimm Thurboldsson</td><td>Von ihm kann man in bestimmten Tavernen hören.</td></tr>
+<tr><td>0x0638</td><td>?8</td><td>Eliane Windenbek</td><td>Von ihr kann man in bestimmten Tavernen hören.</td></tr>
+<tr><td>0x0639</td><td>?8</td><td>Olvir Gundritsdottir</td><td>Kann man nur treffen.</td></tr>
+<tr><td>0x063a</td><td>?8</td><td>Swafnild Egilsdotter</td><td></td></tr>
+<tr><td>0x063b</td><td>?8</td><td>Händler Kolberg</td><td>Man kann nur von ihm hören.</td></tr>
+<tr><td>0x063c</td><td>?8</td><td>Einhorn</td><td>Kann man nur treffen.</td></tr>
+<tr><td>0x063d</td><td>?8</td><td>Algrid Trondesdottir</td><td></td></tr>
+<tr><td>0x063e</td><td>?8</td><td>Tiomar Swafnildsson</td><td></td></tr>
+</table>
+
+===Herberge in einem Ort beleidigt===
+Hier wird gespeichert ob man in einem Ort eine Herberge beleidigt hat oder einem gesagt wurde "man solle sich hier nicht mehr blicken lassen".
+Die Reihenfolge der Orte die ich herausgefunden habe stimmt mit der Dateiliste aus der SCHICKM.EXE überein.
+Die Orte ohne Herberge habe ich in Klammer gesetzt.
+
+<table border="1">
+<tr><td>'''Offset'''</td><td>'''Ort'''</td></tr>
+<tr><td>0x0699</td><td>Thorwal</td></tr>
+<tr><td>0x069a</td><td>Serske</td></tr>
+<tr><td>0x069b</td><td>Breida</td></tr>
+<tr><td>0x069c</td><td>Peilinen</td></tr>
+<tr><td>0x069d</td><td>Rovamund</td></tr>
+<tr><td>0x069e</td><td>(Nordvest)</td></tr>
+<tr><td>0x069f</td><td>(Kravik)</td></tr>
+<tr><td>0x06a0</td><td>Skelellen</td></tr>
+<tr><td>0x06a1</td><td>Merske</td></tr>
+<tr><td>0x06a2</td><td>Efferdun</td></tr>
+<tr><td>0x06a3</td><td>Tjoila</td></tr>
+<tr><td>0x06a4</td><td>Rukian</td></tr>
+<tr><td>0x06a5</td><td>Angbodirtal</td></tr>
+<tr><td>0x06a6</td><td>Auplog</td></tr>
+<tr><td>0x06a7</td><td>Vilnheim</td></tr>
+<tr><td>0x06a8</td><td>(Bodon)</td></tr>
+<tr><td>0x06a9</td><td>Oberorken</td></tr>
+<tr><td>0x06aa</td><td>Phexcaer</td></tr>
+<tr><td>0x06ab</td><td>Groenvelden</td></tr>
+<tr><td>0x06ac</td><td>Felsteyn</td></tr>
+<tr><td>0x06ad</td><td>(Einsiedlersee)</td></tr>
+<tr><td>0x06ae</td><td>Orkanger</td></tr>
+<tr><td>0x06af</td><td>Clanegh</td></tr>
+<tr><td>0x06b0</td><td>Liskor</td></tr>
+<tr><td>0x06b1</td><td>Thoss</td></tr>
+<tr><td>0x06b2</td><td>Tjanset</td></tr>
+<tr><td>0x06b3</td><td>(Ala)</td></tr>
+<tr><td>0x06b4</td><td>Orvil</td></tr>
+<tr><td>0x06b5</td><td>Overthorn</td></tr>
+<tr><td>0x06b6</td><td>Rovik</td></tr>
+<tr><td>0x06b7</td><td>Hjalsingor</td></tr>
+<tr><td>0x06b8</td><td>Guddasunden</td></tr>
+<tr><td>0x06b9</td><td>Kord</td></tr>
+<tr><td>0x06ba</td><td>Treban</td></tr>
+<tr><td>0x06bb</td><td>Aryn</td></tr>
+<tr><td>0x06bc</td><td>(Runinshaven)</td></tr>
+<tr><td>0x06bd</td><td>Ottarje</td></tr>
+<tr><td>0x06be</td><td>Skjal</td></tr>
+<tr><td>0x06bf</td><td>Prem/Langschiff (nördlich von Prem)/Adlerfels (SW von Prem)</td></tr>
+<tr><td>0x06c0</td><td>(Daspota)</td></tr>
+<tr><td>0x06c1</td><td>Rybon</td></tr>
+<tr><td>0x06c2</td><td>Ljasdahl</td></tr>
+<tr><td>0x06c3</td><td>Varnheim</td></tr>
+<tr><td>0x06c4</td><td>Vaermag</td></tr>
+<tr><td>0x06c5</td><td>Tyldon</td></tr>
+<tr><td>0x06c6</td><td>Vidsand</td></tr>
+<tr><td>0x06c7</td><td>(Brendhil)</td></tr>
+<tr><td>0x06c8</td><td>Manrin</td></tr>
+<tr><td>0x06c9</td><td>Fährstation Tjoila</td></tr>
+<tr><td>0x069a</td><td>(Fährstation Angbodirtal)</td></tr>
+<tr><td>0x069b</td><td>(Hjalland)</td></tr>
+<tr><td>0x069c</td><td>(Leuchtturm Runin)</td></tr>
+</table>
+===Herberge beleidigt===
+
+===Sonstiges===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x0712</td><td>?8</td><td>Quest: Tempel des Namenlosen (1=gehört)</td></tr>
+<tr><td>0x0716</td><td>?8</td><td>Thorwal Empfehlungsschreiben des Hetmanns erhalten</td></tr>
+<tr><td>0x073c</td><td>u16</td><td>NPC: Aufenthaltsmonate in der Gruppe</td></tr>
+<tr><td>0x08bc</td><td>?8</td><td>Quest: Totenschiff (1=gehört)</td></tr>
+</table>
+
+===Dungeonflags "Eine verfallene Herberge"===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x0f60</td><td>?8</td><td>Gefangenen befreit/vom Sphärenriss gehört (1=gehört)</td></tr>
+<tr><td>0x0f61</td><td>?8</td><td>Leiche gesegnet oder geplündert (Ansehen Boron+-20)</td></tr>
+<tr><td>0x0f62</td><td>?8</td><td>Apperatur  (1=zerschlagen)</td></tr>
+<tr><td>0x0f63</td><td>?8</td><td>Sphärenrisstimer-- in Echtzeit (7 -> 0)</td></tr>
+<tr><td>0x0f64</td><td>?8</td><td>Sphärenriss (1=eingetreten)</td></tr>
+<tr><td>0x0f65</td><td>?8</td><td>geköpfter Rabe (1=zerstört)</td></tr>
+<tr><td>0x0f66</td><td>?8</td><td>Geheimgang Level 1 (1/8)</td></tr>
+<tr><td>0x0f67</td><td>?8</td><td>Geheimgang Level 1 (4/8)</td></tr>
+<tr><td>0x0f68</td><td>?8</td><td>Geheimgang Level 2 (4/9)</td></tr>
+</table>
+
+===Reiseevents===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x1079</td><td>?8</td><td>Entdeckung: Rastplatz Rukian<->Fährstation Angbodirtal</td></tr>
+<tr><td>0x107b</td><td>?8</td><td>Entdeckung: Rastplatz Auplog<->Vilnheim (sudl.)</td></tr>
+<tr><td>0x107c</td><td>?8</td><td>Entdeckung: Rastplatz Auplog<->Vilnheim (nördl.)</td></tr>
+<tr><td>0x1088</td><td>?8</td><td>Entdeckung: Rastplatz Auplog<->Varnnheim</td></tr>
+<tr><td>0x1093</td><td>?8</td><td>Entdeckung: Rastplatz Ottarje<->Orvil</td></tr>
+<tr><td>0x10a9</td><td>?8</td><td>Entdeckung: Rastplatz Felsteyn<->Oberorken</td></tr>
+
+<tr><td>0x10bb</td><td>?8</td><td>Begegnung: Verwundete Frau Daspota<->Rybon</td></tr>
+<tr><td>0x10d0</td><td>?8</td><td>Entdeckung: Dungeon auf Runin</td></tr>
+<tr><td>0x10d1</td><td>?8</td><td>Entdeckung: Rastplatz Manrin<->Brendhil</td></tr>
+<tr><td>0x10d2</td><td>?8</td><td>Entdeckung: Piratenhöle</td></tr>
+</table>
+
+===Dungeons===
+====Eine verlassene Mine/Prem====
+=====Ereignisse=====
+Hier wird gespeichert ob bestimmte Ereignisse in Dungeons schon stattgefunden haben.
+Ist am Offset eine 0x00 liegt das Ereignis noch in der Zukunft, bei einer 0x01 ist es schon vorbei.
+Wenn man Borons Segen für die Leichen erbittet steigt man um 20 Punkte in Borons Ansehen.
+Untersucht man lieber die Leiche um zu Plündern, so fällt man um 20 Punkte in Borons ansehen, sogar wenn man gar nichts mitnimmt.
+<table border="1">
+<tr><td>Offset</td><td>Koordinaten (X,Y)</td><td>Koordinaten</td></tr>
+<tr><td>0x1246</td><td>(10,14)</td><td>Laterne mitgenommen</td></tr>
+<tr><td>0x1247</td><td>(12,6)</td><td>Leiche</td></tr>
+<tr><td>0x1248</td><td>(5,2)</td><td>Leiche</td></tr>
+<tr><td>0x1249</td><td>(4,13)</td><td>Gang freigelegt</td></tr>
+<tr><td>0x124a</td><td>(8,10)</td><td>Gang freigelegt</td></tr>
+<tr><td>0x124b</td><td>(11,7)</td><td>Gang freigelegt</td></tr>
+<tr><td>0x124c</td><td>(15,10)</td><td>Gang freigelegt</td></tr>
+<tr><td>0x124d</td><td>(8,4)</td><td>Gang freigelegt</td></tr>
+<tr><td>0x124e</td><td>(5,8)</td><td>Kleingeld gefunden (3S,11H)</td></tr>
+</table>
+=====Schätze (mit Anzahl)=====
+Bei Schätzen mit Anzahl werden die Gegenstände in zwei Bytes gespeichert.
+Das Erste gibt an um welchen Gegenstand es sich handelt und der Zweite, wie viele der Gegenstände noch in der Truhe sind.
+Abgeschlossen wird jede Liste mit einem Byte für 0xff.
+Wenn alle Gegenstände eines Typs mitgenommen werden wird das Byte für den Gegenstand auf 0xff gesetzt und die Liste notfalls umsortiert,
+wenn nicht der Gegenstand an letzter Stelle genommen wurde.
+======Gerätelager (3,10)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x124f</td><td>0x5d</td><td>Gegenstand 01: (Hacke)</td></tr>
+<tr><td>0x1250</td><td>0x03</td><td>Gegenstand 01: Anzahl</td></tr>
+<tr><td>0x1251</td><td>0x49</td><td>Gegenstand 02: (Schaufel)</td></tr>
+<tr><td>0x1252</td><td>0x01</td><td>Gegenstand 02: Anzahl</td></tr>
+<tr><td>0x1253</td><td>0x79</td><td>Gegenstand 03: (Seil)</td></tr>
+<tr><td>0x1254</td><td>0x03</td><td>Gegenstand 03: Anzahl</td></tr>
+<tr><td>0x1255</td><td>0x1b</td><td>Gegenstand 04: (Hammer)</td></tr>
+<tr><td>0x1256</td><td>0x03</td><td>Gegenstand 04: Anzahl</td></tr>
+<tr><td>0x1257</td><td>0x41</td><td>Gegenstand 05: Fackel</td></tr>
+<tr><td>0x1258</td><td>0x0f</td><td>Gegenstand 05: Anzahl</td></tr>
+<tr><td>0x1259</td><td>0x4d</td><td>Gegenstand 06: (Topfhelm)</td></tr>
+<tr><td>0x125a</td><td>0x01</td><td>Gegenstand 06: Anzahl</td></tr>
+<tr><td>0x125b</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+=====Schätze (ohne Anzahl)=====
+Bei Schätzen ohne Anzahl wird für jeden Gegenstand nur ein Byte reserviert.
+Die Liste wird mit 0xff abgeschlossen. 
+Wenn Gegenstände mitgenommen werden, wird das Byte für den Gegenstand auf 0xff gesetzt und ggf die Liste umsortiert,
+wenn nicht der letzte Gegenstand der Liste genommen wurde.
+======Gepäck des Abenteurers (12,6)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x125c</td><td>0x0e</td><td>Gegenstand 01: (Dolch)</td></tr>
+<tr><td>0x125d</td><td>0x55</td><td>Gegenstand 02: (Zunderkästchen)</td></tr>
+<tr><td>0x125e</td><td>0x41</td><td>Gegenstand 03: (Fackel)</td></tr>
+<tr><td>0x125f</td><td>0x41</td><td>Gegenstand 04: (Fackel)</td></tr>
+<tr><td>0x1260</td><td>0x79</td><td>Gegenstand 05: (Seil)</td></tr>
+<tr><td>0x1261</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Gepäck des Abenteurers (5,2)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1262</td><td>0x0e</td><td>Gegenstand 01: (Dolch)</td></tr>
+<tr><td>0x1263</td><td>0x01</td><td>Gegenstand 02: (Schwert)</td></tr>
+<tr><td>0x1264</td><td>0x41</td><td>Gegenstand 03: (Fackel)</td></tr>
+<tr><td>0x1265</td><td>0x55</td><td>Gegenstand 04: (Zunderkästchen)</td></tr>
+<tr><td>0x1266</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+====Die alte Zwingfeste====
+=====Ereignisse=====
+Hier wird gespeichert ob bestimmte Ereignisse in Dungeons schon stattgefunden haben.
+Ist am Offset eine 0x00 hat das Ereignis noch nicht stattgefunden, bei einer 0x01 ist es schon vorbei.
+Bei Geheimtüren bedeutet:
+ 0x00 unentdeckt
+ 0x01 entdeckt
+ 0x02 entdeckt und geöffnet
+
+<table border="1">
+<tr><td>Offset</td><td>Koordinaten (X,Y)</td><td>Koordinaten</td></tr>
+<tr><td>0x1282</td><td>Level 1 (2,4)</td><td>Phexschrein geplündert</td></tr>
+<tr><td>0x1283</td><td>Level 1 (5,3)</td><td>Alarm ausgelöst</td></tr>
+<tr><td>0x1284</td><td>Level 1 (5,11)</td><td>Geheimtür</td></tr>
+<tr><td>0x1285</td><td>Level 1 (12,7)</td><td>Geheimtür</td></tr>
+<tr><td>0x1286</td><td>Level 2 (1,10)</td><td>Geheimtür</td></tr>
+<tr><td>0x1287</td><td>Level 2 (10,6)</td><td>Geheimtür</td></tr>
+<tr><td>0x128a</td><td>Level 2 (9,12)</td><td>Hauptkampf erledigt</td></tr>
+</table>
+
+=====Schätze (mit Anzahl)=====
+Bei Schätzen mit Anzahl werden die Gegenstände in zwei Bytes gespeichert.
+Das Erste gibt an um welchen Gegenstand es sich handelt und der Zweite, wie viele der Gegenstände noch in der Truhe sind.
+Abgeschlossen wird jede Liste mit einem Byte für 0xff.
+Wenn alle Gegenstände eines Typs mitgenommen werden wird das Byte für den Gegenstand auf 0xff gesetzt und die Liste notfalls umsortiert,
+wenn nicht der Gegenstand an letzter Stelle genommen wurde.
+======Speisekammer Level 1 (7,6)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1293</td><td>0x2d</td><td>Gegenstand 01: (Proviant)</td></tr>
+<tr><td>0x1294</td><td>0x32</td><td>Gegenstand 01: Anzahl</td></tr>
+<tr><td>0x1295</td><td>0x17</td><td>Gegenstand 02: (Bier)</td></tr>
+<tr><td>0x1296</td><td>0x14</td><td>Gegenstand 02: Anzahl</td></tr>
+<tr><td>0x1297</td><td>0x5b</td><td>Gegenstand 03: (Wein)</td></tr>
+<tr><td>0x1298</td><td>0x14</td><td>Gegenstand 03: Anzahl</td></tr>
+<tr><td>0x1299</td><td>0x5c</td><td>Gegenstand 04: (Schnapsflaschen)</td></tr>
+<tr><td>0x129a</td><td>0x05</td><td>Gegenstand 04: Anzahl</td></tr>
+<tr><td>0x129b</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Depot Level 1 (6,11)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x129c</td><td>0x5d</td><td>Gegenstand 01: (Hacke)</td></tr>
+<tr><td>0x129d</td><td>0x03</td><td>Gegenstand 01: Anzahl</td></tr>
+<tr><td>0x129e</td><td>0x49</td><td>Gegenstand 02: (Schaufel)</td></tr>
+<tr><td>0x129f</td><td>0x02</td><td>Gegenstand 02: Anzahl</td></tr>
+<tr><td>0x12a0</td><td>0x79</td><td>Gegenstand 03: (Seile)</td></tr>
+<tr><td>0x12a1</td><td>0x03</td><td>Gegenstand 03: Anzahl</td></tr>
+<tr><td>0x12a2</td><td>0x41</td><td>Gegenstand 04: (Fackeln)</td></tr>
+<tr><td>0x12a3</td><td>0x0e</td><td>Gegenstand 04: Anzahl</td></tr>
+<tr><td>0x12a4</td><td>0x29</td><td>Gegenstand 05: (Öl)</td></tr>
+<tr><td>0x12a5</td><td>0x14</td><td>Gegenstand 05: Anzahl</td></tr>
+<tr><td>0x12a6</td><td>0x1a</td><td>Gegenstand 06: (Brecheisen)</td></tr>
+<tr><td>0x12a7</td><td>0x03</td><td>Gegenstand 06: Anzahl</td></tr>
+<tr><td>0x12a8</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Depot Level 2 (6,12)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12a9</td><td>0x05</td><td>Gegenstand 01: (Speer)</td></tr>
+<tr><td>0x12aa</td><td>0x03</td><td>Gegenstand 01: Anzahl</td></tr>
+<tr><td>0x12ab</td><td>0x67</td><td>Gegenstand 02: (Hellebarden)</td></tr>
+<tr><td>0x12ac</td><td>0x03</td><td>Gegenstand 02: Anzahl</td></tr>
+<tr><td>0x12ad</td><td>0x69</td><td>Gegenstand 03: (Zweililien)</td></tr>
+<tr><td>0x12ae</td><td>0x01</td><td>Gegenstand 03: Anzahl</td></tr>
+<tr><td>0x12af</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+=====Schätze (ohne Anzahl)=====
+Bei Schätzen ohne Anzahl wird für jeden Gegenstand nur ein Byte reserviert.
+Die Liste wird mit 0xff abgeschlossen. 
+Wenn Gegenstände mitgenommen werden, wird das Byte für den Gegenstand auf 0xff gesetzt und ggf die Liste umsortiert,
+wenn nicht der letzte Gegenstand der Liste genommen wurde.
+======Truhe Level 1 (1,1)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12b0</td><td>0x5c</td><td>Gegenstand 01: Schnapsflasche</td></tr>
+<tr><td>0x12b1</td><td>0x9a</td><td>Gegenstand 02: Zaubertrank</td></tr>
+<tr><td>0x12b2</td><td>0x9a</td><td>Gegenstand 03: Zaubertrank</td></tr>
+<tr><td>0x12b3</td><td>0x0e</td><td>Gegenstand 04: Dolch</td></tr>
+<tr><td>0x12b4</td><td>0x9b</td><td>Gegenstand 05: Zaubertrank (stark)</td></tr>
+<tr><td>0x12b5</td><td>0x9b</td><td>Gegenstand 06: Zaubertrank (stark)</td></tr>
+<tr><td>0x12b6</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe Level 1 (10,2)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12b7</td><td>0x17</td><td>Gegenstand 01: Bier</td></tr>
+<tr><td>0x12b8</td><td>0x17</td><td>Gegenstand 02: Bier</td></tr>
+<tr><td>0x12b9</td><td>0x17</td><td>Gegenstand 03: Bier</td></tr>
+<tr><td>0x12ba</td><td>0x17</td><td>Gegenstand 04: Bier</td></tr>
+<tr><td>0x12bb</td><td>0x17</td><td>Gegenstand 05: Bier</td></tr>
+<tr><td>0x12bc</td><td>0x17</td><td>Gegenstand 06: Bier</td></tr>
+<tr><td>0x12bd</td><td>0x17</td><td>Gegenstand 07: Bier</td></tr>
+<tr><td>0x12be</td><td>0x17</td><td>Gegenstand 08: Bier</td></tr>
+<tr><td>0x12bf</td><td>0x17</td><td>Gegenstand 09: Bier</td></tr>
+<tr><td>0x12c0</td><td>0x9a</td><td>Gegenstand 10: Zaubertrank</td></tr>
+<tr><td>0x12c1</td><td>0x9a</td><td>Gegenstand 11: Zaubertrank</td></tr>
+<tr><td>0x12c2</td><td>0x9a</td><td>Gegenstand 12: Zaubertrank</td></tr>
+<tr><td>0x12c3</td><td>0x9b</td><td>Gegenstand 13: Zaubertrank (stark)</td></tr>
+<tr><td>0x12c4</td><td>0x9b</td><td>Gegenstand 14: Zaubertrank (stark)</td></tr>
+<tr><td>0x12c5</td><td>0x9b</td><td>Gegenstand 15: Zaubertrank (stark)</td></tr>
+<tr><td>0x12c6</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+======Truhe Level 2 (3,6)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12c7</td><td>0x09</td><td>Gegenstand 01: (Kurzbogen)</td></tr>
+<tr><td>0x12c8</td><td>0x03</td><td>Gegenstand 01: Anzahl</td></tr>
+<tr><td>0x12c9</td><td>0x0c</td><td>Gegenstand 02: (Armbrust)</td></tr>
+<tr><td>0x12ca</td><td>0x01</td><td>Gegenstand 02: Anzahl</td></tr>
+<tr><td>0x12cb</td><td>0x62</td><td>Gegenstand 03: (Wurfmesser)</td></tr>
+<tr><td>0x12cc</td><td>0x04</td><td>Gegenstand 03: Anzahl</td></tr>
+<tr><td>0x12cd</td><td>0x0d</td><td>Gegenstand 04: (Bolzen)</td></tr>
+<tr><td>0x12ce</td><td>0x14</td><td>Gegenstand 04: Anzahl</td></tr>
+<tr><td>0x12cf</td><td>0x0a</td><td>Gegenstand 05: (Pfeile)</td></tr>
+<tr><td>0x12d0</td><td>0x32</td><td>Gegenstand 05: Anzahl</td></tr>
+<tr><td>0x12d1</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+======Truhe Level 2 (4,6)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+
+<tr><td>0x12d2</td><td>0x03</td><td>Gegenstand 01: Säbel</td></tr>
+<tr><td>0x12d3</td><td>0x03</td><td>Gegenstand 02: Säbel</td></tr>
+<tr><td>0x12d4</td><td>0x03</td><td>Gegenstand 03: Säbel</td></tr>
+<tr><td>0x12d5</td><td>0x03</td><td>Gegenstand 04: Säbel</td></tr>
+<tr><td>0x12d6</td><td>0x01</td><td>Gegenstand 05: Schwert</td></tr>
+<tr><td>0x12d7</td><td>0x01</td><td>Gegenstand 06: Schwert</td></tr>
+<tr><td>0x12d8</td><td>0x0e</td><td>Gegenstand 07: Dolch</td></tr>
+<tr><td>0x12d9</td><td>0x0e</td><td>Gegenstand 08: Dolch</td></tr>
+<tr><td>0x12da</td><td>0x0e</td><td>Gegenstand 09: Dolch</td></tr>
+<tr><td>0x12db</td><td>0x0e</td><td>Gegenstand 10: Dolch</td></tr>
+<tr><td>0x12dc</td><td>0x87</td><td>Gegenstand 11: Kriegsbeil</td></tr>
+<tr><td>0x12dd</td><td>0x87</td><td>Gegenstand 12: Kriegsbeil</td></tr>
+<tr><td>0x12de</td><td>0x92</td><td>Gegenstand 13: Starker Heiltrank</td></tr>
+<tr><td>0x12df</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+======Truhe Level 2 (10,11)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12e0</td><td>0x5b</td><td>Gegenstand 01: Weinflasche</td></tr>
+<tr><td>0x12e1</td><td>0x5b</td><td>Gegenstand 02: Weinflasche</td></tr>
+<tr><td>0x12e2</td><td>0x5b</td><td>Gegenstand 03: Weinflasche</td></tr>
+<tr><td>0x12e3</td><td>0x5b</td><td>Gegenstand 04: Weinflasche</td></tr>
+<tr><td>0x12e4</td><td>0x5b</td><td>Gegenstand 05: Weinflasche</td></tr>
+<tr><td>0x12e5</td><td>0x5c</td><td>Gegenstand 06: Schnapsflasche</td></tr>
+<tr><td>0x12e6</td><td>0x5c</td><td>Gegenstand 07: Schnapsflasche</td></tr>
+<tr><td>0x12e7</td><td>0x91</td><td>Gegenstand 08: Heiltrank</td></tr>
+<tr><td>0x12e8</td><td>0x91</td><td>Gegenstand 09: Heiltrank</td></tr>
+<tr><td>0x12e9</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+======Truhe Level 2 (6,8)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x12ea</td><td>0x4a</td><td>Gegenstand 01: Goldschmuck</td></tr>
+<tr><td>0x12eb</td><td>0x4a</td><td>Gegenstand 02: Goldschmuck</td></tr>
+<tr><td>0x12ec</td><td>0x4a</td><td>Gegenstand 03: Goldschmuck</td></tr>
+<tr><td>0x12ed</td><td>0x27</td><td>Gegenstand 04: Silberschmuck</td></tr>
+<tr><td>0x12ee</td><td>0x27</td><td>Gegenstand 05: Silberschmuck</td></tr>
+<tr><td>0x12ef</td><td>0x22</td><td>Gegenstand 06: Messingspiegel</td></tr>
+<tr><td>0x12f0</td><td>0x4c</td><td>Gegenstand 07: Robe</td></tr>
+<tr><td>0x12f1</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+======Sonstiges======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1306</td><td>1->0</td><td>Plan gefunden</td></tr>
+</table>
+====Eine Piratenhöhle====
+=====Ereignisse=====
+<table border="1">
+<tr><td>Offset</td><td>Bedeutung</td></tr>
+<tr><td>0x1429</td><td>Anzahl der Einheiten Wasser (80) (11,14) U8</td></tr>
+<tr><td>0x142a</td><td>Anzahl der Einheiten Wasser (80) (12,14) U8</td></tr>
+<tr><td>0x142b</td><td>Würdiges Opfer dargebracht (9,9)</td></tr>
+<tr><td>0x142c</td><td>Ritual beendet (9,9)/Falle eingeschaltet (11,10)</td></tr>
+<tr><td>0x142f</td><td>Wird bei beendetem Ritual von 1 auf 0 gesetzt</td></tr>
+<tr><td>0x1431</td><td>Geheimtür (8,11)</td></tr>
+<tr><td>0x1433</td><td>Geheimtür (8,8)</td></tr>
+<tr><td>0x1434</td><td>Position des Hebels (6,9)</td></tr>
+<tr><td>0x1435</td><td>50 Rationen genommen (11,12)</td></tr>
+<tr><td>0x1436</td><td>21 Rationen genommen (12,12)</td></tr>
+</table>
+
+=====Schätze (ohne Anzahl)=====
+
+======Truhe (14,12)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1437</td><td>0x03</td><td>Gegenstand 01: Säbel</td></tr>
+<tr><td>0x1438</td><td>0x03</td><td>Gegenstand 02: Säbel</td></tr>
+<tr><td>0x1439</td><td>0x03</td><td>Gegenstand 03: Säbel</td></tr>
+<tr><td>0x143a</td><td>0x03</td><td>Gegenstand 04: Säbel</td></tr>
+<tr><td>0x143b</td><td>0x03</td><td>Gegenstand 05: Säbel</td></tr>
+<tr><td>0x143c</td><td>0x70</td><td>Gegenstand 06: Entermesser</td></tr>
+<tr><td>0x143d</td><td>0x70</td><td>Gegenstand 07: Entermesser</td></tr>
+<tr><td>0x143e</td><td>0x70</td><td>Gegenstand 08: Entermesser</td></tr>
+<tr><td>0x143f</td><td>0x70</td><td>Gegenstand 09: Entermesser</td></tr>
+<tr><td>0x1440</td><td>0x70</td><td>Gegenstand 10: Entermesser</td></tr>
+<tr><td>0x1441</td><td>0x01</td><td>Gegenstand 11: Schwert</td></tr>
+<tr><td>0x1442</td><td>0x86</td><td>Gegenstand 12: Skraja</td></tr>
+<tr><td>0x1443</td><td>0x86</td><td>Gegenstand 13: Skraja</td></tr>
+<tr><td>0x1444</td><td>0x88</td><td>Gegenstand 14: Orknase</td></tr>
+<tr><td>0x1445</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (14,14)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1446</td><td>0x0f</td><td>Gegenstand 01: Kurzbogen</td></tr>
+<tr><td>0x1447</td><td>0x0f</td><td>Gegenstand 02: Kurzbogen</td></tr>
+<tr><td>0x1448</td><td>0x05</td><td>Gegenstand 03: Speer</td></tr>
+<tr><td>0x1449</td><td>0x05</td><td>Gegenstand 04: Speer</td></tr>
+<tr><td>0x144a</td><td>0x05</td><td>Gegenstand 05: Speer</td></tr>
+<tr><td>0x144b</td><td>0x05</td><td>Gegenstand 06: Speer</td></tr>
+<tr><td>0x144c</td><td>0x05</td><td>Gegenstand 07: Speer</td></tr>
+<tr><td>0x144d</td><td>0x0c</td><td>Gegenstand 08: Armbrust</td></tr>
+<tr><td>0x144e</td><td>0xfb</td><td>Gegenstand 09: 200 Pfeile</td></tr>
+<tr><td>0x144f</td><td>0xfc</td><td>Gegenstand 10: 50 Bolzen</td></tr>
+<tr><td>0x1450</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,13)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1451</td><td>0x0e</td><td>Gegenstand 01: Dolch</td></tr>
+<tr><td>0x1452</td><td>0x5c</td><td>Gegenstand 02: Schnapsflasche</td></tr>
+<tr><td>0x1453</td><td>0x27</td><td>Gegenstand 03: Silberschmuck</td></tr>
+<tr><td>0x1454</td><td>0x30</td><td>Gegenstand 04: Hemd</td></tr>
+<tr><td>0x1455</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,10)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1456</td><td>0x86</td><td>Gegenstand 01: Skraja</td></tr>
+<tr><td>0x1457</td><td>0x27</td><td>Gegenstand 02: Silberschmuck</td></tr>
+<tr><td>0x1458</td><td>0x5b</td><td>Gegenstand 03: Weinflasche</td></tr>
+<tr><td>0x1459</td><td>0x60</td><td>Gegenstand 04: Wintermantel</td></tr>
+<tr><td>0x145a</td><td>0x31</td><td>Gegenstand 05: Hose</td></tr>
+<tr><td>0x145b</td><td>0x91</td><td>Gegenstand 06: Heiltrank</td></tr>
+<tr><td>0x145c</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,7)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x145d</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,5)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x145e</td><td>0x5c</td><td>Gegenstand 01: Schnapsflasche</td></tr>
+<tr><td>0x145f</td><td>0x5c</td><td>Gegenstand 02: Schnapsflasche</td></tr>
+<tr><td>0x1460</td><td>0x5c</td><td>Gegenstand 03: Schnapsflasche</td></tr>
+<tr><td>0x1461</td><td>0x0e</td><td>Gegenstand 04: Dolch</td></tr>
+<tr><td>0x1462</td><td>0x91</td><td>Gegenstand 05: Heiltrank</td></tr>
+<tr><td>0x1463</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,1)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1464</td><td>0x1a</td><td>Gegenstand 01: Brecheisen</td></tr>
+<tr><td>0x1465</td><td>0x5d</td><td>Gegenstand 02: Hacke</td></tr>
+<tr><td>0x1466</td><td>0x49</td><td>Gegenstand 03: Schaufel</td></tr>
+<tr><td>0x1467</td><td>0x87</td><td>Gegenstand 04: Kriegsbeil</td></tr>
+<tr><td>0x1468</td><td>0x87</td><td>Gegenstand 05: Kriegsbeil</td></tr>
+<tr><td>0x1469</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (1,2)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x146a</td><td>0x79</td><td>Gegenstand 01: Seil</td></tr>
+<tr><td>0x146b</td><td>0x79</td><td>Gegenstand 02: Seil</td></tr>
+<tr><td>0x146c</td><td>0x79</td><td>Gegenstand 03: Seil</td></tr>
+<tr><td>0x146d</td><td>0x79</td><td>Gegenstand 04: Seil</td></tr>
+<tr><td>0x146e</td><td>0x1b</td><td>Gegenstand 05: Hammer</td></tr>
+<tr><td>0x146f</td><td>0x1b</td><td>Gegenstand 06: Hammer</td></tr>
+<tr><td>0x1470</td><td>0x1b</td><td>Gegenstand 07: Hammer</td></tr>
+<tr><td>0x1471</td><td>0x1b</td><td>Gegenstand 08: Hammer</td></tr>
+<tr><td>0x1472</td><td>0xfd</td><td>Gegenstand 09: 20 Kletterhaken</td></tr>
+<tr><td>0x1473</td><td>0x87</td><td>Gegenstand 10: Kriegsbeil</td></tr>
+<tr><td>0x1474</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (6,10)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x1475</td><td>0x5b</td><td>Gegenstand 01: Weinflasche</td></tr>
+<tr><td>0x1476</td><td>0xc0</td><td>Gegenstand 02: Seekarte</td></tr>
+<tr><td>0x1477</td><td>0x0e</td><td>Gegenstand 03: Dolch</td></tr>
+<tr><td>0x1478</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+======Truhe (9,5)======
+<table border="1">
+<tr><td>Offset</td><td>Hex-Wert</td><td>Bedeutung</td></tr>
+<tr><td>0x148c</td><td>0x24</td><td>Gegenstand 01: Schreibzeug</td></tr>
+<tr><td>0x148d</td><td>0x1d</td><td>Gegenstand 02: Schriftrolle</td></tr>
+<tr><td>0x148e</td><td>0x5b</td><td>Gegenstand 03: Weinflasche</td></tr>
+<tr><td>0x148f</td><td>0x9a</td><td>Gegenstand 04: Zaubertrank</td></tr>
+<tr><td>0x1490</td><td>0xbd</td><td>Gegenstand 05: Lobpreisungen</td></tr>
+<tr><td>0x1491</td><td>0xff</td><td>Terminator (Ende dieser Gegenstandsliste)</td></tr>
+</table>
+
+===Bekämpfte Gegner===
+Damit man mehr Abenteuerpunkte bekommt wenn man zum ersten Mal gegen einen Gegner kämpft,
+muss im Status auch gespeichert werden ob man diesen Bonus schon erhalten hat.<br />
+Bei einer 0x0 ist der Gegner noch neu, bei einer 0x1 hat man schon einmal gegen ihn gekämpft.
+Es handelt sich hierbei um ein Array mit 8bit Elementen, wobei der Index dem Gegnertyp aus [[DSA1_Kampfsystem#MONNAMES|MONNAMES]] entspricht
+
+<table border="1">
+<tr><td>Offset</td><td>Index</td><td>Gegner</td></tr>
+<tr><td>0x161d</td><td>0x00</td><td>Leer</td></tr>
+<tr><td>0x161e</td><td>0x01</td><td>Oger</td></tr>
+<tr><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>0x166a</td><td>0x4d</td><td>Heshthot</td></tr>
+</table>
+
+===Sonstiges===
+<table border="1">
+<tr><td>Offset</td><td>Typ</td><td>Bedeutung</td></tr>
+<tr><td>0x166f</td><td>?16</td><td>Freibetrag im Zeughaus</td></tr>
+</table>
+
+==Struktur des erweiterten Spielstandens '''Version 3 only'''==
+===Storytexte gehört===
+Hier wird gespeichert ob man schon Hinweise auf die Story des Spiels bekommen hat. Bevor man den Ausruf des Hetmanns gehört hat bekommt man ab und zu Textnachrichten, welche einen zur Hauptquest führen sollen.
+
+Steht an einem der Offsets eine 0x00, so hat man den Text nocht nicht gehört. Steht an einen der Offsets eine 0x01, so hat man den Text schon gehört.
+
+{|class="wikitable"
+|-
+!Offset!!Typ!!Index in<br>STORY.LTX!!Textpassage
+|-
+|0x1672||8||0x00||"Vom dunklen Innenraum.."
+|-
+|0x1673||8||0x01||"Habt ihr die letzten Nachrichten..."
+|-
+|0x1674||8||0x02||"Ooooh..."
+|-
+|0x1675||8||0x03||"Eine Frau, die den.."
+|-
+|0x1676||8||0x04||"Nach allem was ich.."
+|-
+|0x1677||8||0x05||"Die Tür öffnet sich langsam..."
+|-
+|0x1678||8||0x06||"Quält mich nicht..."
+|-
+|0x1689||8||0x07||"Bitte versteht mich nicht falsch..."
+|-
+|0x167A||8||0x08||"Ein Mann mit einem langen Umhang..."
+|-
+|0x167B||8||0x09||"Zeigt mir eure Zähne..."
+|-
+|0x167C||8||0x0A||"Habt keine Angst!"
+|-
+|0x167D||8||0x0B||"Verschwindet hier..."
+|-
+|0x167E||8||0x0C||"Ihr Helden..."
+|-
+|0x167F||8||0x0D||"Sucht ihr Grimring?..."
+|-
+|0x1680||8||0x0E||"Meine Oma hat immer gesagt..."
+|-
+|0x1681||8||0x0F||"Die Erben der Überlebenden..."
+|-
+|0x1682||8||0x10||"Wenn irgend etwas die Orks..."
+|}
+
+===Tagebuch===
+Hier werden die Tagebucheinträge gespeichert. '''Bug:''' Die namenlosen Tage werden im Tagebuch als -5. bis -1. Tag des Monats Swafnir angezeigt.
+
+{|class="wikitable"
+|-
+|rowspan="4"|Tagebucheintrag: 8 byte||2 byte integer (signed)||Eintrag-Datum Tag im Monat
+|-
+|2 byte integer (unsigned)||Eintrag-Datum Monat
+|-
+|2 byte integer (unsigned)||Eintrag-Datum Jahr <small>(wird im Tagebuch nicht angezeigt)</small>
+|-
+|2 byte integer (unsigned)||Eintrag-Ort
+|}
+
+{|class="wikitable"
+|-
+!Offset!!Typ!!Bedeutung
+|-
+|0x1686||2 byte integer (unsigned)||Anzahl der Einträge im Tagebuch
+|-
+|0x1688||8 byte||Tagebucheintrag #0
+|-
+|0x1690||8 byte||Tagebucheintrag #1
+|-
+|0x1698||8 byte||Tagebucheintrag #2
+|-
+|0x16A0||8 byte||Tagebucheintrag #3
+|-
+|0x16A8||8 byte||Tagebucheintrag #4
+|-
+|0x16B0||8 byte||Tagebucheintrag #5
+|-
+|0x16B8||8 byte||Tagebucheintrag #6
+|-
+|0x16C0||8 byte||Tagebucheintrag #7
+|-
+|0x16C8||8 byte||Tagebucheintrag #8
+|-
+|0x16D0||8 byte||Tagebucheintrag #9
+|-
+|0x16D8||8 byte||Tagebucheintrag #10
+|-
+|0x16E0||8 byte||Tagebucheintrag #11
+|-
+|0x16E8||8 byte||Tagebucheintrag #12
+|-
+|0x16F0||8 byte||Tagebucheintrag #13
+|-
+|0x16F8||8 byte||Tagebucheintrag #14
+|-
+|0x1700||8 byte||Tagebucheintrag #15
+|-
+|0x1708||8 byte||Tagebucheintrag #16
+|-
+|0x1710||8 byte||Tagebucheintrag #17
+|-
+|0x1718||8 byte||Tagebucheintrag #18
+|-
+|0x1720||8 byte||Tagebucheintrag #19
+|-
+|0x1728||8 byte||Tagebucheintrag #20
+|-
+|0x1730||8 byte||Tagebucheintrag #21
+|-
+|0x1738||8 byte||Tagebucheintrag #22
+|}
+[[Kategorie:DSA1]]
