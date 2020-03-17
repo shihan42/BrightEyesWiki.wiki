@@ -1,0 +1,75 @@
+== TOWNPAL.DAT ==
+:Stadtpalette?!?
+
+== MONSTER.DAT ==
+:beinhaltet die Werte der Monster, in der Reihenfolge die auch in MONNAMES verwendet wird. Siehe [[DSA1_Kampfsystem#MONSTER.DAT|DSA1-Kampfsystem]].
+
+
+
+== Blade of Destiny - Cities/Städte ==
+:[[DAT (Stadt)]]
+
+:Die Karten der Städte werden im TEMP-Verzeichnis während des Spielens zwischengespeichert.
+:Citiemaps are saved during play in the TEMP-Directory.<br>
+
+<pre>
+ALA.DAT
+ANGBODIRTAL.DAT
+ARYN.DAT
+AUPLOG.DAT
+BODON.DAT
+BREIDA.DAT
+BRENDHIL.DAT
+CLANEGH.DAT
+DASPOTA.DAT
+EFFERDUN.DAT
+EINSIEDL.DAT
+FANGBODI.DAT
+FELSTEYN.DAT
+FTJOILA.DAT
+GROENVEL.DAT
+GUDDASUN.DAT
+HJALLAND.DAT
+HJALSING.DAT
+KORD.DAT
+KRAVIK.DAT
+LISKOR.DAT
+LJASDAHL.DAT
+MANRIN.DAT
+MERSKE.DAT
+NORDVEST.DAT
+OBERORKEN.DAT
+ORKANGER.DAT
+ORVIL.DAT
+OTTARJE.DAT
+OVERTHORN.DAT
+PEILINEN.DAT
+PHEXCAER.DAT
+PREM.DAT
+ROVAMUND.DAT
+ROVIK.DAT
+RUNIN.DAT
+RYBON.DAT
+SERSKE.DAT
+SKELELLE.DAT
+SKJAL.DAT
+THORWAL.DAT
+THOSS.DAT
+TJANSET.DAT
+TJOILA.DAT
+TREBAN.DAT
+TYLDON.DAT
+VAERMHAG.DAT
+VARNHEIM.DAT
+VIDSAND.DAT
+VILNHEIM.DAT
+</pre>
+
+'' Bsp.: von zugehörige Dateien zu einer Stadt.DAT''
+:DASPOTA1.TLK zugehörige Dialoge in der Stadt (können auch in Dungeons vorkommen)
+:DASPOTA.LTX Eventstrings in der Stadt
+
+== ITEMS.DAT ==
+[[ITEMS.DAT]]
+
+[[Kategorie:DSA1]]
