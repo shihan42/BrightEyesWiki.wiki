@@ -1,5 +1,5 @@
 ==== Zuordnung der Figurenanimationen ====
-<table border="1" tabletype="white" width="70%">
+<table>
 <tr><td>MFIGS</td><td align="right"></td></tr>
 <tr><td>MFIGS_EXT/01 bis MFIGS_EXT/04</td><td align="right">Gaukler</td></tr>
 <tr><td>MFIGS_EXT/05 bis MFIGS_EXT/08</td><td align="right">Jäger</td></tr>
