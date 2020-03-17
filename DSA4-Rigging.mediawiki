@@ -1,0 +1,7 @@
+==Allgemeines==
+Die Daten für das Rigging lassen sich den [[N2]]- und [[NAX2]]-Dateien entnehmen.
+
+==Links==
+*[http://sourceforge.net/p/nebuladevice/code/HEAD/tree/trunk/nebula2/code/nebula2/inc/scene/nskinanimator.h nskinanimator.h]
+*[http://sourceforge.net/p/nebuladevice/code/HEAD/tree/trunk/nebula2/code/nebula2/inc/character/ncharjoint.h ncharjoint.h]
+*[http://sourceforge.net/p/nebuladevice/code/HEAD/tree/trunk/nebula2/code/nebula2/inc/mathlib/_matrix44.h _matrix44.h]
