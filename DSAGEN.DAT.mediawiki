@@ -1,0 +1,125 @@
+==Allgemeines==
+Die Datei [[DSAGEN.DAT]] ist die Archivdatei des Charaktergenerators von Schicksalsklinge/Blade of Destiny.<br>
+In ihr befinden sich:
+* Die Logos von Attic, Fanpro und dem "schwarzen Auge"
+* Die Menutexte
+* Die Bilder der Charakterklassen
+* Die Gesichter der Helden
+* Die Hintergrundbilder
+* Männlich/Weiblich-Symbole
+* Die Schrift
+* Die Musik
+
+==Aufbau==
+Zuerst gibt es eine Liste der Dateinamen mit dem dazugehörigem Offset.
+<table tabletype="white" width="100%">
+<tr><td><pre>
+
+struct DSAGEN_DAT_Eintrag
+{
+	char Dateiname[12];	// 12 bytes
+	int  Offset;		//  4 bytes
+};</pre></td></tr>
+</table>
+Anhand des ersten Offsets lässt sich die Anzahl der Einträge ermitteln. Dabei gibt es ein paar leere Einträge mit dem Offset 0 die ignoriert werden müssen. Ab dem ersten Offset sind die Bytes der Dateien aus der Liste der Einträge aneinandergereiht.<br>
+<br><b>Achtung:</b> Wenn der Dateiname acht Zeichen lang ist gibt es kein 0-byte (char-array strings C/C++).
+
+Die Dateinamen innerhalb des Archivs spielen keine Rolle, da per Index auf die Daten zugegriffen wird.
+Die Indices sind in allen Versionen dieser Datei gleich belegt.
+Die einzige Ausnahme bildet die Midi Datei (GEN.AWS), dessen Platz nach Einführung des Miles Sound Systems
+durch GEN.XMI ersetzt wurde. Zusätzlich wurden die Dateien (SAMPLE.AD, MT32EMUL.XMI, ROALOGUS.DAT und CREATECA.AWS) hinten angefügt.
+
+==Inhalt==
+Entnommen DSAGEN.DAT von [[GEN.EXE]] V1.05/663221Bytes.
+===Intro===
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td><td>Besonderes</td><td>Farbpalette</td><td>Farbraum</td></tr>
+<tr><td>[[ATTIC]]</td><td>3319</td><td>Animation: ATTIC-Logo</td><td>Crunchmode 3</td><td>Hardcoded in GEN.EXE</td><td>0x0-0xf</td></tr>
+<tr><td>[[FANPRO.NVF]]</td><td>3401</td><td>Bild: Fanpro-Logo</td><td>Crunchmode 2</td><td>Ja/32Farben</td><td>0x00-0x1f</td></tr>
+<tr><td>[[DSALOGO.DAT]]</td><td>5247</td><td>Bild: DSA-Logo</td><td>Crunchmode 2</td><td>Hardcoded in GEN.EXE</td><td>0x00-0x1f</td></tr>
+<tr><td>[[GENTIT.DAT]]</td><td>1931</td><td>Bild: Generierung</td><td>Crunchmode 2</td><td>Hardcoded in GEN.EXE</td><td>0x00-0x1f</td></tr>
+</table>
+
+===Hintergründe===
+Die Hintergrundbilder sind Lauflängenkodiert.<br>
+Ihre Farbpalette ist in GEN.EXE hartcodiert.<br>
+Die Maße der Bilder sind 320x200.<br>
+Fast alle benutzen den Farbraum von 0x40 bis 0x5f (32 Farben).
+Die Ausnahme ist GEN10.NVF, welche die Farbe 0 nutzt.
+Da die Farbe 0 generell als schwarz definiert ist macht das keinen unterschied.<br>
+In der englischen Version ist den Dateinamen der String "E_" vorangestellt.<br>
+E_GEN1.NVF benutzt ebenso den Farbindex 0 für schwarz.
+E_GEN10.NVF schlägt ganz aus der Reihe und ist 770 Bytes länger (vielleicht ne Farbpalette mit 256 Einträgen). 
+
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td></tr>
+<tr><td>GEN1.NVF</td><td>31757</td><td>Bild: Eigenschaften </td></tr>
+<tr><td>GEN2.NVF</td><td>32327</td><td>Bild: Talente Kampf/Körper</td></tr>
+<tr><td>GEN3.NVF</td><td>32431</td><td>Bild: Talente Gesellschaft/Wissen</td></tr>
+<tr><td>GEN4.NVF</td><td>32389</td><td>Bild: Talente Handwerk/Natur/Intuition</td></tr>
+<tr><td>GEN5.NVF</td><td>32373</td><td>Bild: Attacke/Parade Werte</td></tr>
+<tr><td>GEN6.NVF</td><td>49041</td><td>Bild: Zauber Antimagie/Heilung/Beherrschung</td></tr>
+<tr><td>GEN7.NVF</td><td>48813</td><td>Bild: Zauber Beherrschung/Dämonologie/Elemente</td></tr>
+<tr><td>GEN8.NVF</td><td>49033</td><td>Bild: Zauber Bewegung/Hellsicht/Illusion</td></tr>
+<tr><td>GEN9.NVF</td><td>48905</td><td>Bild: Zauber Illusion/Kampf/Verständigung</td></tr>
+<tr><td>GEN10.NVF</td><td>48516</td><td>Bild: Zauber Verwandlung</td></tr>
+<tr><td>GEN11.NVF</td><td>48579</td><td>Bild: Zauber Veränderung</td></tr>
+</table>
+
+===Typusbilder===
+Die Typusbilder sind PowerPack2.0 Archive.<br>
+Die Maße der Bilder sind 128x184.<br>
+Die Position der Bilder ist (X=16,Y=8).<br>
+Die Farbpalette befindet sich am Ende des entpackten Archivs.<br>
+Alle benutzen die Farbindexe von 0x00 bis 0x1f (32 Farben).<br>
+
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td></tr>
+<tr><td>DZWERG.DAT</td><td>7292</td><td>Bild: Zwerg</td></tr>
+<tr><td>DTHORWAL.DAT</td><td>9076</td><td>Bild: Thorwaler</td></tr>
+<tr><td>DSTREUNE.DAT</td><td>8760</td><td>Bild: Streuner</td></tr>
+<tr><td>DMENGE.DAT</td><td>10032</td><td>Bild: noch kein Typus ausgewählt</td></tr>
+<tr><td>DMAGIER.DAT</td><td>9212</td><td>Bild: Magier</td></tr>
+<tr><td>DKRIEGER.DAT</td><td>8744</td><td>Bild: Krieger</td></tr>
+<tr><td>DDRUIDE.DAT</td><td>8424</td><td>Bild: Druide</td></tr>
+<tr><td>DAELF.DAT</td><td>8100</td><td>Bild: Auelf</td></tr>
+<tr><td>DFELF.DAT</td><td>7940</td><td>Bild: Firnelf</td></tr>
+<tr><td>DWELF.DAT</td><td>8952</td><td>Bild: Waldelf</td></tr>
+<tr><td>DGAUKLER.DAT</td><td>7576</td><td>Bild: Gaukler</td></tr>
+<tr><td>DHEXE.DAT</td><td>8932</td><td>Bild: Hexe</td></tr>
+<tr><td>DJAEGER.DAT</td><td>9288</td><td>Bild: Jäger</td></tr>
+</table>
+
+===Restliche Bilder===
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td><td>Besonderes</td><td>Farbpalette</td><td>Farbraum</td></tr>
+<tr><td>HEADS.DAT</td><td>38895</td><td>Bild: Heldengesichter</td><td>Crunchmode 2</td><td>GEN.EXE</td><td>0x20-0x3f</td></tr>
+<tr><td>POPUP.DAT</td><td>256</td><td>Bild: Fragmente der Popup-Fenster</td><td>Amiga PowerPack2.0</td><td>GEN.EXE</td><td>0xd8-0xdf</td></tr>
+<tr><td>SEX.DAT</td><td>812</td><td>Bild: Geschlechtssymbole</td><td>Unkomprimiert</td><td>GEN.EXE</td><td>0x40-0x58</td></tr>
+</table>
+
+===Sound und Musik===
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td></tr>
+<tr><td>GEN.XMI</td><td>12226</td><td>Miles Sound System: Extended MIDI file</td></tr>
+<tr><td>SAMPLE.AD</td><td>3302</td><td>Miles Sound System: Global Timbre Library</td></tr>
+<tr><td>MT32EMUL.XMI</td><td>4032</td><td>Miles Sound System: Extended MIDI file</td></tr>
+<tr><td>CREATECA.AWS</td><td>5722</td><td>A.U.D.I.O.S. Wave Slave PC</td></tr>
+</table>
+
+===Sonstiges===
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td><td>Besonderes</td></tr>
+<tr><td>GENTEXT</td><td>5070</td><td>Texte</td><td>Unkomprimiert</td></tr>
+<tr><td>FONT6</td><td>592</td><td>Schriftart</td><td>Unkomprimiert</td></tr>
+</table>
+
+===Cruft===
+<table border="1">
+<tr><td>Dateiname</td><td>Dateigrösse in Byte</td><td>Beschreibung</td><td>Besonderes</td><td>Farbpalette</td><td>Farbraum</td></tr>
+<tr><td>ROALOGUS.DAT</td><td>11108</td><td>Bild: Realms of Arkania Logo</td><td>Amiga PowerPack2.0</td><td>Im Archiv/256 Farben</td><td>0x00-0xff</td></tr>
+</table>
+
+==Changelog==
+
+[[Kategorie:DSA1]][[Kategorie:Archiv‏‎]]
