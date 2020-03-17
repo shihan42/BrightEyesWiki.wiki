@@ -1,0 +1,15 @@
+==== Zuordnung der Figurenanimationen ====
+<table border="1" tabletype="white" width="70%">
+<tr><td>MFIGS</td><td align="right"></td>
+<tr><td>MFIGS_EXT/01 bis MFIGS_EXT/04</td><td align="right">Gaukler</td>
+<tr><td>MFIGS_EXT/05 bis MFIGS_EXT/08</td><td align="right">Jäger</td>
+<tr><td>MFIGS_EXT/09 bis MFIGS_EXT/12</td><td align="right">Krieger</td>
+<tr><td>MFIGS_EXT/13 bis MFIGS_EXT/16</td><td align="right">Streuner</td>
+<tr><td>MFIGS_EXT/17 bis MFIGS_EXT/20</td><td align="right">Thorwaler</td>
+<tr><td>MFIGS_EXT/21 bis MFIGS_EXT/24</td><td align="right">Zwerg</td>
+<tr><td>MFIGS_EXT/25 bis MFIGS_EXT/29</td><td align="right">Hexer</td>
+<tr><td>MFIGS_EXT/30 bis MFIGS_EXT/33</td><td align="right">Druide</td>
+<tr><td>MFIGS_EXT/34 bis MFIGS_EXT/38</td><td align="right">Magier</td>
+<tr><td>MFIGS_EXT/39 bis MFIGS_EXT/43</td><td align="right">Elf</td>
+
+[[Kategorie:DSA1]]
