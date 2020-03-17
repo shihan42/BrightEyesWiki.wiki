@@ -1,0 +1,72 @@
+'''RIVA.EXE''' beziehungsweise '''RIVADEMO.EXE''' ist das ausführbare Hauptprogramm von [[Schatten über Riva]].
+__TOC__
+=Versionskennung=
+RIVA.EXE identifiziert sich direkt nach dem Laden des DOS-Extenders.
+{|class="wikitable"
+|-
+!Versionskennung!!Sprache!!Ursprung
+|-
+|Schatten über Riva Version V1.00ger||Deutsch||ungepatchte deutsche Version
+|-
+|Rivaversion V1.70 DEMO||Deutsch||deutsche Demoversion
+|-
+|Schatten über Riva - Master V1.12 - Deutsch||Deutsch||gepatchte deutsche Version
+|-
+|Shadows over Riva - Master V1.01 - UK||Englisch||britische Version, zum Beispiel auch die englische Version von GOG
+|-
+|Shadows over Riva - Master V1.01 - US||Englisch||amerikanische Version
+|-
+|Schatten über Riva - Master V1.1.23 - Czech||Tschechisch||tschechische Version
+|-
+|Shadows over Riva - Master V1.1.24 - Spanish||Spanisch||spanische Version
+|}
+Entspricht die Versionskennung folgendem Format
+ [Spielname gemäß der Sprache im Installationsverzeichnis] - [Programmversion] - [Spieldatenkennung gemäß der Sprache im Installationsverzeichnis]
+ist die RIVA.EXE unter den Versionen bis zu einem gewissen Punkt austauschbar. Kopiert man z.B. die deutsche RIVA.EXE Master V1.12 in das GOG Installationsverzeichnis ändert sich die Versionskennung von '''Shadows over Riva - Master V1.01 - UK''' zu '''Shadows over Riva - Master V1.12 - UK'''.
+
+RIVA.EXE von '''Shadows over Riva - Master V1.01 - UK''' und '''Shadows over Riva - Master V1.01 - US''' sind identisch.
+
+=Waffentabelle=
+{|class="wikitable"
+|-
+!Versionskennung!!Offset!!Größe
+|-
+|Schatten über Riva Version V1.00ger||0x24AE80||900 Byte
+|-
+|Rivaversion V1.70 DEMO||0x243B1C||900 Byte
+|-
+|Schatten über Riva - Master V1.12 - Deutsch||0x244D80||900 Byte
+|-
+|Shadows over Riva - Master V1.01 - UK||rowspan="2"|0x241B80||rowspan="2"|900 Byte
+|-
+|Shadows over Riva - Master V1.01 - US
+|-
+|Schatten über Riva - Master V1.1.23 - Czech||0x24CEE4||900 Byte
+|-
+|Shadows over Riva - Master V1.1.24 - Spanish||0x24CA24||900 Byte
+|}
+
+{|class="wikitable"
+|-
+|rowspan="10"|Waffentabelleneintrag: 10 Byte||1 Byte Integer||Trefferpunkte Würfelwurf: Anzahl sechsseitiger Würfel
+|-
+|1 Byte Integer||Trefferpunkte Würfelwurf: Modifikator
+|-
+|1 Byte Integer||Trefferpunkte Malus des Körperkraftzuschlags<br>d.h Körperkraft - Malus = Körperkraftzuschlag (wenn das Ergebnis größer 0 ist)
+|-
+|1 Byte Integer||Bruchfaktor
+|-
+|1 Byte Integer||unbekannt (Fernkampfwaffen?)
+|-
+|1 Byte Integer||Attackemalus
+|-
+|1 Byte Integer||Parademalus
+|-
+|1 Byte Integer||Unbekannt
+|-
+|1 Byte Integer||Unbekannt
+|-
+|1 Byte Integer||Unbekannt
+|}
+
+[[Kategorie:DSA3]][[Kategorie:EXE]]
