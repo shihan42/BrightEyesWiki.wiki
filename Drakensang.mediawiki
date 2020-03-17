@@ -1,0 +1,35 @@
+== Allgemeines ==
+
+== Bekannte Dateitypen ==
+'''[[NVX2]]'''
+:3D-Daten von Figuren, Gegenständen und Leveln
+
+'''[[NAX2]]'''
+:Animationensdaten
+
+'''[[N2]]'''
+:Nebula-Skripte
+
+'''[[XML]]''' 
+:unter''/physics/characters/''
+::Geometrie der Bones für das [[DSA4 Rigging|Rigging]]
+
+
+'''[[DDS]]'''
+:DirectX-Grafikformat für Texturen
+
+'''[[NPK]]'''
+:Archivformat von [[Nebula2]]
+
+== Dateistruktur ==
+:''export.npk''
+::3D-Modelle ''meshes/characters/''
+::Charakter-Skripte ''gfxlib/characters/''
+:''export_1.npk''
+::Texturen
+:''export_2.npk''
+:''export_3.npk''
+
+*[[DSA4 Charaktermodelle|Charaktermodelle]]
+
+[[Kategorie:Nebula Device]][[Kategorie:DSA4]]
