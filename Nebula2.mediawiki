@@ -1,0 +1,7 @@
+==Allgemeines==
+Die '''The Nebula 2 Device''' von Radon-Labs ist, abgesehen von einigen Anpassungen, die Engine von [[Drakensang]]. Nachfolger war [[Nebula3]].
+
+==Links==
+*[http://sourceforge.net/projects/nebuladevice/ Sourcecode bei Sourceforge]
+
+[[Kategorie:Nebula Device]]
