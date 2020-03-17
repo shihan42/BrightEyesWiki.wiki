@@ -1,0 +1,1610 @@
+== Format ==
+<outargs>_<name>_<inargs>
+{|class=wikitable
+! Kürzel !! Datentyp
+|-
+| v || void
+|-
+| i || int
+|-
+| f || float
+|-
+| s || string
+|-
+| b || bool
+|-
+| l || list 
+|}
+
+== Skriptbare Funktionen von [[Nebula2]] ==
+{|class=wikitable
+! FourCC !! Deklaration !! Bedeutung
+|-
+|PRSD ||i_parsedirectory_ss ||
+|-
+|XXXX ||v_xxx_v ||
+|-
+|SAVE ||b_save_v ||
+|-
+|GPRT ||o_getparent_v ||
+|-
+|GHED ||o_gethead_v ||
+|-
+|GTAL ||o_gettail_v ||
+|-
+|GSUC ||o_getsucc_v ||
+|-
+|GPRD ||o_getpred_v ||
+|-
+|GCHD ||l_getchildren_v ||
+|-
+|SNAM ||v_setname_s ||
+|-
+|GNAM ||s_getname_v ||
+|-
+|GFNM ||s_getfullname_v ||
+|-
+|GRPH ||s_getrelpath_o ||
+|-
+|FIND ||o_find_s ||
+|-
+|SORT ||v_sort_v ||
+|-
+|GTSZ ||i_gettreesize_v ||
+|-
+|SVAS ||b_saveas_s ||
+|-
+|CLON ||o_clone_s ||
+|-
+|GRCT ||i_getrefcount_v ||
+|-
+|GCLS ||s_getclass_v ||
+|-
+|GCLL ||l_getclasses_v ||
+|-
+|ISA_ ||b_isa_s ||
+|-
+|ISIO ||b_isinstanceof_s ||
+|-
+|GMCD ||l_getcmds_v ||
+|-
+|GISZ ||i_getinstancesize_v ||
+|-
+|SSLV ||v_setsavelevel_i ||
+|-
+|GSLV ||i_getsavelevel_v ||
+|-
+|SSCL ||v_setsaverclass_s ||
+|-
+|GSCL ||s_getsaverclass_v ||
+|-
+|OPEN ||b_open_ss ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|PUTS ||b_puts_s ||
+|-
+|GTYP ||s_gettype_v ||
+|-
+|GETI ||i_geti_v ||
+|-
+|GETF ||f_getf_v ||
+|-
+|GETB ||b_getb_v ||
+|-
+|GETS ||s_gets_v ||
+|-
+|GETO ||o_geto_v ||
+|-
+|GTV4 ||ffff_getf4_v ||
+|-
+|SETI ||v_seti_i ||
+|-
+|SETF ||v_setf_f ||
+|-
+|SETB ||v_setb_b ||
+|-
+|SETS ||v_sets_s ||
+|-
+|SETO ||v_seto_o ||
+|-
+|STV4 ||v_setf4_ffff ||
+|-
+|SASS ||v_setassign_ss ||
+|-
+|GASS ||s_getassign_s ||
+|-
+|MNGP ||s_manglepath_s ||
+|-
+|FLEX ||b_fileexists_s ||
+|-
+|CFLN ||o_createfilenode_s ||
+|-
+|CPFL ||b_copyfile_ss ||
+|-
+|DLFL ||b_deletefile_s ||
+|-
+|REST ||v_resettime_v ||
+|-
+|STOP ||v_stoptime_v ||
+|-
+|STRT ||v_starttime_v ||
+|-
+|GETT ||f_gettime_v ||
+|-
+|SETT ||v_settime_f ||
+|-
+|LDLT ||v_lockdeltat_f ||
+|-
+|WTDT ||v_waitdeltat_f ||
+|-
+|GLDT ||f_getlockdeltat_v ||
+|-
+|GWDT ||f_getwaitdeltat_v ||
+|-
+|ENFT ||v_enableframetime_v ||
+|-
+|DSFT ||v_disableframetime_v ||
+|-
+|GTFT ||f_getframetime_v ||
+|-
+|||nCmdProto* cmdProto) ||
+|-
+|nFourCC id ||const char* proto_def ||
+|-
+|||cp); ||
+|-
+|RSET ||v_reset_v ||
+|-
+|SMSV ||v_setmastervolume_sf ||
+|-
+|GMSV ||f_getmastervolume_s||
+|-
+|STPR ||v_settextureprefix_s ||
+|-
+|GTPR ||s_gettextureprefix_v ||
+|-
+|STPS ||v_settexturepostfix_s ||
+|-
+|GTPS ||s_gettexturepostfix_v ||
+|-
+|SAWC ||v_setactivewindowcolor_ffff ||
+|-
+|GAWC ||ffff_getactivewindowcolor_v ||
+|-
+|SIAC ||v_setinactivewindowcolor_ffff ||
+|-
+|GIAC ||ffff_getinactivewindowcolor_v ||
+|-
+|STTC ||v_settitletextcolor_ffff ||
+|-
+|GTTC ||ffff_gettitletextcolor_v ||
+|-
+|SBTC ||v_setbuttontextcolor_ffff ||
+|-
+|GBTC ||ffff_getbuttontextcolor_v ||
+|-
+|SLTC ||v_setlabeltextcolor_ffff ||
+|-
+|GLTC ||ffff_getlabeltextcolor_v ||
+|-
+|SETC ||v_setentrytextcolor_ffff ||
+|-
+|GETC ||ffff_getentrytextcolor_v ||
+|-
+|STXC ||v_settextcolor_ffff ||
+|-
+|GTXC ||ffff_gettextcolor_v ||
+|-
+|SMTC ||v_setmenutextcolor_ffff ||
+|-
+|GMTC ||ffff_getmenutextcolor_v ||
+|-
+|SWBS ||v_setwindowborder_ffff ||
+|-
+|GWBS ||ffff_getwindowborder_v ||
+|-
+|BGBR ||v_beginbrushes_v ||
+|-
+|ADBR ||v_addbrush_ssffffffff ||
+|-
+|ADDB ||v_adddynamicbrush_sii ||
+|-
+|EDBR ||v_endbrushes_v ||
+|-
+|SBTS ||v_setsound_ss ||
+|-
+|GBTS ||s_getsound_s ||
+|-
+|SSVO ||v_setsoundvolume_sf ||
+|-
+|GSVO ||f_getsoundvolume_s ||
+|-
+|SWNF ||v_setwindowfont_s ||
+|-
+|GWNF ||s_getwindowfont_v ||
+|-
+|SBTF ||v_setbuttonfont_s ||
+|-
+|GBTF ||s_getbuttonfont_v ||
+|-
+|SLBF ||v_setlabelfont_s ||
+|-
+|GLBF ||s_getlabelfont_v ||
+|-
+|SCRB ||v_setcursorbrush_s ||
+|-
+|GCRB ||s_getcursorbrush_v ||
+|-
+|SMXL ||v_setmaxlength_i ||
+|-
+|GMXL ||i_getmaxlength_v ||
+|-
+|SACT ||v_setactive_b ||
+|-
+|GACT ||b_getactive_v ||
+|-
+|SEMT ||v_setemptytext_s ||
+|-
+|GEMT ||s_getemptytext_v ||
+|-
+|SOST ||v_setoverstrike_b ||
+|-
+|SICP ||v_setinitialcursorpos_s ||
+|-
+|SSCS ||v_setscrollspeed_f ||
+|-
+|GSCS ||f_getscrollspeed_v ||
+|-
+|REST ||v_restart_v ||
+|-
+|SDTS ||v_setdragthreshold_f ||
+|-
+|GDTS ||f_getdragthreshold_v ||
+|-
+|SDIR ||v_setdirectory_s ||
+|-
+|GDIR ||s_getdirectory_v ||
+|-
+|SISD ||v_setignoresubdirs_b ||
+|-
+|GISD ||b_getignoresubdirs_v ||
+|-
+|SIFL ||v_setignorefiles_b ||
+|-
+|GIFL ||b_getignorefiles_v ||
+|-
+|SPTN ||v_setpattern_s ||
+|-
+|GPTN ||s_getpattern_v ||
+|-
+|SESH ||v_setescapecommand_s ||
+|-
+|GESH ||s_getescapecommand_v ||
+|-
+|SMOD ||v_setmodal_b ||
+|-
+|ISMD ||b_ismodal_v ||
+|-
+|SDIS ||v_setdismissed_b ||
+|-
+|ISDS ||b_isdismissed_v ||
+|-
+|SFIT ||v_setfadeintime_f ||
+|-
+|SFOT ||v_setfadeouttime_f ||
+|-
+|CLOS ||v_close_v ||
+|-
+|STCC ||v_setclosecommand_s ||
+|-
+|GTCC ||s_getclosecommand_v ||
+|-
+|SFNT ||v_setfont_s ||
+|-
+|GFNT ||s_getfont_v ||
+|-
+|SBRD ||v_setborder_s ||
+|-
+|GBRD ||s_getborder_v ||
+|-
+|STXC ||v_settextcolor_ffff ||
+|-
+|GTXC ||ffff_gettextcolor_v ||
+|-
+|BGAP ||v_beginappend_v ||
+|-
+|APPL ||v_appendline_s ||
+|-
+|EDAP ||v_endappend_v ||
+|-
+|GNVL ||i_getnumvisiblelines_v ||
+|-
+|SSLE ||v_setselectionenabled_b ||
+|-
+|GSLE ||i_getselectionenabled_v ||
+|-
+|SSLI ||v_setselectionindex_i ||
+|-
+|GSLI ||i_getselectionindex_v ||
+|-
+|SBTI ||v_setonbuttonindex_i ||
+|-
+|GBTI ||i_getonbuttonindex_v ||
+|-
+|SITV ||v_setinterval_f ||
+|-
+|SLMD ||v_setloopmode_b ||
+|-
+|APIC ||v_addpicture_s ||
+|-
+|RMPX ||v_removeallpictures_v ||
+|-
+|STST ||v_setstate_b ||
+|-
+|GTST ||b_getstate_v ||
+|-
+|SHOW ||v_show_v ||
+|-
+|HIDE ||v_hide_v ||
+|-
+|ISSH ||b_isshown_v ||
+|-
+|ENAB ||v_enable_v ||
+|-
+|DISB ||v_disable_v ||
+|-
+|ISEB ||b_isenabled_v ||
+|-
+|STCM ||v_setcommand_s ||
+|-
+|GTCM ||s_getcommand_v ||
+|-
+|SSHC ||v_setshowcommand_s ||
+|-
+|GSHC ||s_getshowcommand_v ||
+|-
+|SHDC ||v_sethidecommand_s ||
+|-
+|GHDC ||s_gethidecommand_v ||
+|-
+|SFRC ||v_setframecommand_s ||
+|-
+|GFRC ||s_getframecommand_v ||
+|-
+|SBDC ||v_setbuttondowncommand_s ||
+|-
+|GBDC ||s_getbuttondowncommand_v ||
+|-
+|STPS ||v_setrect_ffff ||
+|-
+|GTPS ||ffff_getrect_v ||
+|-
+|STTP ||v_settooltip_s ||
+|-
+|GTTP ||s_gettooltip_v ||
+|-
+|SBLK ||v_setblinking_bf ||
+|-
+|SBLR ||v_setblinkrate_f ||
+|-
+|GBLK ||b_getblinking_v ||
+|-
+|SDFB ||v_setdefaultbrush_s ||
+|-
+|GDFB ||s_getdefaultbrush_v ||
+|-
+|SPRB ||v_setpressedbrush_s ||
+|-
+|GPRB ||s_getpressedbrush_v ||
+|-
+|SHLB ||v_sethighlightbrush_s ||
+|-
+|GHLB ||s_gethighlightbrush_v ||
+|-
+|SDSB ||v_setdisabledbrush_s ||
+|-
+|GDSB ||s_getdisabledbrush_v ||
+|-
+|HASF ||b_hasfocus_v ||
+|-
+|SFNT ||v_setfont_s ||
+|-
+|GFNT ||s_getfont_v ||
+|-
+|SAGN ||v_setalignment_s ||
+|-
+|GAGN ||s_getalignment_v ||
+|-
+|SCLR ||v_setcolor_ffff ||
+|-
+|GCLR ||ffff_getcolor_v ||
+|-
+|STXT ||v_settext_s ||
+|-
+|GTXT ||s_gettext_v ||
+|-
+|GEXT ||ff_gettextextent_v ||
+|-
+|SINT ||v_setint_i ||
+|-
+|GINT ||i_getint_v ||
+|-
+|SBRD ||v_setborder_ff ||
+|-
+|GBRD ||ff_getborder_v ||
+|-
+|SCLP ||v_setclipping_b ||
+|-
+|GCLP ||b_getclipping_v ||
+|-
+|SVCR ||v_setvcenter_b ||
+|-
+|AFRM ||i_attachform_osf ||
+|-
+|AWGT ||i_attachwidget_osof ||
+|-
+|APOS ||i_attachpos_osf ||
+|-
+|SRTP ||v_setrootpath_s ||
+|-
+|GRTP ||s_getrootpath_v ||
+|-
+|SRTW ||v_setrootwindow_s ||
+|-
+|GRTW ||s_getrootwindow_v ||
+|-
+|ADSF ||v_addsystemfont_ssibbb ||
+|-
+|ADCF ||v_addcustomfont_sssibbb ||
+|-
+|IMOG ||b_ismouseovergui_v ||
+|-
+|NEWW ||o_newwindow_sb ||
+|-
+|NSKN ||o_newskin_s ||
+|-
+|SSKN ||v_setskin_o ||
+|-
+|GSKN ||o_getskin_v ||
+|-
+|SSSK ||v_setsystemskin_o ||
+|-
+|GSSK ||o_getsystemskin_v ||
+|-
+|TGSG ||v_togglesystemgui_v ||
+|-
+|SDGB ||v_setdragbox_o ||
+|-
+|GDGB ||o_getdragbox_v ||
+|-
+|CSBS ||ff_computescreenspacebrushsize_s ||
+|-
+|RUNC ||b_runcommand_os ||
+|-
+|PUTE ||v_putevent_os ||
+|-
+|SDSZ ||v_setdisplaysize_ii ||
+|-
+|SMOV ||v_setmovable_b ||
+|-
+|ISMV ||b_ismovable_v ||
+|-
+|SRES ||v_setresizable_b ||
+|-
+|ISRS ||b_isresizable_v ||
+|-
+|SCLB ||v_setclosebutton_b ||
+|-
+|GCLB ||b_hasclosebutton_v ||
+|-
+|STIT ||v_settitle_s ||
+|-
+|GTIT ||s_gettitle_v ||
+|-
+|ADDE ||v_addentry_s ||
+|-
+|SNTB ||v_setnumtabs_i ||
+|-
+|GNTB ||i_getnumtabs_v ||
+|-
+|SATB ||v_setactivetab_i ||
+|-
+|GATB ||i_getactivetab_v ||
+|-
+|GTBA ||o_gettabbuttonat_i ||
+|-
+|GCHL ||o_getchildlayoutat_i ||
+|-
+|SLFT ||v_setlefttext_s ||
+|-
+|SRGT ||v_setrighttext_s ||
+|-
+|SMIN ||v_setminvalue_f ||
+|-
+|SMAX ||v_setmaxvalue_f ||
+|-
+|SVAL ||v_setvalue_f ||
+|-
+|GVAL ||f_getvalue_v ||
+|-
+|SLWD ||v_setleftwidth_f ||
+|-
+|SFWD ||v_setrightwidth_f ||
+|-
+|SFON ||v_setlabelfont_s ||
+|-
+|SKSZ ||v_setknobsize_f ||
+|-
+|DCLV ||i_declarevariable_ss ||
+|-
+|GNMV ||i_getnumvariables_v ||
+|-
+|GVAT ||ss_getvariableat_i ||
+|-
+|GFLV ||f_getfloatvariable_s ||
+|-
+|GINV ||i_getintvariable_s ||
+|-
+|GVCV ||ffff_getvectorvariable_s ||
+|-
+|GSTV ||s_getstringvariable_s ||
+|-
+|SFLV ||v_setfloatvariable_sf ||
+|-
+|SINV ||v_setintvariable_si ||
+|-
+|SVCV ||v_setvectorvariable_sffff ||
+|-
+|SSTV ||v_setstringvariable_ss ||
+|-
+|SMSP ||s_changeshaderparameter_ssss ||
+|-
+|SMHL ||v_dohotloading_s ||
+|-
+|SAPN ||v_setappname_s ||
+|-
+|GAPN ||s_getappname_v ||
+|-
+|SAPV ||v_setappversion_s ||
+|-
+|GAPV ||s_getappversion_v ||
+|-
+|SCLA ||v_setclientattr_ss ||
+|-
+|GCLA ||s_getclientattr_s ||
+|-
+|GNCA ||i_getnumclientattrs_v ||
+|-
+|GCAA ||ss_getclientattrat_i ||
+|-
+|GNMS ||i_getnumservers_v ||
+|-
+|GSAT ||o_getserverat_i ||
+|-
+|GJSR ||o_getjoinedserver_v ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|JNSS ||b_joinsession_s ||
+|-
+|LVSS ||b_leavesession_v ||
+|-
+|ISJN ||b_isjoined_v ||
+|-
+|ISJA ||b_isjoinaccepted_v ||
+|-
+|ISJD ||b_isjoindenied_v ||
+|-
+|SCLG ||v_setclientguid_s ||
+|-
+|GCLG ||s_getclientguid_v ||
+|-
+|SSVH ||v_setserverhostname_s ||
+|-
+|GSVH ||s_getserverhostname_v ||
+|-
+|SSVP ||v_setserverportname_s ||
+|-
+|GSVP ||s_getserverportname_v ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|GCST ||s_getclientstatus_v ||
+|-
+|GCLA ||s_getclientattr_s ||
+|-
+|GNCA ||i_getnumclientattrs_v ||
+|-
+|GCAA ||ss_getclientattrat_i ||
+|-
+|CRTU ||v_createuser_ss ||
+|-
+|LOGN ||v_login_ss ||
+|-
+|MSSG ||v_message_ss ||
+|-
+|ADDB ||v_addbuddy_s ||
+|-
+|GETB ||v_getbuddylist_v ||
+|-
+|SAPN ||v_setappname_s ||
+|-
+|GAPN ||s_getappname_v ||
+|-
+|SAPV ||v_setappversion_s ||
+|-
+|GAPV ||s_getappversion_v ||
+|-
+|SMNC ||v_setmaxnumclients_i ||
+|-
+|GMNC ||i_getmaxnumclients_v ||
+|-
+|SSVA ||v_setserverattr_ss ||
+|-
+|GSVA ||s_getserverattr_s ||
+|-
+|GNSA ||i_getnumserverattrs_v ||
+|-
+|GSAA ||ss_getserverattrat_i ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|GNCL ||i_getnumclients_v ||
+|-
+|GCLA ||o_getclientat_i ||
+|-
+|KCKC ||b_kickclient_i ||
+|-
+|STRT ||b_start_v ||
+|-
+|SAPN ||v_setportname_s ||
+|-
+|GAPN ||s_getportname_v ||
+|-
+|BCLT ||v_beginclients_i ||
+|-
+|SCLG ||v_setclientguid_s ||
+|-
+|ECLT ||v_endclients_v ||
+|-
+|GNCL ||i_getnumclients_v ||
+|-
+|GCGA ||s_getclientguidat_i ||
+|-
+|GCSA ||s_getclientstatusat_i ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|ISST ||b_isstarted_v ||
+|-
+|GSGD ||s_getsessionguid_v ||
+|-
+|GHON ||s_gethostname_v ||
+|-
+|GPTN ||s_getportname_v ||
+|-
+|GSVA ||s_getserverattr_s ||
+|-
+|GNSA ||i_getnumserverattrs_v ||
+|-
+|GSAA ||ss_getserverattrat_i ||
+|-
+|CONN ||b_connect_s ||
+|-
+|DSCN ||v_disconnect_v ||
+|-
+|ISCN ||b_isconnected_v ||
+|-
+|GET_ ||bs_get_s ||
+|-
+|POST ||bs_post_ss ||
+|-
+|SBSD ||v_setbasedirectory_s ||
+|-
+|GBSD ||s_getbasedirectory_v ||
+|-
+|SFRT ||v_setframetime_f ||
+|-
+|GFRT ||f_getframetime_v ||
+|-
+|STRT ||v_start_v ||
+|-
+|STOP ||v_stop_v ||
+|-
+|TOGL ||v_toggle_v ||
+|-
+|ISCP ||b_iscapturing_v ||
+|-
+|STLS ||b_savetiledscreenshot_ii ||
+|-
+|OCON ||v_open_v ||
+|-
+|CCON ||v_close_v ||
+|-
+|TCON ||v_toggle_v ||
+|-
+|WTCH ||v_watch_s ||
+|-
+|UWTC ||v_unwatch_v ||
+|-
+|SCPN ||v_setcompanyname_s ||
+|-
+|GCPN ||s_getcompanyname_v ||
+|-
+|SAPN ||v_setapplicationname_s ||
+|-
+|GAPN ||s_getapplicationname_v ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|KEXT ||b_keyexists_v ||
+|-
+|WSTR ||b_writestring_ss ||
+|-
+|WINT ||b_writeint_si ||
+|-
+|WFLT ||b_writefloat_sf ||
+|-
+|WBOL ||b_writebool_sb ||
+|-
+|WVC4 ||b_writevector4_sffff ||
+|-
+|WVC3 ||b_writevector3_sfff ||
+|-
+|RSTR ||s_readstring_s ||
+|-
+|RINT ||i_readint_s ||
+|-
+|RFLT ||f_readfloat_s ||
+|-
+|RBOL ||b_readbool_s ||
+|-
+|RVC4 ||ffff_readvector4_s ||
+|-
+|RVC3 ||fff_readvector3_s ||
+|-
+|SCHN ||v_setchannel_s ||
+|-
+|GCHN ||s_getchannel_v ||
+|-
+|SLPT ||v_setlooptype_s ||
+|-
+|GLPT ||s_getlooptype_v ||
+|-
+|SMSA ||v_setmeshat_is ||
+|-
+|GMSA ||s_getmeshat_i ||
+|-
+|GNMS ||i_getnumshapes_v ||
+|-
+|SGRI ||v_setgroupindex_i ||
+|-
+|GGRI ||i_getgroupindex_v ||
+|-
+|SLBA ||v_setlocalboxat_iffffff ||
+|-
+|GLBA ||ffffff_getlocalboxat_i ||
+|-
+|SWEA ||v_setweightat_if ||
+|-
+|GWEA ||f_getweightat_i ||
+|-
+|STYP ||v_settype_s ||
+|-
+|GTYP ||s_gettype_v ||
+|-
+|STCS ||v_setcastshadows_b ||
+|-
+|GTCS ||b_getcastshadows_v ||
+|-
+|SSGS ||v_setsegmentsize_f ||
+|-
+|GSGS ||f_getsegmentsize_v ||
+|-
+|SMXD ||v_setmaxdistance_f ||
+|-
+|GMXD ||f_getmaxdistance_v ||
+|-
+|ADPK ||v_addposkey_ifff ||
+|-
+|ADEK ||v_addeulerkey_iffff ||
+|-
+|ADSK ||v_addscalekey_ifff ||
+|-
+|GNPK ||i_getnumposkeys_i ||
+|-
+|GNEK ||i_getnumeulerkeys_i ||
+|-
+|GNSK ||i_getnumscalekeys_i ||
+|-
+|GPKA ||fff_getposkeyat_ii ||
+|-
+|GEKA ||ffff_geteulerkeyat_ii ||
+|-
+|GSKA ||fff_getscalekeyat_ii ||
+|-
+|ADDK ||v_addkey_fi ||
+|-
+|GNKS ||i_getnumkeys_v ||
+|-
+|GKAT ||fi_getkeyat_i ||
+|-
+|SEMD ||v_setemissionduration_f ||
+|-
+|GEMD ||f_getemissionduration_v ||
+|-
+|SLOP ||v_setloop_b ||
+|-
+|GLOP ||b_getloop_v ||
+|-
+|SACD ||v_setactivitydistance_f ||
+|-
+|GACD ||f_getactivitydistance_v ||
+|-
+|SSPA ||v_setspreadangle_f ||
+|-
+|GSPA ||f_getspreadangle_v ||
+|-
+|SBRD ||v_setbirthdelay_f ||
+|-
+|GBRD ||f_getbirthdelay_v ||
+|-
+|SSTR ||v_setstartrotation_f ||
+|-
+|GSTR ||f_getstartrotation_v ||
+|-
+|SROF ||v_setrenderoldestfirst_b ||
+|-
+|GROF ||b_getrenderoldestfirst_v ||
+|-
+|SEFQ ||v_setemissionfrequency_ffffffffi ||
+|-
+|GEFQ ||ffffffffi_getemissionfrequency_v ||
+|-
+|SPLT ||v_setparticlelifetime_ffffffffi ||
+|-
+|GPLT ||ffffffffi_getparticlelifetime_v ||
+|-
+|SPSV ||v_setparticlestartvelocity_ffffffffi ||
+|-
+|GPSV ||ffffffffi_getparticlestartvelocity_v ||
+|-
+|SPRV ||v_setparticlerotationvelocity_ffffffffi ||
+|-
+|GPRV ||ffffffffi_getparticlerotationvelocity_v ||
+|-
+|SPSL ||v_setparticlescale_ffffffffi ||
+|-
+|GPSL ||ffffffffi_getparticlescale_v ||
+|-
+|SPWG ||v_setparticleweight_ffffffffi ||
+|-
+|GPWG ||ffffffffi_getparticleweight_v ||
+|-
+|SPCL ||v_setparticlergb_ffffffffffffff ||
+|-
+|GPCL ||ffffffffffffff_getparticlergb_v ||
+|-
+|SPAL ||v_setparticlealpha_ffffffffi ||
+|-
+|GPAL ||ffffffffi_getparticlealpha_v ||
+|-
+|SPS1 ||v_setparticlesidevelocity1_ffffffffi ||
+|-
+|GPS1 ||ffffffffi_getparticlesidevelocity1_v ||
+|-
+|SPS2 ||v_setparticlesidevelocity2_ffffffffi ||
+|-
+|GPS2 ||ffffffffi_getparticlesidevelocity2_v ||
+|-
+|SPAR ||v_setparticleairresistance_ffffffffi ||
+|-
+|GPAR ||ffffffffi_getparticleairresistance_v ||
+|-
+|SPVF ||v_setparticlevelocityfactor_ffffffffi ||
+|-
+|GPVF ||ffffffffi_getparticlevelocityfactor_v ||
+|-
+|SSHD ||v_setshader_s ||
+|-
+|GSHD ||s_getshader_v ||
+|-
+|SMSN ||v_setmayashadername_s ||
+|-
+|GMSN ||s_getmayashadername_v ||
+|-
+|SMSH ||v_setmesh_s ||
+|-
+|GMSH ||s_getmesh_v ||
+|-
+|SGRI ||v_setgroupindex_i ||
+|-
+|GGRI ||i_getgroupindex_v ||
+|-
+|SMRL ||v_setmeshresourceloader_s ||
+|-
+|GMRL ||s_getmeshresourceloader_v ||
+|-
+|SNVS ||v_setneedsvertexshader_b ||
+|-
+|GNVS ||b_getneedsvertexshader_v ||
+|-
+|ADPK ||v_addposkey_ffff ||
+|-
+|ADEK ||v_addeulerkey_ffff ||
+|-
+|ADSK ||v_addscalekey_ffff ||
+|-
+|ADQK ||v_addquatkey_fffff ||
+|-
+|GNPK ||i_getnumposkeys_v ||
+|-
+|GNEK ||i_getnumeulerkeys_v ||
+|-
+|GNSK ||i_getnumscalekeys_v ||
+|-
+|GNQK ||i_getnumquatkeys_v ||
+|-
+|GPKA ||ffff_getposkeyat_i ||
+|-
+|GEKA ||ffff_geteulerkeyat_i ||
+|-
+|GSKA ||ffff_getscalekeyat_i ||
+|-
+|GQKA ||ffff_getquatkeyat_i ||
+|-
+|SANI ||v_setanimation_s ||
+|-
+|GANI ||s_getanimation_v ||
+|-
+|SAGR ||v_setanimationgroup_i ||
+|-
+|GAGR ||i_getanimationgroup_v ||
+|-
+|SACT ||v_setactive_b ||
+|-
+|GACT ||b_getactive_v ||
+|-
+|SLKV ||v_setlockviewer_b ||
+|-
+|GLKV ||b_getlockviewer_v ||
+|-
+|SPOS ||v_setposition_fff ||
+|-
+|SPOX ||v_setposx_f ||
+|-
+|SPOY ||v_setposy_f ||
+|-
+|SPOZ ||v_setposz_f ||
+|-
+|GPOS ||fff_getposition_v ||
+|-
+|SEUL ||v_seteuler_fff ||
+|-
+|SEUX ||v_seteulerx_f ||
+|-
+|SEUY ||v_seteulery_f ||
+|-
+|SEUZ ||v_seteulerz_f ||
+|-
+|GEUL ||fff_geteuler_v ||
+|-
+|SQUT ||v_setquat_ffff ||
+|-
+|GQUT ||ffff_getquat_v ||
+|-
+|SSCL ||v_setscale_fff ||
+|-
+|GSCL ||fff_getscale_v ||
+|-
+|SSCP ||v_setscalepivot_fff ||
+|-
+|GSCP ||fff_getscalepivot_v ||
+|-
+|SRTP ||v_setrotatepivot_fff ||
+|-
+|GRTP ||fff_getrotatepivot_v ||
+|-
+|HSCP ||b_hasscalepivot_v ||
+|-
+|HRTP ||b_hasrotatepivot_v ||
+|-
+|SRPS ||v_setrenderpathsection_s ||
+|-
+|GRPS ||s_getrenderpathsection_v ||
+|-
+|SRPF ||v_setrenderpathfilename_s ||
+|-
+|GRPF ||s_getrenderpathfilename_v ||
+|-
+|SOLL ||v_setobeylightlinks_b ||
+|-
+|GOLL ||b_getobeylightlinks_v ||
+|-
+|SDBG ||v_setrenderdebug_b ||
+|-
+|GDBG ||b_getrenderdebug_v ||
+|-
+|SOCQ ||v_setocclusionquery_b ||
+|-
+|GOCQ ||b_getocclusionquery_v ||
+|-
+|SCPF ||v_setclipplanefencing_b ||
+|-
+|GCPF ||b_getclipplanefencing_v ||
+|-
+|SSHM ||v_setmesh_s ||
+|-
+|GSHM ||s_getmesh_v ||
+|-
+|SSMG ||v_setgroupindex_i ||
+|-
+|GSMG ||i_getgroupindex_i ||
+|-
+|SANM ||v_setanim_s ||
+|-
+|GANM ||s_getanim_v ||
+|-
+|BJNT ||v_beginjoints_i ||
+|-
+|SJNT ||v_setjoint_iiffffffffffs ||
+|-
+|EJNT ||v_endjoints_v ||
+|-
+|GNJT ||i_getnumjoints_v ||
+|-
+|GJNT ||iffffffffffs_getjoint_i ||
+|-
+|BGCL ||v_beginclips_i ||
+|-
+|STCL ||v_setclip_iis ||
+|-
+|EDCL ||v_endclips_v ||
+|-
+|GNCL ||i_getnumclips_v ||
+|-
+|GCLA ||s_getclipat_i ||
+|-
+|BATS ||v_beginanimeventtracks_ii ||
+|-
+|BATK ||v_beginanimeventtrack_iisi ||
+|-
+|SAET ||v_setanimeevent_iiifffffffffff ||
+|-
+|EATK ||v_endanimeventtrack_ii ||
+|-
+|EATS ||v_endanimeventtracks_i ||
+|-
+|SANE ||v_setanimenabled_b ||
+|-
+|IAEN ||b_isanimenabled_v ||
+|-
+|ADDK ||v_addkey_ff ||
+|-
+|GNKS ||i_getnumkeys_v ||
+|-
+|GKAT ||ff_getkeyat_i ||
+|-
+|STUS ||v_setuvstretch_if ||
+|-
+|SDUS ||v_setdx7uvstretch_if ||
+|-
+|STXC ||v_settexcount_i ||
+|-
+|STPI ||v_setpartindex_i ||
+|-
+|STFA ||v_settimefactor_f ||
+|-
+|GTFA ||f_gettimefactor_v ||
+|-
+|SSTT ||v_setstarttime_f ||
+|-
+|GSTT ||f_getstarttime_v ||
+|-
+|ADDS ||v_addstate_ssf ||
+|-
+|RMVS ||v_removestate_ss ||
+|-
+|NEWE ||v_newelement_ss ||
+|-
+|ADDE ||v_addelement_ss ||
+|-
+|DELE ||v_deleteelement_s ||
+|-
+|LKSL ||v_linkto_ss ||
+|-
+|SRFT ||v_setrefreshtime_sf ||
+|-
+|STPD ||v_settimeperiod_f ||
+|-
+|GTPD ||f_gettimeperiod_v ||
+|-
+|ADDK ||v_addkey_fffff ||
+|-
+|GNKS ||i_getnumkeys_v ||
+|-
+|GKAT ||fffff_getkeyat_i ||
+|-
+|SSKA ||v_setskinanimator_s ||
+|-
+|GSKA ||s_getskinanimator_v ||
+|-
+|SJBN ||v_setjointbyname_s ||
+|-
+|SJBI ||v_setjointbyindex_i ||
+|-
+|SUVP ||v_setuvpos_iff ||
+|-
+|GUVP ||ff_getuvpos_i ||
+|-
+|SUVE ||v_setuveuler_ifff ||
+|-
+|GUVE ||fff_getuveuler_i ||
+|-
+|SUVS ||v_setuvscale_iff ||
+|-
+|GUVS ||ff_getuvscale_i ||
+|-
+|STXT ||v_settexture_ss ||
+|-
+|GTXT ||s_gettexture_s ||
+|-
+|SINT ||v_setint_si ||
+|-
+|GINT ||i_getint_s ||
+|-
+|SBOO ||v_setbool_sb ||
+|-
+|GBOO ||b_getbool_s ||
+|-
+|SFLT ||v_setfloat_sf ||
+|-
+|GFLT ||f_getfloat_s ||
+|-
+|SVEC ||v_setvector_sffff ||
+|-
+|GVEC ||ffff_getvector_s ||
+|-
+|GPMS ||l_getparams_v ||
+|-
+|SPNM ||v_setparamname_s ||
+|-
+|GPNM ||s_getparamname_v ||
+|-
+|SVCN ||v_setvectorname_s ||
+|-
+|SSHM ||v_setmesh_s ||
+|-
+|GSHM ||s_getmesh_v ||
+|-
+|SSKA ||v_setskinanimator_s ||
+|-
+|GSKA ||s_getskinanimator_v ||
+|-
+|SINV ||v_setinvisible_b ||
+|-
+|SEMD ||v_setemissionduration_f ||
+|-
+|SLOP ||v_setloop_b ||
+|-
+|SACD ||v_setactivitydistance_f ||
+|-
+|SROF ||v_setrenderoldestfirst_b ||
+|-
+|SRMN ||v_setstartrotationmin_f ||
+|-
+|SRMX ||v_setstartrotationmax_f ||
+|-
+|SGRV ||v_setgravity_f ||
+|-
+|SPST ||v_setparticlestretch_f ||
+|-
+|STTX ||v_settiletexture_i ||
+|-
+|SSTS ||v_setstretchtostart_b ||
+|-
+|SPCT ||v_setprecalctime_f ||
+|-
+|SSDT ||v_setstretchdetail_i ||
+|-
+|SVAF ||v_setviewanglefade_b ||
+|-
+|STDL ||v_setstartdelay_f ||
+|-
+|STEO ||v_setemitonsurface_b ||
+|-
+|SCVA ||v_setemissionfrequency_ffffffffi ||
+|-
+|SCVB ||v_setparticlelifetime_ffffffffi ||
+|-
+|SCVC ||v_setparticlergb_ffffffffffffff ||
+|-
+|SCVD ||v_setparticlespreadmin_ffffffffi ||
+|-
+|SCVE ||v_setparticlespreadmax_ffffffffi ||
+|-
+|SCVF ||v_setparticlestartvelocity_ffffffffi ||
+|-
+|SCVH ||v_setparticlerotationvelocity_ffffffffi ||
+|-
+|SCVJ ||v_setparticlesize_ffffffffi ||
+|-
+|SCVL ||v_setparticlemass_ffffffffi ||
+|-
+|STMM ||v_settimemanipulator_ffffffffi ||
+|-
+|SCVM ||v_setparticlealpha_ffffffffi ||
+|-
+|SCVN ||v_setparticlevelocityfactor_ffffffffi ||
+|-
+|SCVQ ||v_setparticleairresistance_ffffffffi ||
+|-
+|SCVR ||v_setparticlevelocityrandomize_f ||
+|-
+|SCVS ||v_setparticlerotationrandomize_f ||
+|-
+|SCVT ||v_setparticlesizerandomize_f ||
+|-
+|SCVU ||v_setrandomrotdir_b ||
+|-
+|ATHR ||v_appendthreshold_f ||
+|-
+|GTHR ||f_getthreshold_i ||
+|-
+|SMID ||v_setmindistance_f ||
+|-
+|GMID ||f_getmindistance_v ||
+|-
+|SMAD ||v_setmaxdistance_f ||
+|-
+|GMAD ||f_getmaydistance_v ||
+|-
+|ATEX ||v_addtexture_s ||
+|-
+|SHAD ||v_setshaderparam_s ||
+|-
+|SSKA ||v_setskinanimator_s ||
+|-
+|GSKA ||s_getskinanimator_v ||
+|-
+|BGFR ||v_beginfragments_i ||
+|-
+|SFGI ||v_setfraggroupindex_ii ||
+|-
+|GFGI ||i_getfraggroupindex_i ||
+|-
+|BGJP ||v_beginjointpalette_ii ||
+|-
+|SJID ||v_setjointindices_iiiiiiiiii ||
+|-
+|EDJP ||v_endjointpalette_i ||
+|-
+|EDFR ||v_endfragments_v ||
+|-
+|GNFR ||i_getnumfragments_v ||
+|-
+|GJPS ||i_getjointpalettesize_i ||
+|-
+|GJIX ||i_getjointindex_ii ||
+|-
+|SCVF ||v_setchar3variationflag_v ||
+|-
+|SANI ||v_setanimation_s ||
+|-
+|GANI ||s_getanimation_v ||
+|-
+|SANG ||v_setanimationgroup_i ||
+|-
+|GANG ||i_getanimationgroup_v ||
+|-
+|ADDA ||v_addanimator_s ||
+|-
+|REMA ||v_removeanimator_s ||
+|-
+|GNMA ||i_getnumanimators_v ||
+|-
+|GAAT ||s_getanimatorat_i ||
+|-
+|LORE ||b_loadresources_v ||
+|-
+|SLCB ||v_setlocalbox_ffffff ||
+|-
+|GLCB ||ffffff_getlocalbox_v ||
+|-
+|SRPR ||v_setrenderpri_i ||
+|-
+|GRPR ||i_getrenderpri_v ||
+|-
+|ADDH ||v_addhints_i ||
+|-
+|CLRH ||v_clearhints_i ||
+|-
+|GETH ||i_gethints_v ||
+|-
+|HASH ||b_hashints_i ||
+|-
+|SINA ||v_setintattr_si ||
+|-
+|GINA ||i_getintattr_s ||
+|-
+|SFLA ||v_setfloatattr_sf ||
+|-
+|GFLA ||f_getfloatattr_s ||
+|-
+|SBOA ||v_setboolattr_sb ||
+|-
+|GBOA ||b_getboolattr_s ||
+|-
+|SSTA ||v_setstringattr_ss ||
+|-
+|GSTA ||s_getstringattr_s ||
+|-
+|SV3A ||v_setvector3attr_sfff ||
+|-
+|GV3A ||fff_getvector3attr_s ||
+|-
+|SV4A ||v_setvector4attr_sffff ||
+|-
+|GV4A ||ffff_getvector4attr_s ||
+|-
+|SSWA ||v_setswingangle_f ||
+|-
+|GSWA ||f_getswingangle_v ||
+|-
+|SSWT ||v_setswingtime_f ||
+|-
+|GSWT ||f_getswingtime_v ||
+|-
+|STLG ||v_startlogging_v ||
+|-
+|SPLG ||v_stoplogging_v ||
+|-
+|ISLG ||b_islogging_v ||
+|-
+|BGMP ||v_beginmap_v ||
+|-
+|MAP_ ||b_map_ss ||
+|-
+|EDMP ||v_endmap_v ||
+|-
+|GSLD ||f_getslider_s ||
+|-
+|GBTN ||b_getbutton_s ||
+|-
+|SLPT ||v_setlongpressedtime_f ||
+|-
+|GLPT ||f_getlongpressedtime_v ||
+|-
+|SDCT ||v_setdoubleclicktime_f ||
+|-
+|GDCT ||f_getdoubleclicktime_v ||
+|-
+|SMSF ||v_setmousefactor_f ||
+|-
+|GMSF ||f_getmousefactor_v ||
+|-
+|SMIV ||v_setmouseinvert_b ||
+|-
+|GMIV ||b_getmouseinvert_v ||
+|-
+|GMXY ||ff_getmousepos_v ||
+|-
+|CRTB ||v_createtable_sss ||
+|-
+|DLTB ||v_deletetable_s ||
+|-
+|RNTB ||v_renametable_ss ||
+|-
+|UPTB ||v_updatetable_ss ||
+|-
+|HSTB ||b_hastable_s ||
+|-
+|GTTB ||s_gettables_v ||
+|-
+|GTCL ||s_getcolumns_s ||
+|-
+|CRIX ||v_createindex_ss ||
+|-
+|HSIX ||b_hasindex_s ||
+|-
+|DLIX ||v_deleteindex_s ||
+|-
+|HSRW ||b_hasrow_sss ||
+|-
+|GTRW ||s_getrow_sss ||
+|-
+|INRW ||v_insertrow_sss ||
+|-
+|UPRW ||v_updaterow_sssss ||
+|-
+|DLRW ||v_deleterow_sss ||
+|-
+|EXEC ||s_execute_s ||
+|-
+|NWDB ||o_newdatabase_s ||
+|-
+|BISI ||b_bindsignal_sosi ||
+|-
+|UNSI ||b_unbindsignal_sos ||
+|-
+|UNSO ||b_unbindsignalobject_so ||
+|-
+|UNOB ||b_unbindobject_o ||
+|-
+|UNAL ||v_unbindall_v ||
+|-
+|GSIG ||l_getsignals_v ||
+|-
+|ASIG ||b_addsignal_ss ||
+|-
+|SASA ||b_saveanim_s ||
+|-
+|SETL ||v_setlooptype_is ||
+|-
+|BEGG ||i_begingroup_v ||
+|-
+|ADDC ||i_addcurve_i ||
+|-
+|ADDK ||v_addkey_iiiffff ||
+|-
+|ENDG ||v_endgroup_v ||
+|-
+|GTNG ||i_getnumgroups_v ||
+|-
+|OPTI ||i_optimize_v ||
+|-
+|CLER ||v_clear_v ||
+|-
+|GTNV ||b_save_os ||
+|-
+|BADV ||i_beginaddvertex_v ||
+|-
+|ACOD ||v_addcoord_ifff ||
+|-
+|ANRM ||v_addnormal_ifff ||
+|-
+|ACLR ||v_addcolor_iffff ||
+|-
+|AUVS ||v_adduv_iiff ||
+|-
+|ATNG ||v_addtangent_ifff ||
+|-
+|ABNM ||v_addbinormal_ifff ||
+|-
+|AJID ||v_addjointindices_iffff ||
+|-
+|AWGH ||v_addweights_iffff ||
+|-
+|EADV ||v_endaddvertex_v ||
+|-
+|ADDT ||b_addtriangle_iiii ||
+|-
+|XFRM ||v_transform_ffffffffffffffff ||
+|-
+|FLIP ||v_flipuvs_v ||
+|-
+|BDTN ||v_buildtrianglenormals_v ||
+|-
+|BDVN ||v_buildvertexnormals_v ||
+|-
+|BDVT ||v_buildvertextangents_b ||
+|-
+|CLUP ||v_cleanup_v ||
+|-
+|OPTI ||v_optimize_v ||
+|-
+|CRED ||v_createedges_v ||
+|-
+|APND ||i_append_o ||
+|-
+|CLEA ||v_clear_v ||
+|-
+|CHKG ||v_checkforgeometryerror_v ||
+|-
+|SCPN ||v_setcompanyname_s ||
+|-
+|GCPN ||s_getcompanyname_v ||
+|-
+|SAPN ||v_setappname_s ||
+|-
+|GAPN ||s_getappname_v ||
+|-
+|GCRS ||s_getcurrentstate_v ||
+|-
+|SETS ||v_setstate_s ||
+|-
+|SENB ||v_setenabled_b ||
+|-
+|GENB ||b_isenabled_v ||
+|-
+|STTF ||b_savetexturetofile_s ||
+|-
+|SDMD ||v_setdisplaymode_ssiiiib ||
+|-
+|GDMD ||ssiiiib_getdisplaymode_v ||
+|-
+|ODSP ||b_opendisplay_v ||
+|-
+|CDSP ||v_closedisplay_v ||
+|-
+|GFTS ||s_getfeatureset_v ||
+|-
+|SSCS ||v_savescreenshot_s ||
+|-
+|SSCR ||v_setscissorrect_ffff ||
+|-
+|GSCR ||ffff_getscissorrect_v ||
+|-
+|SCVS ||v_setcursorvisibility_s ||
+|-
+|SMCS ||v_setmousecursor_sii ||
+|-
+|SICO ||v_seticon_s ||
+|-
+|SETG ||v_setgamma_f ||
+|-
+|GETG ||f_getgamma_v ||
+|-
+|SETB ||v_setbrightness_f ||
+|-
+|GETB ||f_getbrightness_v ||
+|-
+|SETC ||v_setcontrast_f ||
+|-
+|GETC ||f_getcontrast_v ||
+|-
+|ADJG ||v_adjustgamma_v ||
+|-
+|RESG ||v_restoregamma_v ||
+|-
+|SSML ||v_setskipmsgloop_b ||
+|-
+|OPEN ||b_open_v ||
+|-
+|CLOS ||v_close_v ||
+|-
+|ISOP ||b_isopen_v ||
+|-
+|PLFL ||b_playfile_s ||
+|-
+|STOP ||v_stop_v ||
+|-
+|ISPL ||b_isplaying_v ||
+|-
+|SESC ||v_setenablescaling_b ||
+|-
+|GESC ||b_getenablescaling_v ||
+|-
+|XXX ||v_xxx_v ||
+|-
+|SSHW ||v_setenableshadows_b ||
+|-
+|GSHW ||b_getenableshadows_v ||
+|-
+|SUZF ||v_setusezfail_b ||
+|-
+|GUZF ||b_getusezfail_v ||
+|}
