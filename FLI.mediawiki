@@ -1,0 +1,9 @@
+= FLI-Format =
+'''FLI''' (auch '''FLIC''' oder '''FLC''') sind kurze Videos, ähnlich animierten GIF-Dateien.
+
+=Referenzen=
+*[http://bespin.org/~qz/pc-gpe/fli.for FLI] auf bespin.org
+*[http://www.compuphase.com/flic.htm FLIC] auf compuphase.com
+*[http://exult.svn.sourceforge.net/viewvc/exult/exult/trunk/flic/ Code für FLI] von Exult
+
+[[Kategorie:DSA2]][[Kategorie:Videoformat]]
