@@ -1,0 +1,73 @@
+===MONNAMES===
+MONNAMES ist eine Datei mit Nullterminierten Bytearrays ([[C-Strings|C-Strings]]) wobei jeder String Einzahl und Mehrzahl enthält, durch 0x2E getrennt. Die Datei beginnt mit einen Namen, der nur aus einem Leerzeichen (0x20) besteht. Das ist insofern wichtig, als die MONNAMES die Namen der Monster in der Reihenfolge enthält, in der sie in der MONSTER.DAT vorkommen und letztere mit einem leeren Monster beginnt.
+
+===MONSTER.DAT===
+Enthält die Vorlagen aller Gegner. Die Vorlagen werden benutzt um die [[DSA1_Kampfsystem#Charakterb.C3.B6gen_der_Gegner|Charakterbögen]] der echten Gegner auszufüllen.
+Jede Vorlage hat eine Länge von 44 Byte. Die Datei beginnt mit einem leeren Gegner, d.h. alle Werte sind mit 0x00 belegt.
+
+Siehe auch [[MONSTER.DAT]].
+
+====Charakterbögen der Gegner====
+Der Charakterbogen eines Gegners hat eine Länge von 62 Byte.
+Er wird aus den Werten der MONSTER.DAT generiert.
+Einige Werte werden übertragen, Andere ausgewertet.
+So hat der Mut-Würfelwert von 1W6+7 aus der MONSTER.DAT zur Folge, dass im Charakterbogen z.B ein MU-Wert von 10 erscheint.
+
+<table border="1" tabletype="white" width="90%">
+<tr><td>0x00 (00)</td><td>ID</td><td>?8</td></tr>
+<tr><td>0x01 (01)</td><td>ID Grafik-Set</td><td>?8</td></tr>
+<tr><td>0x02 (02)</td><td>Rüstungsschutz</td><td>S8</td></tr>
+<tr><td>0x03 (03)</td><td>MU</td><td>?8</td></tr>
+<tr><td>0x04 (04)</td><td>MU</td><td>?8</td></tr>
+<tr><td>0x05 (05)</td><td>KL</td><td>?8</td></tr>
+<tr><td>0x06 (06)</td><td>KL</td><td>?8</td></tr>
+<tr><td>0x07 (07)</td><td>CH</td><td>?8</td></tr>
+<tr><td>0x08 (08)</td><td>CH</td><td>?8</td></tr>
+<tr><td>0x09 (09)</td><td>FF</td><td>?8</td></tr>
+<tr><td>0x0a (10)</td><td>FF</td><td>?8</td></tr>
+<tr><td>0x0b (11)</td><td>GE</td><td>?8</td></tr>
+<tr><td>0x0c (12)</td><td>GE</td><td>?8</td></tr>
+<tr><td>0x0d (13)</td><td>IN</td><td>?8</td></tr>
+<tr><td>0x0e (14)</td><td>IN</td><td>?8</td></tr>
+<tr><td>0x0f (15)</td><td>KK</td><td>?8</td></tr>
+<tr><td>0x10 (16)</td><td>KK</td><td>?8</td></tr>
+<tr><td>0x11 (17)</td><td>LE</td><td>?16</td></tr>
+<tr><td>0x13 (19)</td><td>LE</td><td>?16</td></tr>
+<tr><td>0x15 (21)</td><td>AE</td><td>?16</td></tr>
+<tr><td>0x17 (23)</td><td>AE</td><td>?16</td></tr>
+<tr><td>0x19 (25)</td><td>MR</td><td>?8 Bei Kampf 0xbc ist MR = 5</td></tr>
+<tr><td>0x1a (26)</td><td>Erst-AP</td><td>?8</td></tr>
+<tr><td>0x1b (27)</td><td>Anzahl Attacken</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x1c (28)</td><td>AT</td><td>S8</td></tr>
+<tr><td>0x1d (29)</td><td>PA</td><td>S8</td></tr>
+<tr><td>0x1e (30)</td><td>Schaden erster Angriff</td><td>Word (Würfelwert) nicht geprüft</td></tr>
+<tr><td>0x20 (32)</td><td>Schaden zweiter Angriff</td><td>Word (Würfelwert) nicht geprüft</td></tr>
+<tr><td>0x22 (34)</td><td>Bewegungspunkte maximal</td><td>s8 (maximal 10/0x0a)</td></tr>
+<tr><td>0x23 (35)</td><td>Bewegungspunkte übrig</td><td>s8</td></tr>
+<tr><td>0x24 (36)</td><td>Immunität gegen nicht-magische Waffen? (Nur bei Heshthot und Orkchampion)</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x25 (37)</td><td>ID Magierklasse 0xff = keine Magier, [0-10] gültige Werte zur Auswahl der Zaubersprüche</td><td>s8</td></tr>
+<tr><td>0x26 (38)</td><td>Wird immer auf 0xff gesetzt</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x27 (39)</td><td>Blickrichtung</td><td>s8</td></tr>
+<tr><td>0x28 (40)</td><td>Unbelegt?</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x29 (41)</td><td>Stufe</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x2a (42)</td><td>Unbelegt?</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x2b (43)</td><td>Unbelegt?</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x2c (44)</td><td>Zauberspruch auf den aktuellen Gegner</td><td>s8</td></tr>
+<tr><td>0x2d (45)</td><td>Fight-ID des aktuellen Gegners</td><td>s8</td></tr>
+<tr><td>0x2e (46)</td><td>Unbelegt?</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x2f (47)</td><td>Anzahl der geblendeten Kampfrunden</td><td>u8</td></tr>
+<tr><td>0x30 (48)</td><td>Waffe zerstört? 0 = nein, 1 = ja</td><td>s8</td></tr>
+<tr><td>0x31 (49)</td><td>Status-Flags Bei Kampf 0xc0 && Enemy != "Orkchampion") Flags |= 0x20;); Flags &= 0xfe;Bit0 == 1 Tot</td><td>?8</td></tr>
+<tr><td>0x32 (50)</td><td>Status-Flags Bei Kampf 0x5e && Enemy == "Kultist") Flags |= 0x04;) Bit1 == 1 Kämpft für Helden, Bit0 == Bannbaladin</td><td>?8</td></tr>
+<tr><td>0x33 (51)</td><td>Unbelegt?</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x34 (52)</td><td>Grössenklasse</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x35 (53)</td><td>Runde des Erscheinens (beginnend mit 0)</td><td>?8</td></tr>
+<tr><td>0x36 (54)</td><td>Flags (1=Tier?)</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x37 (55)</td><td>Anzahl Geschosse</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x38 (56)</td><td>Schaden Geschosse</td><td>Word (Würfelwert) nicht geprüft</td></tr>
+<tr><td>0x3a (58)</td><td>Anzahl Wurfwaffen</td><td>?8 nicht geprüft</td></tr>
+<tr><td>0x3b (59)</td><td>Schaden Wurfwaffen</td><td>Word (Würfelwert) nicht geprüft</td></tr>
+<tr><td>0x3d (60)</td><td>LE Fluchtwert</td><td>?8</td></tr>
+</table>
+
+[[Kategorie:DSA1]]
