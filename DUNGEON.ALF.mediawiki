@@ -3,7 +3,10 @@ Die Datei '''DUNGEON.ALF''' enthält sämtliche Informationen zur 3D-Darstellung
 = Ladevorgang im Spiel =
 Während des Spiel legt ''Riva'' die Dateien, die zu einer 3D-Umgebung gehören (sowohl Hauptmodul als auch Texturmodul, s.u.) entpackt im Ordner ''CTEMP'' ab. Der Entpackvorgang findet bei der Ladesequenz (Ork/Goblin, der auf der CD Schaf-Hürdenlaufen macht) statt.
 
-Der Ordner ''CTEMP'' wird erst beim Beenden des Spiels wieder komplett geleert. Während des Spiels lädt ''Riva'' einmal entpackte Daten nicht mehr aus der '''DUNGEON.ALF''', sondern aus ''CTEMP''. Diese Dateien lassen sich deshalb auch während des Spiels einfach manipulieren. Man muss nur die Umgebung im Spiel verlassen und wieder betreten, um die manipulierten Daten zu laden. Im folgenden Bild wurden (bis auf die Baum-Textur) alle Texturdateien mit der Marmor-Boden-Textur des Boron-Schreins überschrieben: http://picload.org/image/lccaigc/boron01_texture_replaced.png
+Der Ordner ''CTEMP'' wird erst beim Beenden des Spiels wieder komplett geleert. Während des Spiels lädt ''Riva'' einmal entpackte Daten nicht mehr aus der '''DUNGEON.ALF''', sondern aus ''CTEMP''. Diese Dateien lassen sich deshalb auch während des Spiels einfach manipulieren. Man muss nur die Umgebung im Spiel verlassen und wieder betreten, um die manipulierten Daten zu laden. In den folgenden Bildern wurden (bis auf die Baum-Textur) alle Texturdateien mit der Marmor-Boden-Textur des Boron-Schreins bzw. einer einfachen Grid-Textur überschrieben:
+
+# [[https://user-images.githubusercontent.com/12949966/105145761-7752af80-5aff-11eb-9fd9-b801aa08d18a.png]]
+# [[https://user-images.githubusercontent.com/12949966/105145766-79b50980-5aff-11eb-8293-d06de7012dff.png]]
 
 Die Vermutung liegt nahe, dass diese temporären Dateien genutzt werden, um Hauptspeicher und Rechenzeit (fürs Entpacken) zu sparen. Heutzutage könnte man die Datei aus der '''DUNGEON.ALF''' direkt im Speicher extrahieren und dann ebenfalls im Speicher entpacken. Zu DOS-Zeiten war das anders.
 
