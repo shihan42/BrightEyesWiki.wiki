@@ -47,7 +47,9 @@ Die Datei startet immer mit einem Header, der den Aufbau beschreibt. Dieser ist 
 |- style="background-color: #8EFF92;"
 | int          || Startoffset der Objekt-Daten
 |- style="background-color: #FFFD8E;"
-| char[4]      || Scheinbar immer 65 00 08 00
+| short        || Major-Version, sollte immer 0x0065 sein
+|- style="background-color: #FFFD8E;"
+| short        || Minor-Version, sollte immer 0x0008 sein
 |- style="background-color: #FFFD8E;"
 | char[4]      || Scheinbar immer 0x00
 |- style="background-color: #FFFD8E;"
