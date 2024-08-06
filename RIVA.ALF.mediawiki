@@ -1,4 +1,4 @@
-Die Datei '''RIVA.ALF''' enthält die Hauptarchive für die Spieldaten von ''Schatten über Riva''. Diese ins in mehrere Module unterteilt.
+Die Datei '''RIVA.ALF''' ist das Hauptarchiv für die Spieldaten von ''Schatten über Riva''. Das Archiv ist in mehrere Module unterteilt.
 
 == Module ==
 
@@ -10,9 +10,9 @@ Die folgenden 55 Module gibt es:
 |-
 |MODULEALCHEMY	||	Die ALCHEMY.LXT welche die Strings für das Brauen enthält. || LXT
 |-
-|MODULEANIMATI	||	Verschiedene Animationen. || ACE
+|MODULEANIMATI	||	Verschiedene Animationen. || [[ACE]]
 |-
-|MODULEAUTOMAP	||	Alles was für die Automap benötigt wird, Masken und ähnliches. || AIF, ANN, APA, DAT, LXT, LST, MSK, MST, NVF
+|MODULEAUTOMAP	||	Alles was für die Automap benötigt wird, Masken und ähnliches. || [[AIF]], ANN, APA, DAT, LXT, LST, MSK, MST, [[NVF]]
 |-
 |MODULEBATH	||	Die BATH.LXT welche die Strings fürs Badehaus enthält. || LXT
 |-
@@ -20,45 +20,45 @@ Die folgenden 55 Module gibt es:
 |-
 |MODULEBROTHEL	||	Die BROTHEL.LXT welche die Strings für das Bordell enthält. || LXT
 |-
-|MODULECASTLE	||	Daten für die Feste. || LXT, MOF, NVF, ASF, MOV 
+|MODULECASTLE	||	Daten für die Feste. || LXT, MOF, [[NVF]], ASF, MOV 
 |-
-|MODULECHAPTER	||	Daten für verschiedene Kapitel bzw. deren Übergang. || AIF, LXT, NVF, ASF
+|MODULECHAPTER	||	Daten für verschiedene Kapitel bzw. deren Übergang. || [[AIF]], LXT, [[NVF]], ASF
 |-
-|MODULECHARAC	||	Bilder und Texte für die Chars. || ASF, LXT, NVF, RAW
+|MODULECHARAC	||	Bilder und Texte für die Chars. || ASF, LXT, [[NVF]], RAW
 |-
 |MODULECHEST	||	Daten für die Truhen. || ASF, DAT, LXT 
 |-
-|MODULECITY	||	Daten für die Stadt Riva. || NVF, MOF, MOV, LXT
+|MODULECITY	||	Daten für die Stadt Riva. || [[NVF]], MOF, MOV, LXT
 |-
-|MODULECMASK	||	Ansammlung verschiedener Daten, überwiegend für die Charaktererstellung und Verwaltung. || ACE, AIF, ASF, DAT, LXT
+|MODULECMASK	||	Ansammlung verschiedener Daten, überwiegend für die Charaktererstellung und Verwaltung. || [[ACE]], [[AIF]], ASF, DAT, LXT
 |-
-|MODULEDIALOG	||	Alle (oder die meisten) Dialoge. || AIF, LXT, XDF
+|MODULEDIALOG	||	Alle (oder die meisten) Dialoge. || [[AIF]], LXT, XDF
 |-
-|MODULEDIARY	||	Alles für das Tagebuch. || AIF, DAT, LXT, NVF
+|MODULEDIARY	||	Alles für das Tagebuch. || [[AIF]], DAT, LXT, [[NVF]]
 |-
-|MODULEDISKMEN	||	Bilder und Texte für den Speichern/Laden Bildschirm und Standart Chars. || DAT, LXT, NVF 
+|MODULEDISKMEN	||	Bilder und Texte für den Speichern/Laden Bildschirm und Standart Chars. || DAT, LXT, [[NVF]] 
 |-
 |MODULEDOOR	||	Daten für die Türen. || ASF, DAT, LXT
 |-
 |MODULEDUNGEON	||	Daten für die Dungeons. || DAT, LXT
 |-
-|MODULEENVIRON	||	Daten für die Umgebung, außerhalb von Riva. || ASF, LXT, MOF, MOV, NVF
+|MODULEENVIRON	||	Daten für die Umgebung, außerhalb von Riva. || ASF, LXT, MOF, MOV, [[NVF]]
 |-
-|MODULEFEATURE	||	Nur die F_MISC.NVF. || NVF
+|MODULEFEATURE	||	Nur die F_MISC.NVF. || [[NVF]]
 |-
-|MODULEFIANIS	||	Kampfanimationen im ACE Format. || ACE
+|MODULEFIANIS	||	Kampfanimationen || [[ACE]]
 |-
 |MODULEFIFX	||	--- || ASF, RAW
 |-
-|MODULEFIGHT	||	Informationen für die Kämpfe. || ACE, DAT, LST, LXT, NVF, OFF 
+|MODULEFIGHT	||	Informationen für die Kämpfe. || [[ACE]], DAT, LST, LXT, [[NVF]], OFF 
 |-
-|MODULEFINAL	||	Daten für das Finale. || ASF, LXT, MOF, MOV, NVF
+|MODULEFINAL	||	Daten für das Finale. || ASF, LXT, MOF, MOV, [[NVF]]
 |-
-|MODULEFISCEN	||	Weitere Daten für Kämpfe. || AIF, LST, NVF, OFF
+|MODULEFISCEN	||	Weitere Daten für Kämpfe. || [[AIF]], LST, [[NVF]], OFF
 |-
 |MODULEFISPEEC	||	Kampfsounds, Zaubersprüche usw. im ASF Format. || ASF
 |-
-|MODULEGEN	||	Alles nötige zur Charaktergenerierung. || AIF, DAT, LXT, NVF 
+|MODULEGEN	||	Alles nötige zur Charaktergenerierung. || [[AIF]], DAT, LXT, [[NVF]] 
 |-
 |MODULEGLOBAL	||	Texte fürs Menü, Intro, Outro und die Songtabelle. || DAT, LXT 
 |-
@@ -68,39 +68,39 @@ Die folgenden 55 Module gibt es:
 |-
 |MODULEINN	||	Daten für die Herbergen. || DAT, LXT
 |-
-|MODULEITEM	||	Alle Gegenstände. || DAT, LXT, NVF
+|MODULEITEM	||	Alle Gegenstände. || DAT, LXT, [[NVF]]
 |-
-|MODULEITEMDIS	||	Gegenstandsverteiler || AIF, LXT, NVF
+|MODULEITEMDIS	||	Gegenstandsverteiler || [[AIF]], LXT, [[NVF]]
 |-
-|MODULELOCATIO	||	Daten für Orte und Events. || AIF, BOB, DAT, LXT, NVF
+|MODULELOCATIO	||	Daten für Orte und Events. || [[AIF]], [[BOB]], DAT, LXT, [[NVF]]
 |-
 |MODULEMARKETH	||	Nur MARKETHA.LXT, enthält Texte für die Markthalle. || LXT
 |-
-|MODULEMASK	||	Daten für die Benutzeroberfläche, Maus, Kompass. || AIF, NVF
+|MODULEMASK	||	Daten für die Benutzeroberfläche, Maus, Kompass. || [[AIF]], [[NVF]]
 |-
 |MODULEMINE	||	Daten für die Zwergenmine. || ASF, LXT, MOF, MOV, RAW 
 |-
-|MODULEMOSAIC	||	Grafiken für das Mosaik Rätsel. || NVF 
+|MODULEMOSAIC	||	Grafiken für das Mosaik Rätsel. || [[NVF]] 
 |-
 |MODULENPC	||	Die Daten der NPCs. || NPC
 |-
-|MODULEOPTION	||	Alles für die Optionen. Sound, Grafiken, Texte. || AIF, ASF, LXT, NVF
+|MODULEOPTION	||	Alles für die Optionen. Sound, Grafiken, Texte. || [[AIF]], ASF, LXT, [[NVF]]
 |-
-|MODULEPANEL	||	Daten für die Ingame Menüs. || DAT, NVF
+|MODULEPANEL	||	Daten für die Ingame Menüs. || DAT, [[NVF]]
 |-
-|MODULEPOPUP	||	Grafiken, Sound für Popups. || ASF, NVF
+|MODULEPOPUP	||	Grafiken, Sound für Popups. || ASF, [[NVF]]
 |-
 |MODULESEWERAG	||	Daten der Kanalisation. || ASF, LXT, MOF, MOV, RAW
 |-
-|MODULESHIP	||	Daten für das Schiff. || LXT, MOF, MOV, NVF 
+|MODULESHIP	||	Daten für das Schiff. || LXT, MOF, MOV, [[NVF]] 
 |-
-|MODULESHOP	||	Daten für die Läden. || LXT, NVF 
+|MODULESHOP	||	Daten für die Läden. || LXT, [[NVF]] 
 |-
 |MODULESMITH	||	Daten für die Schmiede. || DAT, LXT 
 |-
-|MODULESPELL	||	Weitere Daten zu Zaubern. || ASF, LXT, NVF, RAW
+|MODULESPELL	||	Weitere Daten zu Zaubern. || ASF, LXT, [[NVF]], RAW
 |-
-|MODULESTAR	||	Daten für das Unterwaser Kapitel (Abendstern). || LXT, MOF, MOV, NVF
+|MODULESTAR	||	Daten für das Unterwaser Kapitel (Abendstern). || LXT, MOF, MOV, [[NVF]]
 |-
 |MODULESTREET	||	Nur STREET.LXT, Texte für Events auf der Straße. || LXT
 |-
@@ -108,13 +108,13 @@ Die folgenden 55 Module gibt es:
 |-
 |MODULETEMPLE	||	Daten für die Temple. || HMI, LXT
 |-
-|MODULETEXT	||	Nur FONT.NVF, Schriftart. || NVF 
+|MODULETEXT	||	Nur FONT.NVF, Schriftart. || [[NVF]] 
 |-
-|MODULETIME	||	Nur TIMEDISP.NVF, Grafiken für die Uhrzeitanzeige. || NVF
+|MODULETIME	||	Nur TIMEDISP.NVF, Grafiken für die Uhrzeitanzeige. || [[NVF]]
 |-
-|MODULETOWER	||	Daten für den Turm des Magiers. || ASF, LXT, MOF, MOV, NVF, RAW
+|MODULETOWER	||	Daten für den Turm des Magiers. || ASF, LXT, MOF, MOV, [[NVF]], RAW
 |-
-|MODULEUSE	||	Daten für verschiedene Dinge die man benutzen kann auch Rezepte. || AIF, ASF, LXT
+|MODULEUSE	||	Daten für verschiedene Dinge die man benutzen kann auch Rezepte. || [[AIF]], ASF, LXT
 |-
 |PATCHDUMMIES	||	10 kleine Dateien die wohl mal für Patches vorgesehen waren. || DUM
 |-
