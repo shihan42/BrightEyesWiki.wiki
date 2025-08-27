@@ -406,7 +406,10 @@ Positionen der Dialoge / Dialogpartner?
 
 
 === LOC_ENTE.DAT ===
-Positionen der Eingänge?
+Positionen der Eingänge?  
+18-Byte-Header, 72 Einträge à 6 Bytes.  
+Bytes 1, 3, 4 und 5 sind immer Null.  
+Vermutlich ein Mapping von IDs (von Byte 0 auf Byte 2).
 
 
 === LOC_GODS.DAT ===
@@ -420,7 +423,7 @@ Positionen weiterer Icons.
 
 === LOC_NAME.DAT ===
 Offsets für Namen in LXT?
-
+18-Byte-Header, 86 Einträge à 6 Bytes.  
 
 === LOC_OPEN.DAT ===
 Die Öffnungszeiten von 76 Gebäuden/Händlern. Pro Eintrag 30 Byte.
