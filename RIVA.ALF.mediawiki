@@ -387,6 +387,9 @@ Scheint identisch mit der von [[STAR.DAT#HSUMS.DAT|Schweif]].
 [[ITEMS.DAT]]
 
 
+=== LOC: Gebäude-IDs ===
+[[Gebäude‐-Objekt‐IDs-(Riva)]]
+
 === LOC_ANIM.DAT ===
 Positionen für Animationen?
 
