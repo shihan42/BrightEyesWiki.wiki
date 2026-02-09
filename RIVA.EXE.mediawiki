@@ -74,7 +74,7 @@ RIVA.EXE von '''Shadows over Riva - Master V1.01 - UK''' und '''Shadows over Riv
 17 Rezepte je 28 Byte, siehe [[SCHWEIF.EXE#rezepttabelle|SCHWEIF.EXE]]
 {|class="wikitable"
 |-
-!Version!!Sprache!!Offset!!Größe
+!Version!!Offset!!Größe
 |-
 |Schatten über Riva - Master V1.12 - Deutsch||0x24CFD0||476 Byte
 |}
